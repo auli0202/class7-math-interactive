@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--app-body-font, "Hind Siliguri", "Noto Sans Bengali", "Inter", system-ui, sans-serif);
+  --font-display: var(--app-display-font, "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif);
+  --font-serif-bn: "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ink: var(--ink-primary);
+}
+
+/* Signature Font Presets — Inter (English/numbers) + Noto Sans Bengali (Bangla) default */
+:root,
+html[data-font="noto"] {
+  --app-body-font: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+  --app-display-font: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+html[data-font="hind"] {
+  --app-body-font: "Inter", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --app-display-font: "Inter", "Hind Siliguri", "Anek Bangla", "Noto Sans Bengali", sans-serif;
+}
+
+html[data-font="serif"] {
+  --app-body-font: "Noto Serif Bengali", "Tiro Bangla", Georgia, serif;
+  --app-display-font: "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+}
+
+html[data-font="baloo"] {
+  --app-body-font: "Baloo Da 2", "Hind Siliguri", system-ui, sans-serif;
+  --app-display-font: "Baloo Da 2", "Anek Bangla", system-ui, sans-serif;
+}
+
+/* Vibrant, Joyful Class 7 Student Palette ("রঙিন গণিত অভিযাত্রা") with AAA Contrast */
+:root {
+  --paper-canvas: #f5f8ff;
+  --paper-surface: #ffffff;
+  --paper-subtle: #eef4ff;
+  --paper-border: #b8c7e0;
+  --ink-primary: #000000;
+  --ink-secondary: #0f172a;
+  --ink-muted: #1e293b;
+  --accent-peacock: #0d9488;
+  --accent-terracotta: #ec4899;
+  --accent-indigo: #4f46e5;
+  --accent-saffron: #d97706;
+  --dot-color: rgba(79, 70, 229, 0.11);
+}
+
+.dark {
+  --paper-canvas: #090e1f;
+  --paper-surface: #111a33;
+  --paper-subtle: #192547;
+  --paper-border: #3d5285;
+  --ink-primary: #ffffff;
+  --ink-secondary: #f1f5f9;
+  --ink-muted: #e2e8f0;
+  --accent-peacock: #2dd4bf;
+  --accent-terracotta: #f472b6;
+  --accent-indigo: #818cf8;
+  --accent-saffron: #fbbf24;
+  --dot-color: rgba(129, 140, 248, 0.15);
+}
+
+/* Warm Sepia Eye-Care Reading Mode ("চোখের আরাম / পড়ার সেরা মোড") */
+html[data-contrast="sepia"] {
+  --paper-canvas: #f3ead3;
+  --paper-surface: #fbf5e6;
+  --paper-subtle: #e9dec1;
+  --paper-border: #b8a382;
+  --ink-primary: #1a120b;
+  --ink-secondary: #2e2014;
+  --ink-muted: #473322;
+  --accent-peacock: #135d54;
+  --accent-terracotta: #9c3412;
+  --accent-indigo: #233b6e;
+  --dot-color: rgba(60, 40, 20, 0.08);
+}
+
+html[data-contrast="sepia"] .atelier-bg {
+  background-color: var(--paper-canvas);
+  background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+}
+
+/* High Contrast Mode Override */
+html[data-contrast="high"] {
+  --paper-canvas: #ffffff;
+  --paper-surface: #ffffff;
+  --paper-subtle: #f1f5f9;
+  --paper-border: #000000;
+  --ink-primary: #000000;
+  --ink-secondary: #000000;
+  --ink-muted: #0f172a;
+  --accent-peacock: #064e3b;
+  --accent-terracotta: #7c2d12;
+  --accent-indigo: #172554;
+  --dot-color: rgba(0, 0, 0, 0.05);
+}
+
+html[data-contrast="high"] .atelier-bg {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+html.dark[data-contrast="high"] {
+  --paper-canvas: #000000;
+  --paper-surface: #060a14;
+  --paper-subtle: #111827;
+  --paper-border: #ffffff;
+  --ink-primary: #ffffff;
+  --ink-secondary: #ffffff;
+  --ink-muted: #f8fafc;
+  --accent-peacock: #5eead4;
+  --accent-terracotta: #fdba74;
+  --accent-indigo: #bfdbfe;
+  --dot-color: rgba(255, 255, 255, 0.09);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--app-body-font);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
+
+  body {
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
+    font-family: var(--app-body-font);
+    font-size: var(--reader-font-size, 17.5px);
+    font-weight: 500;
+    line-height: 1.84;
+    -webkit-text-stroke: 0.12px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    -webkit-text-stroke: 0;
+  }
+
+  strong, b {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--app-display-font);
+    font-weight: 800;
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Upgrade slightly soft slate utility shades for sharper PC monitor legibility */
+@layer utilities {
+  .text-slate-500 {
+    color: #334155;
+  }
+  .text-slate-600 {
+    color: #1e293b;
+  }
+  .text-slate-700 {
+    color: #0f172a;
+  }
+  .dark .text-slate-400 {
+    color: #e2e8f0;
+  }
+  .dark .text-slate-300 {
+    color: #f1f5f9;
+  }
+  /* Global Readability Floor — prevent tiny hard-to-read Bengali text anywhere */
+  .text-\[10px\] {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+  .text-\[11px\] {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .text-xs {
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+  .text-sm {
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+  .text-base {
+    font-size: 1.1rem;
+    line-height: 1.82;
+  }
+}
+
+html[data-contrast="high"] body {
+  font-weight: 600;
+}
+
+/* Maximum Contrast Global Table Styling across lessons & labs */
+table {
+  border-collapse: collapse;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+table thead th {
+  font-weight: 800;
+  color: var(--ink-primary);
+  background-color: var(--paper-subtle);
+  border-color: var(--paper-border);
+}
+table tbody td {
+  font-weight: 600;
+  color: var(--ink-primary);
+  border-color: var(--paper-border);
+}
+table tbody tr:nth-child(even) td {
+  background-color: rgba(15, 23, 42, 0.035);
+}
+.dark table tbody tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+@layer components {
+.atelier-bg {
+  background-color: var(--paper-canvas);
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.16), transparent 28%),
+    radial-gradient(circle at 92% 8%, rgba(236, 72, 153, 0.12), transparent 28%),
+    radial-gradient(circle at 82% 86%, rgba(16, 185, 129, 0.14), transparent 32%),
+    radial-gradient(circle at 12% 82%, rgba(251, 191, 36, 0.14), transparent 30%),
+    radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+.dark .atelier-bg {
+  background-image:
+    radial-gradient(circle at 10% 14%, rgba(79, 70, 229, 0.22), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.16), transparent 30%),
+    radial-gradient(circle at 80% 88%, rgba(20, 184, 166, 0.18), transparent 32%),
+    radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+.rainbow-stripe {
+  background: linear-gradient(90deg, #06b6d4 0%, #4f46e5 26%, #ec4899 52%, #f59e0b 76%, #10b981 100%);
+}
+
+.atelier-card {
+  background-color: var(--paper-surface);
+  border: 1.5px solid var(--paper-border);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 10px -4px rgba(20, 30, 48, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dark .atelier-card {
+  box-shadow: 0 2px 14px -4px rgba(0, 0, 0, 0.45);
+}
+
+.atelier-card-hover:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--ink-primary);
+  box-shadow: 5px 5px 0px var(--ink-primary);
+}
+
+.dark .atelier-card-hover:hover {
+  border-color: #2dd4bf;
+  box-shadow: 5px 5px 0px #0d9488;
+}
+
+.serif-numeral {
+  font-family: "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--app-display-font);
+}
+
+/* Smooth high-contrast hero grid overlay */
+.math-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+}
+
+/* Crisp, High-Contrast KaTeX Math Rendering for PC Monitors */
+.katex {
+  font-size: 1.13em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  -webkit-text-stroke: 0.25px currentColor;
+  text-rendering: geometricPrecision;
+}
+
+.dark .katex {
+  color: #ffffff;
+  -webkit-text-stroke: 0.22px currentColor;
+}
+
+.katex .frac-line,
+.katex .overline .overline-line,
+.katex .underline .underline-line,
+.katex .sqrt .sqrt-line {
+  border-bottom-width: 0.075em !important;
+  border-color: currentColor !important;
+}
+
+.katex svg {
+  color: currentColor;
+  fill: currentColor;
+}
+
+.katex svg path {
+  stroke: currentColor;
+  stroke-width: 14px;
+}
+
+/* Keep KaTeX crisp inside colored white-text buttons/badges */
+.text-white .katex,
+[class*="bg-[#"] .text-white .katex {
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0.25rem;
+}
+
+html[data-contrast="high"] .katex {
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* Ensure secondary / muted text stays WCAG AAA sharp across light & dark */
+@layer utilities {
+.text-ink {
+  color: var(--ink-primary);
+}
+.text-ink-2 {
+  color: var(--ink-secondary);
+}
+.text-ink-muted {
+  color: var(--ink-muted);
+}
+}
+
+/* Ensure SVG text flips cleanly in dark mode */
+.svg-ink {
+  fill: #141e30;
+}
+.dark .svg-ink {
+  fill: #f1f5f9;
+}
+.svg-stroke-ink {
+  stroke: #141e30;
+}
+.dark .svg-stroke-ink {
+  stroke: #e2e8f0;
+}
+.svg-grid-line {
+  stroke: #cbd5e1;
+}
+.dark .svg-grid-line {
+  stroke: #334155;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.7);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}

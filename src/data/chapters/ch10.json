@@ -1,0 +1,911 @@
+{
+  "id": 10,
+  "slug": "ch10",
+  "chapterLabelBn": "দশম অধ্যায়",
+  "titleBn": "সর্বসমতা ও সদৃশতা",
+  "titleEn": "Congruence and Similarity",
+  "pageRangeBn": "১৪৫–১৬১",
+  "color": "#0D9488",
+  "icon": "Shapes",
+  "labId": "congruence-lab",
+  "labTitleBn": "সর্বসমতা ও সদৃশতা তুলনা ল্যাব",
+  "labTitleEn": "Congruence & Similarity Lab",
+  "overviewBn": "এই অধ্যায়ে আমরা সমতলীয় জ্যামিতিক চিত্রের সর্বসমতা ও সদৃশতা সম্পর্কে জানব। যে দুটি চিত্রের আকৃতি ও আকার হুবহু সমান, তারা সর্বসম ($\\cong$); আর যে দুটি চিত্রের আকৃতি একই হলেও আকার ভিন্ন হতে পারে এবং অনুরূপ বাহুগুলো সমানুপাতিক, তারা সদৃশ ($\\sim$)। এখানে ত্রিভুজের সর্বসমতার চারটি প্রধান শর্ত (SAS, SSS, ASA ও অনুসিদ্ধান্ত, RHS), সমদ্বিবাহু ও সমবাহু ত্রিভুজ সংক্রান্ত উপপাদ্য, সদৃশ ত্রিভুজ ও চতুর্ভুজের শর্তাবলি এবং ছায়া মেপে উচ্চতা নির্ণয়ের মতো বাস্তব প্রয়োগ আলোচনা করা হয়েছে।",
+  "overviewEn": "This chapter introduces congruence and similarity of plane geometric figures. Two figures are congruent when they have the exact same shape and size, and similar when they have the same shape with equal corresponding angles and proportional corresponding sides. It covers the four triangle congruence criteria (SAS, SSS, ASA/AAS, RHS), isosceles and equilateral triangle theorems, triangle and quadrilateral similarity criteria, and practical applications such as finding heights from shadows.",
+  "learningOutcomesBn": [
+    "বিভিন্ন জ্যামিতিক আকার ও আকৃতি হতে সর্বসম এবং সদৃশ আকার ও আকৃতি চিহ্নিত করতে পারবে;",
+    "সর্বসমতা ও সদৃশতার মধ্যে পার্থক্য করতে পারবে;",
+    "ত্রিভুজের সর্বসমতা প্রমাণ করতে পারবে;",
+    "ত্রিভুজ ও চতুর্ভুজের সদৃশতা ব্যাখ্যা করতে পারবে;",
+    "সর্বসমতা ও সদৃশতার বৈশিষ্ট্যের ভিত্তিতে সহজ সমস্যার সমাধান করতে পারবে।"
+  ],
+  "formulas": [
+    {
+      "id": "ch10-f1",
+      "titleBn": "বাহু-কোণ-বাহু (SAS) সর্বসমতা শর্ত",
+      "titleEn": "Side-Angle-Side (SAS) Congruence",
+      "latex": "AB = DE,\\; AC = DF,\\; \\angle BAC = \\angle EDF \\implies \\triangle ABC \\cong \\triangle DEF",
+      "noteBn": "দুটি বাহু ও তাদের অন্তর্ভুক্ত কোণ যথাক্রমে সমান হলে ত্রিভুজ দুটি সর্বসম (উপপাদ্য ১)।",
+      "noteEn": "Two sides and the included angle equal imply congruence (Theorem 1)."
+    },
+    {
+      "id": "ch10-f2",
+      "titleBn": "বাহু-বাহু-বাহু (SSS) সর্বসমতা শর্ত",
+      "titleEn": "Side-Side-Side (SSS) Congruence",
+      "latex": "AB = DE,\\; BC = EF,\\; CA = FD \\implies \\triangle ABC \\cong \\triangle DEF",
+      "noteBn": "একটি ত্রিভুজের তিন বাহু অপরটির তিন বাহুর সমান হলে ত্রিভুজ দুটি সর্বসম (উপপাদ্য ৩)।",
+      "noteEn": "Three corresponding sides equal imply congruence (Theorem 3)."
+    },
+    {
+      "id": "ch10-f3",
+      "titleBn": "কোণ-বাহু-কোণ (ASA) সর্বসমতা শর্ত",
+      "titleEn": "Angle-Side-Angle (ASA) Congruence",
+      "latex": "\\angle B = \\angle E,\\; BC = EF,\\; \\angle C = \\angle F \\implies \\triangle ABC \\cong \\triangle DEF",
+      "noteBn": "দুটি কোণ ও কোণ সংলগ্ন বাহু যথাক্রমে সমান হলে ত্রিভুজ দুটি সর্বসম (উপপাদ্য ৪)। অনুসিদ্ধান্ত অনুযায়ী যেকোনো দুটি কোণ ও একটি অনুরূপ বাহু সমান হলেও ত্রিভুজ দুটি সর্বসম (AAS)।",
+      "noteEn": "Two angles and the included side equal imply congruence (Theorem 4); any two angles and a corresponding side also suffice (AAS corollary)."
+    },
+    {
+      "id": "ch10-f4",
+      "titleBn": "অতিভুজ-বাহু (RHS) সর্বসমতা শর্ত",
+      "titleEn": "Right angle-Hypotenuse-Side (RHS) Congruence",
+      "latex": "\\angle B = \\angle E = 90^\\circ,\\; AC = DF,\\; AB = DE \\implies \\triangle ABC \\cong \\triangle DEF",
+      "noteBn": "দুটি সমকোণী ত্রিভুজের অতিভুজদ্বয় সমান এবং একটির এক বাহু অপরটির এক বাহুর সমান হলে ত্রিভুজ দুটি সর্বসম (উপপাদ্য ৫)।",
+      "noteEn": "In two right triangles, equal hypotenuses and one pair of equal legs imply congruence (Theorem 5)."
+    },
+    {
+      "id": "ch10-f5",
+      "titleBn": "সদৃশ ত্রিভুজের মৌলিক বৈশিষ্ট্য",
+      "titleEn": "Properties of Similar Triangles",
+      "latex": "\\triangle ABC \\sim \\triangle LMN \\iff \\angle A = \\angle L,\\; \\angle B = \\angle M,\\; \\angle C = \\angle N \\;\\text{ এবং }\\; \\frac{AB}{LM} = \\frac{BC}{MN} = \\frac{CA}{NL}",
+      "noteBn": "দুটি ত্রিভুজ বা বহুভুজ সদৃশ হলে অনুরূপ কোণগুলো সমান এবং অনুরূপ বাহুগুলো সমানুপাতিক।",
+      "noteEn": "Similar triangles have equal corresponding angles and proportional corresponding sides."
+    },
+    {
+      "id": "ch10-f6",
+      "titleBn": "ত্রিভুজের সদৃশতার চারটি শর্ত",
+      "titleEn": "Four Triangle Similarity Criteria",
+      "latex": "\\text{SSS: } \\frac{AB}{DE} = \\frac{BC}{EF} = \\frac{CA}{FD} \\quad|\\quad \\text{AA: } \\angle A = \\angle D,\\; \\angle B = \\angle E",
+      "noteBn": "এছাড়া SAS (দুই বাহু সমানুপাতিক ও অন্তর্ভুক্ত কোণ সমান) এবং RHS (সমকোণী ত্রিভুজের অতিভুজ ও এক বাহু সমানুপাতিক) শর্তেও ত্রিভুজ দুটি সদৃশ হয়।",
+      "noteEn": "Also SAS (two sides proportional with equal included angle) and RHS (hypotenuse and one leg proportional in right triangles)."
+    },
+    {
+      "id": "ch10-f7",
+      "titleBn": "সমদ্বিবাহু ত্রিভুজ উপপাদ্য",
+      "titleEn": "Isosceles Triangle Theorem",
+      "latex": "AB = AC \\implies \\angle ABC = \\angle ACB",
+      "noteBn": "কোনো ত্রিভুজের দুটি বাহু পরস্পর সমান হলে তাদের বিপরীত কোণ দুটিও পরস্পর সমান (উপপাদ্য ২)।",
+      "noteEn": "Angles opposite two equal sides of a triangle are equal (Theorem 2)."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ch10-l1",
+      "numberBn": "১০.১",
+      "titleBn": "সর্বসমতা ও ত্রিভুজের সর্বসমতার চারটি শর্ত",
+      "titleEn": "Congruence and Four Triangle Congruence Criteria",
+      "summaryBn": "উপরিপাতন পদ্ধতিতে রেখাংশ, কোণ ও ত্রিভুজের সর্বসমতা এবং ত্রিভুজের সর্বসমতার চারটি মূল উপপাদ্য: SAS (উপপাদ্য ১), SSS (উপপাদ্য ৩), ASA (উপপাদ্য ৪ ও অনুসিদ্ধান্ত) এবং RHS (উপপাদ্য ৫)।",
+      "summaryEn": "Superposition of segments, angles, and triangles, plus the four congruence theorems: SAS, SSS, ASA (with AAS corollary), and RHS.",
+      "contentBlocks": [
+        {
+          "type": "definition",
+          "titleBn": "সর্বসমতা ও উপরিপাতন পদ্ধতি",
+          "bodyBn": "আমাদের চারপাশের যে বস্তুগুলো আকৃতি, আকার ও মাপে হুবহু সমান, সেগুলো সর্বসম। দুটি সমতলীয় চিত্র $F_1$ ও $F_2$ সর্বসম কি না তা নিশ্চিত হওয়ার জন্য উপরিপাতন পদ্ধতি গ্রহণ করা হয়: প্রথম চিত্রের একটি অনুরূপ কপি দ্বিতীয়টির ওপর রাখলে যদি সম্পূর্ণরূপে আবৃত করে (সব দিক দিয়ে মিলে যায়), তবে চিত্র দুটি সর্বসম। একে $F_1 \\cong F_2$ দ্বারা প্রকাশ করা হয়।"
+        },
+        {
+          "type": "rule",
+          "titleBn": "রেখাংশ ও কোণের সর্বসমতা",
+          "bodyBn": "জ্যামিতিক মৌলিক উপাদানগুলোর সর্বসমতার নিয়ম:",
+          "items": [
+            "দুটি রেখাংশের দৈর্ঘ্য সমান হলে রেখাংশ দুটি সর্বসম ($AB = CD \\iff AB \\cong CD$)। বিপরীতভাবে, দুটি রেখাংশ সর্বসম হলে এদের দৈর্ঘ্য সমান।",
+            "দুটি কোণের পরিমাপ সমান হলে কোণ দুটি সর্বসম ($\\angle ABC = \\angle PQR \\iff \\angle ABC \\cong \\angle PQR$)। যেমন দুটি $40^\\circ$ কোণ পরস্পর সর্বসম। বিপরীতভাবে, সর্বসম কোণদ্বয়ের পরিমাপও সমান।"
+          ]
+        },
+        {
+          "type": "definition",
+          "titleBn": "ত্রিভুজের সর্বসমতা ($\\triangle ABC \\cong \\triangle DEF$)",
+          "bodyBn": "একটি ত্রিভুজকে অপর একটি ত্রিভুজের ওপর স্থাপন করলে যদি ত্রিভুজ দুটি সর্বতোভাবে মিলে যায়, তবে ত্রিভুজ দুটি সর্বসম। যদি $A, B, C$ শীর্ষ যথাক্রমে $D, E, F$ শীর্ষের ওপর পতিত হয়, তবে অনুরূপ বাহুগুলো সমান ($AB = DE,\\; AC = DF,\\; BC = EF$) এবং অনুরূপ কোণগুলো সমান ($\\angle A = \\angle D,\\; \\angle B = \\angle E,\\; \\angle C = \\angle F$)।"
+        },
+        {
+          "type": "theorem",
+          "titleBn": "উপপাদ্য ১: বাহু-কোণ-বাহু (SAS) সর্বসমতা",
+          "bodyBn": "যদি দুটি ত্রিভুজের একটির দুই বাহু যথাক্রমে অপরটির দুই বাহুর সমান হয় এবং বাহু দুটির অন্তর্ভুক্ত কোণ দুটি পরস্পর সমান হয়, তবে ত্রিভুজ দুটি সর্বসম হয়। বিশেষ নির্বচন: $\\triangle ABC$ ও $\\triangle DEF$-এ $AB = DE$, $AC = DF$ এবং অন্তর্ভুক্ত $\\angle BAC =$ অন্তর্ভুক্ত $\\angle EDF$ হলে $\\triangle ABC \\cong \\triangle DEF$।",
+          "items": [
+            "ধাপ (১): $\\triangle ABC$-কে $\\triangle DEF$-এর ওপর এমনভাবে স্থাপন করি যেন $A$ বিন্দু $D$-এর ওপর, $AB$ বাহু $DE$ বরাবর এবং $F$ বিন্দুর একই পাশে $C$ বিন্দু পড়ে। $AB = DE$ বলে $B$ বিন্দু $E$-এর ওপর পড়বে। [বাহুর সর্বসমতা]",
+            "ধাপ (২): $\\angle BAC = \\angle EDF$ এবং $AB$ বাহু $DE$ বরাবর পড়ে বলে $AC$ বাহু $DF$ বরাবর পড়বে। [কোণের সর্বসমতা]",
+            "ধাপ (৩): $AC = DF$ বলে $C$ বিন্দু অবশ্যই $F$ বিন্দুর ওপর পড়বে। [বাহুর সর্বসমতা]",
+            "ধাপ (৪): দুটি বিন্দুর মধ্য দিয়ে একটি মাত্র সরলরেখা আঁকা যায় বলে $BC$ বাহু $EF$ বাহুর সাথে সম্পূর্ণ মিলে যাবে। সুতরাং $\\triangle ABC \\cong \\triangle DEF$।"
+          ]
+        },
+        {
+          "type": "theorem",
+          "titleBn": "উপপাদ্য ৩: বাহু-বাহু-বাহু (SSS) সর্বসমতা",
+          "bodyBn": "যদি একটি ত্রিভুজের তিন বাহু যথাক্রমে অপর একটি ত্রিভুজের তিন বাহুর সমান হয়, তবে ত্রিভুজ দুটি সর্বসম হবে। প্রমাণসংক্ষেপ: বৃহত্তম বাহু $BC$ ও $EF$-কে মিলিয়ে $\\triangle ABC$-কে $D$-এর বিপরীত পাশে রাখি যেন $A$-এর নতুন অবস্থান $G$ হয় ($EG = BA = ED$, $FG = CA = FD$)। $D, G$ যোগ করলে সমদ্বিবাহু $\\triangle EGD$ ও $\\triangle FGD$-এ $\\angle EDG = \\angle EGD$ এবং $\\angle FDG = \\angle FGD$। যোগ করে পাই $\\angle EDF = \\angle EGF = \\angle BAC$। অতঃপর SAS উপপাদ্যে $\\triangle ABC \\cong \\triangle DEF$।"
+        },
+        {
+          "type": "theorem",
+          "titleBn": "উপপাদ্য ৪: কোণ-বাহু-কোণ (ASA) সর্বসমতা ও অনুসিদ্ধান্ত (AAS)",
+          "bodyBn": "যদি একটি ত্রিভুজের দুটি কোণ ও কোণ সংলগ্ন বাহু যথাক্রমে অপর একটি ত্রিভুজের দুটি কোণ ও কোণ সংলগ্ন বাহুর সমান হয়, তবে ত্রিভুজ দুটি সর্বসম হবে। প্রমাণসংক্ষেপ: $BC = EF$ হওয়ায় $B$ বিন্দু $E$-তে এবং $C$ বিন্দু $F$-তে পড়ে। $\\angle B = \\angle E$ বলে $BA$ বাহু $ED$ বরাবর এবং $\\angle C = \\angle F$ বলে $CA$ বাহু $FD$ বরাবর পড়ে; তাই তাদের ছেদবিন্দু $A$ অবশ্যই $D$-এর ওপর পড়বে। সুতরাং $\\triangle ABC \\cong \\triangle DEF$। অনুসিদ্ধান্ত: একটি ত্রিভুজের একটি বাহু ও যেকোনো দুটি কোণ অপরটির একটি বাহু ও অনুরূপ দুটি কোণের সমান হলেও ত্রিভুজ দুটি সর্বসম (কারণ তিন কোণের সমষ্টি $2$ সমকোণ হওয়ায় তৃতীয় কোণটিও সমান হয়)।"
+        },
+        {
+          "type": "theorem",
+          "titleBn": "উপপাদ্য ৫: সমকোণী ত্রিভুজের অতিভুজ-বাহু (RHS) সর্বসমতা",
+          "bodyBn": "দুটি সমকোণী ত্রিভুজের অতিভুজদ্বয় সমান হলে এবং একটির এক বাহু অপরটির অপর এক বাহুর সমান হলে, ত্রিভুজদ্বয় সর্বসম হবে। প্রমাণসংক্ষেপ: $\\triangle ABC$-কে $\\triangle DEF$-এর ওপর এমনভাবে রাখি যেন $B$ বিন্দু $E$-তে, $BA$ বাহু $ED$ বরাবর এবং $C$ বিন্দু $F$-এর বিপরীত পাশে $G$-তে পড়ে। $AB = DE$ বলে $A$ বিন্দু $D$-তে পড়ে। $\\angle DEF + \\angle DEG = 90^\\circ + 90^\\circ = 180^\\circ$ হওয়ায় $GEF$ একটি সরলরেখা এবং $DG = AC = DF$ হওয়ায় $\\triangle DGF$ সমদ্বিবাহু। তাই $\\angle F = \\angle G = \\angle C$। অতঃপর $\\angle B = \\angle E = 90^\\circ$, $\\angle C = \\angle F$ ও $AB = DE$ হওয়ায় ASA অনুসিদ্ধান্ত অনুযায়ী $\\triangle ABC \\cong \\triangle DEF$।"
+        },
+        {
+          "type": "table",
+          "titleBn": "সর্বসমতার চারটি শর্ত একনজরে",
+          "bodyBn": "ত্রিভুজের সর্বসমতা প্রমাণের জন্য কমপক্ষে তিনটি উপাত্ত (যার মধ্যে অন্তত একটি বাহু) জানা প্রয়োজন:",
+          "headers": [
+            "শর্তের নাম",
+            "সংকেত",
+            "প্রয়োজনীয় সমান উপাত্ত",
+            "পাঠ্যবইয়ের সূত্র"
+          ],
+          "rows": [
+            [
+              "বাহু-কোণ-বাহু",
+              "SAS",
+              "দুই বাহু ও অন্তর্ভুক্ত কোণ",
+              "উপপাদ্য ১ (পৃ. ১৪৭)"
+            ],
+            [
+              "বাহু-বাহু-বাহু",
+              "SSS",
+              "তিনটি অনুরূপ বাহু",
+              "উপপাদ্য ৩ (পৃ. ১৪৯)"
+            ],
+            [
+              "কোণ-বাহু-কোণ",
+              "ASA / AAS",
+              "দুই কোণ ও এক অনুরূপ বাহু",
+              "উপপাদ্য ৪ ও অনুসিদ্ধান্ত (পৃ. ১৫০–১৫১)"
+            ],
+            [
+              "অতিভুজ-বাহু",
+              "RHS",
+              "সমকোণ, অতিভুজ ও এক বাহু",
+              "উপপাদ্য ৫ (পৃ. ১৫১)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "titleBn": "সতর্কতা: AAA কেন সর্বসমতার শর্ত নয়?",
+          "bodyBn": "দুটি ত্রিভুজের তিনটি কোণ পরস্পর সমান হলেই ($\\angle A = \\angle D,\\; \\angle B = \\angle E,\\; \\angle C = \\angle F$) তারা সর্বসম নাও হতে পারে; কারণ একটি ত্রিভুজ অপরটির চেয়ে বড় বা ছোট হতে পারে। তারা নিশ্চিতভাবে সদৃশ, কিন্তু সর্বসম হতে হলে অন্তত একজোড়া অনুরূপ বাহু সমান হতে হবে।"
+        }
+      ],
+      "examples": [
+        {
+          "id": "ch10-ex1",
+          "labelBn": "উদাহরণ ১ (পৃ. ১৪৮)",
+          "problemBn": "চিত্রে $AD$ ও $BC$ রেখাংশদ্বয় পরস্পরকে $O$ বিন্দুতে ছেদ করেছে এবং $AO = OB$, $CO = OD$। প্রমাণ করো যে, $\\triangle AOD \\cong \\triangle BOC$।",
+          "steps": [
+            "$\\triangle AOD$ এবং $\\triangle BOC$-এ দেওয়া আছে: $AO = OB$ এবং $CO = OD$।",
+            "এদের অন্তর্ভুক্ত $\\angle AOD =$ অন্তর্ভুক্ত $\\angle BOC$ [কারণ বিপ্রতীপ কোণগুলো পরস্পর সমান]।",
+            "সুতরাং বাহু-কোণ-বাহু (SAS) উপপাদ্য অনুযায়ী, $\\triangle AOD \\cong \\triangle BOC$।"
+          ],
+          "answerBn": "$\\triangle AOD \\cong \\triangle BOC$ (প্রমাণিত)"
+        },
+        {
+          "id": "ch10-ex2",
+          "labelBn": "উদাহরণ ২ (পৃ. ১৫১)",
+          "problemBn": "প্রমাণ করো যে, কোনো ত্রিভুজের শিরঃকোণের সমদ্বিখণ্ডক যদি ভূমির ওপর লম্ব হয়, তবে ত্রিভুজটি সমদ্বিবাহু।",
+          "steps": [
+            "মনে করি, $\\triangle ABC$-এর শিরঃকোণ $\\angle BAC$-এর সমদ্বিখণ্ডক $AD$, ভূমি $BC$-কে $D$ বিন্দুতে লম্বভাবে ছেদ করেছে। প্রমাণ করতে হবে, $AB = AC$।",
+            "$\\triangle ABD$ এবং $\\triangle ACD$-এ: $\\angle BAD = \\angle CAD$ [যেহেতু $AD$, $\\angle BAC$-এর সমদ্বিখণ্ডক]।",
+            "$\\angle ADB = \\angle ADC$ [যেহেতু $AD \\perp BC$, তাই উভয়ই এক সমকোণ]।",
+            "$AD$ সাধারণ বাহু।",
+            "সুতরাং কোণ-বাহু-কোণ (ASA) উপপাদ্য অনুযায়ী $\\triangle ABD \\cong \\triangle ACD$।",
+            "অতএব, অনুরূপ বাহু $AB = AC$; অর্থাৎ $\\triangle ABC$ সমদ্বিবাহু।"
+          ],
+          "answerBn": "$AB = AC$, অর্থাৎ ত্রিভুজটি সমদ্বিবাহু (প্রমাণিত)"
+        }
+      ],
+      "kajActivities": [
+        {
+          "id": "ch10-kaj1",
+          "titleBn": "কাজ ১ (পৃ. ১৪৭)",
+          "promptBn": "$\\triangle ABC$ একটি ত্রিভুজ আঁকো যেন $AB = 5$ সে.মি., $BC = 6$ সে.মি. এবং $\\angle B = 60^\\circ$ হয়। (ক) তৃতীয় বাহু $AC$ ও অন্য কোণ দুটি পরিমাপ করো। (খ) সহপাঠীদের সাথে পরিমাপগুলো তুলনা করো—কী দেখতে পাচ্ছ?",
+          "hintBn": "SAS শর্ত অনুযায়ী একই দুটি বাহু ও অন্তর্ভুক্ত কোণ নিয়ে আঁকা সব ত্রিভুজ পরস্পর সর্বসম হয়।",
+          "solutionBn": "পরিমাপ করলে দেখা যাবে সবার আঁকা ত্রিভুজে তৃতীয় বাহু $AC \\approx 5.6$ সে.মি. (সঠিক মান $\\sqrt{5^2+6^2-2\\cdot 5\\cdot 6\\cos 60^\\circ} = \\sqrt{31} \\approx 5.57$ সে.মি.), $\\angle A \\approx 69^\\circ$ এবং $\\angle C \\approx 51^\\circ$। অর্থাৎ সবার ত্রিভুজ পরস্পর সর্বসম।"
+        },
+        {
+          "id": "ch10-kaj2",
+          "titleBn": "কাজ ২ (পৃ. ১৫১)",
+          "promptBn": "$\\triangle ABC$ ও $\\triangle DEF$-এ $BC = EF$, $\\angle B = \\angle E$ এবং $\\angle C = \\angle F$ হলে দেখাও যে, $\\triangle ABC \\cong \\triangle DEF$।",
+          "hintBn": "ত্রিভুজের তিন কোণের সমষ্টি $2$ সমকোণ ব্যবহার করে তৃতীয় কোণ সমান দেখাও, তারপর উপপাদ্য ৪ প্রয়োগ করো।",
+          "solutionBn": "$\\angle A + \\angle B + \\angle C = 180^\\circ = \\angle D + \\angle E + \\angle F$। যেহেতু $\\angle B = \\angle E$ ও $\\angle C = \\angle F$, তাই $\\angle A = \\angle D$। এখন $\\angle B = \\angle E$, $BC = EF$ এবং $\\angle C = \\angle F$ হওয়ায় উপপাদ্য ৪ (ASA) অনুসারে $\\triangle ABC \\cong \\triangle DEF$।"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "page",
+          "pageBn": "১৪৫"
+        },
+        {
+          "kind": "block",
+          "index": 0
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৪৬"
+        },
+        {
+          "kind": "block",
+          "index": 1
+        },
+        {
+          "kind": "block",
+          "index": 2
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৪৭"
+        },
+        {
+          "kind": "kaj",
+          "id": "ch10-kaj1"
+        },
+        {
+          "kind": "block",
+          "index": 3
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৪৮"
+        },
+        {
+          "kind": "example",
+          "id": "ch10-ex1"
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৪৯"
+        },
+        {
+          "kind": "block",
+          "index": 4
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫০"
+        },
+        {
+          "kind": "block",
+          "index": 5
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫১"
+        },
+        {
+          "kind": "kaj",
+          "id": "ch10-kaj2"
+        },
+        {
+          "kind": "example",
+          "id": "ch10-ex2"
+        },
+        {
+          "kind": "block",
+          "index": 6
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫২"
+        },
+        {
+          "kind": "block",
+          "index": 7
+        },
+        {
+          "kind": "block",
+          "index": 8
+        }
+      ]
+    },
+    {
+      "id": "ch10-l2",
+      "numberBn": "১০.২",
+      "titleBn": "সমদ্বিবাহু ও সমবাহু ত্রিভুজের উপপাদ্য এবং চতুর্ভুজ প্রসঙ্গ",
+      "titleEn": "Isosceles and Equilateral Triangle Theorems & Quadrilateral Context",
+      "summaryBn": "উপপাদ্য ২ (সমান বাহুর বিপরীত কোণ সমান), সমবাহু ত্রিভুজের কোণ ও মধ্যমা সম্পর্কিত প্রমাণ, এবং চতুর্ভুজ/সামান্তরিক সংক্রান্ত পাঠ্যবইয়ের তথ্য।",
+      "summaryEn": "Theorem 2 (angles opposite equal sides), proofs for equilateral triangles and medians, and how quadrilateral/parallelogram properties appear in this chapter.",
+      "contentBlocks": [
+        {
+          "type": "theorem",
+          "titleBn": "উপপাদ্য ২: সমদ্বিবাহু ত্রিভুজের বিপরীত কোণ (পৃ. ১৪৮)",
+          "bodyBn": "যদি কোনো ত্রিভুজের দুটি বাহু পরস্পর সমান হয়, তবে এদের বিপরীত কোণ দুটিও পরস্পর সমান হবে।",
+          "items": [
+            "বিশেষ নির্বচন: মনে করি, $\\triangle ABC$-এ $AB = AC$। প্রমাণ করতে হবে যে, $\\angle ABC = \\angle ACB$।",
+            "অঙ্কন: $\\angle BAC$-এর সমদ্বিখণ্ডক $AD$ আঁকি যেন তা $BC$-কে $D$ বিন্দুতে ছেদ করে।",
+            "প্রমাণ: $\\triangle ABD$ ও $\\triangle ACD$-এ $AB = AC$ (প্রদত্ত), $AD$ সাধারণ বাহু এবং অন্তর্ভুক্ত $\\angle BAD =$ অন্তর্ভুক্ত $\\angle CAD$ (অঙ্কনানুসারে)।",
+            "সুতরাং বাহু-কোণ-বাহু (SAS) উপপাদ্য অনুসারে $\\triangle ABD \\cong \\triangle ACD$। অতএব, $\\angle ABD = \\angle ACD$, অর্থাৎ $\\angle ABC = \\angle ACB$।"
+          ]
+        },
+        {
+          "type": "rule",
+          "titleBn": "সমবাহু ও সমদ্বিবাহু ত্রিভুজের গুরুত্বপূর্ণ ফলাফল",
+          "bodyBn": "সর্বসমতার উপপাদ্য প্রয়োগ করে অনুশীলনী ১০.১ ও ১০.২-এ নিচের গুরুত্বপূর্ণ ধর্মগুলো প্রমাণ করা হয়:",
+          "items": [
+            "সমবাহু ত্রিভুজের তিনটি কোণই পরস্পর সমান এবং প্রতিটির মান $60^\\circ$।",
+            "সমবাহু ত্রিভুজের তিনটি মধ্যমা ($AD, BE, CF$) পরস্পর সমান।",
+            "সমদ্বিবাহু ত্রিভুজের ভূমির প্রান্তবিন্দু থেকে বিপরীত সমান বাহুদ্বয়ের ওপর অঙ্কিত মধ্যমাদ্বয় পরস্পর সমান (SAS) এবং লম্বদ্বয়ও পরস্পর সমান (AAS/RHS)।"
+          ]
+        },
+        {
+          "type": "callout",
+          "titleBn": "চতুর্ভুজ, সামান্তরিক ও রম্বস সংক্রান্ত নোট",
+          "bodyBn": "সপ্তম শ্রেণির পাঠ্যবইয়ের দশম অধ্যায়ে (পৃষ্ঠা ১৪৫–১৬১) সামান্তরিক বা রম্বস সংক্রান্ত কোনো স্বতন্ত্র উপপাদ্য নেই। তবে সর্বসমতার প্রয়োগ হিসেবে চতুর্ভুজ সম্পর্কিত সমস্যা (যেমন অনুশীলনী ১০.২-এর নং ৫, ৬, ৯) এবং অনুশীলনী ১০.৩-এর নং ১ নৈর্ব্যক্তিকে সামান্তরিকের বিপরীত কোণ সমান ($\\angle B = \\angle D$) ও নং ৩-এ চতুর্ভুজের চার কোণের সমষ্টি $4$ সমকোণ ধর্মটি ব্যবহৃত হয়েছে। এছাড়া পাঠ্যবইয়ের ১০.৬ অনুচ্ছেদে সদৃশ চতুর্ভুজ আলোচনা করা হয়েছে।"
+        }
+      ],
+      "examples": [
+        {
+          "id": "ch10-ex3",
+          "labelBn": "সৃজনশীল উদাহরণ ১ (পৃ. ১৫৮)",
+          "problemBn": "$ABC$ সমবাহু ত্রিভুজের $AD, BE$ ও $CF$ তিনটি মধ্যমা। (ক) একটি সমকোণী সমদ্বিবাহু ত্রিভুজ আঁকো। (খ) দেখাও যে, $\\angle A = \\angle B = \\angle C$। (গ) প্রমাণ করো যে, $AD = BE = CF$।",
+          "steps": [
+            "(ক) $AB = BC$ নিয়ে $\\angle B = 90^\\circ$ করে $A, C$ যোগ করলে $\\triangle ABC$ একটি সমকোণী সমদ্বিবাহু ত্রিভুজ হবে।",
+            "(খ) $D$, $BC$-এর মধ্যবিন্দু হওয়ায় $BD = CD$। $\\triangle ABD$ ও $\\triangle ACD$-এ $AB = AC$ (সমবাহু), $BD = CD$, এবং $AD$ সাধারণ বাহু। সুতরাং SSS উপপাদ্যে $\\triangle ABD \\cong \\triangle ACD$, ফলে $\\angle B = \\angle C$। অনুরূপভাবে $BE$ মধ্যমা ব্যবহার করে দেখানো যায় $\\angle A = \\angle C$। অতএব $\\angle A = \\angle B = \\angle C$।",
+            "(গ) $AB = AC$ হওয়ায় $\\frac{1}{2}AB = \\frac{1}{2}AC$, অর্থাৎ $BF = CE$ (যেহেতু $F$ ও $E$ মধ্যবিন্দু)। এখন $\\triangle BEC$ ও $\\triangle BFC$-এ $CE = BF$, $BC$ সাধারণ বাহু, এবং অন্তর্ভুক্ত $\\angle BCE = \\angle CBF$ [কারণ $\\angle B = \\angle C$]। সুতরাং SAS উপপাদ্যে $\\triangle BEC \\cong \\triangle BFC$, ফলে $BE = CF$। অনুরূপভাবে $\\triangle ABD$ ও $\\triangle BAE$ থেকে $AD = BE$ পাওয়া যায়। অতএব, $AD = BE = CF$।"
+          ],
+          "answerBn": "(খ) $\\angle A = \\angle B = \\angle C$ এবং (গ) $AD = BE = CF$ (প্রমাণিত)"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "page",
+          "pageBn": "১৪৮"
+        },
+        {
+          "kind": "block",
+          "index": 0
+        },
+        {
+          "kind": "block",
+          "index": 1
+        },
+        {
+          "kind": "block",
+          "index": 2
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫৮"
+        },
+        {
+          "kind": "example",
+          "id": "ch10-ex3"
+        }
+      ]
+    },
+    {
+      "id": "ch10-l3",
+      "numberBn": "১০.৩",
+      "titleBn": "সদৃশতা, সদৃশ ত্রিভুজ, সদৃশ চতুর্ভুজ ও বাস্তব প্রয়োগ",
+      "titleEn": "Similarity, Similar Triangles, Quadrilaterals & Applications",
+      "summaryBn": "একই আকৃতির ছোট-বড় চিত্র (যেমন শহীদ মিনারের বিভিন্ন আকারের ছবি), ত্রিভুজের সদৃশতার চারটি শর্ত (SSS, SAS, AA, RHS), সদৃশ চতুর্ভুজ, সর্বসমতা ও সদৃশতার পার্থক্য এবং ছায়ার সাহায্যে উচ্চতা নির্ণয়।",
+      "summaryEn": "Same-shape figures at different scales, four triangle similarity criteria (SSS, SAS, AA, RHS), similar quadrilaterals, congruence vs similarity comparison, and shadow-height applications.",
+      "contentBlocks": [
+        {
+          "type": "definition",
+          "titleBn": "সদৃশতা কী?",
+          "bodyBn": "পাঠ্যবইয়ে প্রদর্শিত শহীদ মিনারের ছোট-বড় চিত্রগুলোর মতো একই আকৃতির কিন্তু ভিন্ন আকারের চিত্রগুলোকে সদৃশ চিত্র বলা হয়। সদৃশ চিত্রের বাহুগুলোর অনুপাত দ্বারা মূল চিত্রের তুলনায় বর্ধন বা সঙ্কোচন বোঝায়। দুটি সদৃশ চিত্রের আকার সমান হলে (অনুপাত $1:1$) তা সর্বসম চিত্রে পরিণত হয়। অর্থাৎ, সর্বসমতা হলো সদৃশতার একটি বিশেষ রূপ!"
+        },
+        {
+          "type": "rule",
+          "titleBn": "সদৃশ বহুভুজ বা ত্রিভুজের দুটি মূল বৈশিষ্ট্য",
+          "bodyBn": "দুটি ত্রিভুজ বা বহুভুজ (যেমন $\\triangle ABC$ ও $\\triangle LMN$) সদৃশ ($\\triangle ABC \\sim \\triangle LMN$) হলে:",
+          "items": [
+            "অনুরূপ কোণগুলো পরস্পর সমান: $\\angle A = \\angle L,\\; \\angle B = \\angle M,\\; \\angle C = \\angle N$।",
+            "অনুরূপ বাহুগুলো সমানুপাতিক: $\\frac{AB}{LM} = \\frac{BC}{MN} = \\frac{CA}{NL} = \\text{ধ্রুবক}$ (স্কেল গুণক বা ratio)।"
+          ]
+        },
+        {
+          "type": "table",
+          "titleBn": "সর্বসমতা ও সদৃশতার মধ্যে পার্থক্য",
+          "bodyBn": "দুটি জ্যামিতিক ধারণার মূল তুলনা:",
+          "headers": [
+            "বৈশিষ্ট্য",
+            "সর্বসমতা ($\\cong$)",
+            "সদৃশতা ($\\sim$)"
+          ],
+          "rows": [
+            [
+              "আকৃতি (Shape)",
+              "একই",
+              "একই"
+            ],
+            [
+              "আকার (Size)",
+              "অবশ্যই হুবহু সমান",
+              "সমান হতে পারে বা ছোট-বড় হতে পারে"
+            ],
+            [
+              "অনুরূপ কোণ",
+              "সমান",
+              "সমান"
+            ],
+            [
+              "অনুরূপ বাহু",
+              "সমান (অনুপাত $1:1$)",
+              "সমানুপাতিক (অনুপাত যেকোনো ধ্রুবক $k$)"
+            ],
+            [
+              "পারস্পরিক সম্পর্ক",
+              "প্রতিটি সর্বসম চিত্রই সদৃশ",
+              "প্রতিটি সদৃশ চিত্র সর্বসম নাও হতে পারে"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "titleBn": "ত্রিভুজের সদৃশতার চারটি শর্ত (১০.৫, পৃ. ১৫৬)",
+          "bodyBn": "নিচের যেকোনো একটি শর্ত পূরণ করলেই দুটি ত্রিভুজ সদৃশ হয়:",
+          "items": [
+            "শর্ত ১ (বাহু-বাহু-বাহু / SSS): একটি ত্রিভুজের তিন বাহু অপরটির তিন বাহুর সমানুপাতিক হলে ত্রিভুজ দুটি সদৃশ। যেমন $(2, 4, 5)$ ও $(4, 8, 10)$ বাহুবিশিষ্ট ত্রিভুজ (অনুপাত $1:2$)।",
+            "শর্ত ২ (বাহু-কোণ-বাহু / SAS): একটির দুই বাহু অপরটির দুই বাহুর সমানুপাতিক এবং বাহু দুটির অন্তর্ভুক্ত কোণ দুটি সমান হলে ত্রিভুজ দুটি সদৃশ। যেমন $(3, 5)$ ও $(30, 50)$ (অনুপাত $1:10$) এবং অন্তর্ভুক্ত কোণ সমান।",
+            "শর্ত ৩ (কোণ-কোণ / AA): একটির দুটি কোণ অপরটির দুটি কোণের সমান হলে (ফলে তৃতীয় কোণটিও সমান হয়) ত্রিভুজ দুটি সদৃশ।",
+            "শর্ত ৪ (অতিভুজ-বাহু / RHS): দুটি সমকোণী ত্রিভুজের অতিভুজ ও একটি বাহু যথাক্রমে সমানুপাতিক হলে ত্রিভুজ দুটি সদৃশ। যেমন $(6, 15)$ ও $(2, 5)$ (অনুপাত $3:1$)।"
+          ]
+        },
+        {
+          "type": "definition",
+          "titleBn": "সদৃশ চতুর্ভুজ (১০.৬, পৃ. ১৫৭)",
+          "bodyBn": "দুটি চতুর্ভুজ সদৃশ হলে তাদের (ক) অনুরূপ কোণগুলো সমান এবং (খ) অনুরূপ বাহুগুলো সমানুপাতিক হয়। যেমন $KLMN$ ও $WXYZ$ চতুর্ভুজে $\\angle K = \\angle W = 45^\\circ$ এবং বাহুগুলোর দৈর্ঘ্য যথাক্রমে $(3, 2, 3, 2.5)$ ও $(6, 4, 6, 5)$ হলে প্রতিটি অনুরূপ বাহুর অনুপাত $\\frac{1}{2}$ এবং অনুরূপ কোণগুলো সমান, তাই চতুর্ভুজ দুটি সদৃশ। লক্ষ্য রেখো, চতুর্ভুজের ক্ষেত্রে কেবল বাহু সমানুপাতিক হলেই কোণ সমান নাও হতে পারে (যেমন বর্গ ও রম্বস), তাই সদৃশতা যাচাইয়ের সময় অনুরূপ কোণ ও বাহুর অনুপাত উভয়ই দেখা উচিত।"
+        }
+      ],
+      "examples": [
+        {
+          "id": "ch10-ex4",
+          "labelBn": "প্রয়োগ উদাহরণ (ছায়া ও উচ্চতা)",
+          "problemBn": "$1$ মিটার দৈর্ঘ্যের একটি লাঠি মাটিতে খাড়া অবস্থায় $0.4$ মিটার ছায়া ফেলে। একই সময়ে একটি খাড়া গাছের ছায়ার দৈর্ঘ্য $7$ মিটার হলে গাছটির উচ্চতা কত?",
+          "steps": [
+            "একই সময়ে সূর্যের আলোর কোণ সমান হওয়ায় লাঠি ও তার ছায়া এবং গাছ ও তার ছায়া দ্বারা গঠিত দুটি সমকোণী ত্রিভুজ পরস্পর সদৃশ (AA শর্ত)।",
+            "ধরি, গাছটির উচ্চতা $h$ মিটার। সদৃশ ত্রিভুজের অনুরূপ বাহুগুলো সমানুপাতিক বলে:",
+            "$\\frac{\\text{গাছের উচ্চতা}}{\\text{লাঠির দৈর্ঘ্য}} = \\frac{\\text{গাছের ছায়া}}{\\text{লাঠির ছায়া}} \\implies \\frac{h}{1} = \\frac{7}{0.4}$",
+            "$h = \\frac{7 \\times 10}{4} = \\frac{70}{4} = 17.5$ মিটার।"
+          ],
+          "answerBn": "$17.5$ মিটার"
+        }
+      ],
+      "kajActivities": [
+        {
+          "id": "ch10-kaj3",
+          "titleBn": "কাজ (পৃ. ১৫৪ ও ১৫৭)",
+          "promptBn": "দুটি ভিন্ন আকারের ত্রিভুজ এঁকে তাদের তিনটি কোণ ও বাহুর দৈর্ঘ্য পরিমাপ করে অনুপাত বের করো। একইভাবে দুটি আয়তাকার কাগজের দৈর্ঘ্য ও প্রস্থের অনুপাত দেখে সদৃশ জোড়া চিহ্নিত করো।",
+          "hintBn": "একটি আয়তক্ষেত্রের দৈর্ঘ্য ও প্রস্থ যথাক্রমে $a, b$ এবং অপরটির $c, d$ হলে $\\frac{a}{c} = \\frac{b}{d}$ হলে তারা সদৃশ।",
+          "solutionBn": "সদৃশ ত্রিভুজ বা আয়তক্ষেত্রে অনুরূপ কোণ সমান (আয়তের সব কোণ $90^\\circ$) এবং অনুরূপ বাহুর অনুপাত সর্বদা একই ধ্রুবক হয়। যেমন $4 \\times 2$ ও $8 \\times 4$ মাপের দুটি আয়ত সদৃশ (অনুপাত $1:2$), কিন্তু $4 \\times 2$ ও $6 \\times 4$ সদৃশ নয় ($\\frac{4}{6} \\neq \\frac{2}{4}$ )।"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "page",
+          "pageBn": "১৫৩"
+        },
+        {
+          "kind": "block",
+          "index": 0
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫৪"
+        },
+        {
+          "kind": "kaj",
+          "id": "ch10-kaj3"
+        },
+        {
+          "kind": "block",
+          "index": 1
+        },
+        {
+          "kind": "block",
+          "index": 2
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫৬"
+        },
+        {
+          "kind": "block",
+          "index": 3
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৫৭"
+        },
+        {
+          "kind": "block",
+          "index": 4
+        },
+        {
+          "kind": "page",
+          "pageBn": "১৬০"
+        },
+        {
+          "kind": "example",
+          "id": "ch10-ex4"
+        }
+      ]
+    }
+  ],
+  "realLifeApplications": [
+    {
+      "id": "ch10-app1",
+      "titleBn": "কারখানায় একই মাপের বোতল, বিস্কুট বা ইট তৈরি",
+      "titleEn": "Identical Bottles, Biscuits & Bricks in Factories",
+      "categoryBn": "শিল্প ও উৎপাদন (সর্বসমতা)",
+      "scenarioBn": "বাংলাদেশের বিস্কুট কারখানা, পানীয় বোতলজাতকরণ প্ল্যান্ট কিংবা ইটভাটার ছাঁচে প্রতিদিন হাজার হাজার পণ্য তৈরি হয়, যেগুলোর প্রতিটি একই আকার ও আকৃতির হতে হয়।",
+      "howMathHelpsBn": "একই ছাঁচ (মোল্ড) থেকে তৈরি প্রতিটি বিস্কুট, বোতল বা ইট পরস্পর সর্বসম ($\\cong$)। এতে কার্টনে সাজানো, ওজন ঠিক রাখা এবং গাঁথুনি মজবুত করা সহজ হয়।",
+      "miniExampleBn": "একটি ইটের মাপ $9.5\\text{ ইঞ্চি} \\times 4.5\\text{ ইঞ্চি} \\times 2.75\\text{ ইঞ্চি}$ হলে দেয়ালের প্রতিটি ইট হুবহু সর্বসম হওয়ায় সমান সারিতে গাঁথুনি হয়।",
+      "icon": "Factory"
+    },
+    {
+      "id": "ch10-app2",
+      "titleBn": "বাড়ির নকশা বা মানচিত্রের স্কেল মডেল",
+      "titleEn": "Architectural Floor Plans & Scale Maps",
+      "categoryBn": "স্থাপত্য ও মানচিত্র (সদৃশতা)",
+      "scenarioBn": "ঢাকা বা চট্টগ্রামে একটি বহুতল ভবন তৈরির আগে প্রকৌশলীরা কাগজে ছোট নকশা আঁকেন, আবার পাঠ্যবইয়ে পুরো বাংলাদেশের মানচিত্র একটি পাতায় দেখানো হয়।",
+      "howMathHelpsBn": "কাগজের নকশা ও আসল বাড়ি পরস্পর সদৃশ ($\\sim$)—সব কোণ সমান থাকে এবং সব দৈর্ঘ্য একটি নির্দিষ্ট স্কেল অনুপাতে ছোট করে আঁকা হয়।",
+      "miniExampleBn": "স্কেল $1 : 100$ হলে নকশায় $5$ সে.মি. দৈর্ঘ্যের একটি ঘরের আসল দৈর্ঘ্য হবে $5 \\times 100 = 500$ সে.মি. $= 5$ মিটার।",
+      "icon": "Map"
+    },
+    {
+      "id": "ch10-app3",
+      "titleBn": "ছায়ার দৈর্ঘ্য মেপে গাছ বা ভবনের উচ্চতা নির্ণয়",
+      "titleEn": "Measuring Tree or Building Height Using Shadows",
+      "categoryBn": "বাস্তব পরিমাপ (সদৃশ ত্রিভুজ)",
+      "scenarioBn": "গ্রামের স্কুলের মাঠে দাঁড়িয়ে থাকা উঁচু নারকেল গাছ, তালগাছ বা স্কুল ভবনের ওপর না উঠেই তার উচ্চতা বের করতে চান একজন শিক্ষার্থী।",
+      "howMathHelpsBn": "একই সময়ে সূর্যের রশ্মি একই কোণে পড়ে বলে মাটিতে দাঁড়ানো লাঠি-ছায়ার ত্রিভুজ এবং গাছ-ছায়ার ত্রিভুজ AA শর্তে সদৃশ হয়। অনুপাত সূত্র ব্যবহার করে সহজেই উচ্চতা বের করা যায়।",
+      "miniExampleBn": "$1$ মি. লাঠির ছায়া $0.4$ মি. এবং গাছের ছায়া $7$ মি. হলে গাছের উচ্চতা $= \\frac{7}{0.4} = 17.5$ মিটার।",
+      "icon": "Trees"
+    },
+    {
+      "id": "ch10-app4",
+      "titleBn": "ফটোকপি মেশিনে ছবি ছোট-বড় করা (জুম)",
+      "titleEn": "Photocopy Zooming & Resizing Documents",
+      "categoryBn": "দৈনন্দিন সেবা (সদৃশতা ও সর্বসমতা)",
+      "scenarioBn": "নীলক্ষেত বা স্কুলের পাশের ফটোকপির দোকানে কখনো মূল কাগজের সমান ($100\\%$) কপি, কখনো আবার বড় পোস্টার ($200\\%$) বা ছোট হ্যান্ডনোট ($50\\%$) বের করা হয়।",
+      "howMathHelpsBn": "$100\\%$ কপি মূল কাগজের সর্বসম, আর জুম-ইন বা জুম-আউট করা কপি মূল কাগজের সদৃশ—কারণ লেখা ও ছবির আকৃতি বিকৃত না করে সব বাহু একই অনুপাতে বড় বা ছোট হয়।",
+      "miniExampleBn": "একটি $10\\text{ সে.মি.} \\times 15\\text{ সে.মি.}$ ছবি $150\\%$ জুম করলে নতুন মাপ হবে $15\\text{ সে.মি.} \\times 22.5\\text{ সে.মি.}$।",
+      "icon": "Printer"
+    },
+    {
+      "id": "ch10-app5",
+      "titleBn": "স্মার্টফোনের ক্যামেরা ও শ্রেণিকক্ষের প্রজেক্টর",
+      "titleEn": "Smartphone Camera & Classroom Projector",
+      "categoryBn": "প্রযুক্তি ও আলোকবিজ্ঞান (সদৃশতা)",
+      "scenarioBn": "স্মার্টফোনে জাতীয় স্মৃতিসৌধ বা শহীদ মিনারের ছবি তুললে বিশাল স্থাপনাটি ছোট পর্দায় হুবহু ধরা পড়ে; আবার শ্রেণিকক্ষের মাল্টিমিডিয়া প্রজেক্টর ছোট স্লাইডকে বড় পর্দায় প্রদর্শন করে।",
+      "howMathHelpsBn": "ক্যামেরার লেন্স বা প্রজেক্টরের আলোকরশ্মি বিপ্রতীপ কোণ ও সমান্তরাল তলের কারণে সদৃশ ত্রিভুজ তৈরি করে। তাই পর্দার দূরত্ব যত বাড়ে, ছবির আকারও সমানুপাতিকভাবে তত বড় হয়।",
+      "miniExampleBn": "প্রজেক্টর থেকে পর্দার দূরত্ব দ্বিগুণ করলে পর্দায় প্রদর্শিত ছবির প্রস্থ ও উচ্চতাও দ্বিগুণ হয় (আকৃতি একই থাকে)।",
+      "icon": "Camera"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ch10-e1",
+      "exerciseSet": "অনুশীলনী ১০.১",
+      "numberBn": "১",
+      "type": "proof",
+      "difficulty": "easy",
+      "questionBn": "$\\triangle ABC$-এ $CD$, $AB$ বাহুর লম্ব সমদ্বিখণ্ডক ($D$ বিন্দু $AB$-এর ওপর)। প্রমাণ করো যে, $\\triangle ADC \\cong \\triangle BDC$।",
+      "hintBn": "লম্ব সমদ্বিখণ্ডক মানে $AD = BD$ এবং $\\angle ADC = \\angle BDC = 90^\\circ$।",
+      "steps": [
+        "যেহেতু $CD$, $AB$-এর লম্ব সমদ্বিখণ্ডক, তাই $AD = BD$ এবং $\\angle ADC = \\angle BDC = 90^\\circ$।",
+        "$\\triangle ADC$ ও $\\triangle BDC$-এ: $AD = BD$, অন্তর্ভুক্ত $\\angle ADC =$ অন্তর্ভুক্ত $\\angle BDC = 90^\\circ$, এবং $CD$ সাধারণ বাহু।",
+        "সুতরাং বাহু-কোণ-বাহু (SAS) উপপাদ্য অনুযায়ী, $\\triangle ADC \\cong \\triangle BDC$।"
+      ],
+      "answerDisplayBn": "$\\triangle ADC \\cong \\triangle BDC$ (SAS উপপাদ্যে প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e2",
+      "exerciseSet": "অনুশীলনী ১০.১",
+      "numberBn": "২",
+      "type": "proof",
+      "difficulty": "easy",
+      "questionBn": "$ABCD$ চতুর্ভুজের $AC$ কর্ণ সংযুক্ত। চিত্রে $CD = CB$ এবং $\\angle DCA = \\angle BCA$। প্রমাণ করো যে, $AB = AD$।",
+      "hintBn": "$\\triangle ACD$ এবং $\\triangle ACB$-এর মধ্যে SAS শর্ত প্রয়োগ করো।",
+      "steps": [
+        "$\\triangle ACD$ এবং $\\triangle ACB$-এ: $CD = CB$ (প্রদত্ত)।",
+        "$AC$ সাধারণ বাহু।",
+        "অন্তর্ভুক্ত $\\angle DCA =$ অন্তর্ভুক্ত $\\angle BCA$ (প্রদত্ত)।",
+        "সুতরাং SAS উপপাদ্য অনুযায়ী $\\triangle ACD \\cong \\triangle ACB$।",
+        "অতএব, অনুরূপ বাহু $AD = AB$, অর্থাৎ $AB = AD$।"
+      ],
+      "answerDisplayBn": "$AB = AD$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e3",
+      "exerciseSet": "অনুশীলনী ১০.১",
+      "numberBn": "৩",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "$ABCD$ চতুর্ভুজের $AC$ কর্ণ সংযুক্ত। চিত্রে $\\angle BAC = \\angle ACD$ এবং $AB = DC$। প্রমাণ করো যে, $AD = BC$, $\\angle CAD = \\angle ACB$ এবং $\\angle ADC = \\angle ABC$।",
+      "hintBn": "$\\triangle ABC$ এবং $\\triangle CDA$-এ সাধারণ বাহু $AC$ ধরে SAS উপপাদ্য ব্যবহার করো।",
+      "steps": [
+        "$\\triangle ABC$ এবং $\\triangle CDA$-এ: $AB = DC$ (প্রদত্ত)।",
+        "$AC$ সাধারণ বাহু এবং অন্তর্ভুক্ত $\\angle BAC =$ অন্তর্ভুক্ত $\\angle ACD$ (প্রদত্ত)।",
+        "সুতরাং SAS উপপাদ্য অনুযায়ী $\\triangle ABC \\cong \\triangle CDA$।",
+        "সর্বসম ত্রিভুজদ্বয়ের অনুরূপ বাহু ও অনুরূপ কোণ সমান বলে: $BC = AD$ (অর্থাৎ $AD = BC$), $\\angle ACB = \\angle CAD$ (অর্থাৎ $\\angle CAD = \\angle ACB$) এবং $\\angle ABC = \\angle ADC$ (অর্থাৎ $\\angle ADC = \\angle ABC$)।"
+      ],
+      "answerDisplayBn": "$AD = BC$, $\\angle CAD = \\angle ACB$ ও $\\angle ADC = \\angle ABC$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e4",
+      "exerciseSet": "অনুশীলনী ১০.১",
+      "numberBn": "৬",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "একই ভূমি $BC$-এর ওপর $\\triangle ABC$ এবং $\\triangle DBC$ দুটি সমদ্বিবাহু ত্রিভুজ (যেখানে $AB = AC$ এবং $DB = DC$, $A$ ও $D$ বিন্দু $BC$-এর একই পাশে)। প্রমাণ করো যে, $\\triangle ABD \\cong \\triangle ACD$।",
+      "hintBn": "উপপাদ্য ২ ব্যবহার করে $\\angle ABD = \\angle ACD$ বের করে SAS, অথবা সরাসরি $AD$ সাধারণ বাহু নিয়ে SSS প্রয়োগ করো।",
+      "steps": [
+        "$\\triangle ABC$-এ $AB = AC$ হওয়ায় $\\angle ABC = \\angle ACB$ [উপপাদ্য ২]।",
+        "$\\triangle DBC$-এ $DB = DC$ হওয়ায় $\\angle DBC = \\angle DCB$ [উপপাদ্য ২]।",
+        "বিয়োগ করে পাই, $\\angle ABC - \\angle DBC = \\angle ACB - \\angle DCB$, অর্থাৎ $\\angle ABD = \\angle ACD$।",
+        "এখন $\\triangle ABD$ ও $\\triangle ACD$-এ: $AB = AC$, $BD = CD$, এবং অন্তর্ভুক্ত $\\angle ABD = \\angle ACD$।",
+        "সুতরাং SAS উপপাদ্য অনুযায়ী $\\triangle ABD \\cong \\triangle ACD$। (বিকল্প: $AD$ সাধারণ বাহু ধরে সরাসরি SSS উপপাদ্যেও প্রমাণিত হয়।)"
+      ],
+      "answerDisplayBn": "$\\triangle ABD \\cong \\triangle ACD$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e5",
+      "exerciseSet": "অনুশীলনী ১০.১",
+      "numberBn": "৮",
+      "type": "proof",
+      "difficulty": "easy",
+      "questionBn": "প্রমাণ করো যে, সমবাহু ত্রিভুজের কোণগুলো পরস্পর সমান।",
+      "hintBn": "দুই জোড়া সমান বাহুতে পরপর উপপাদ্য ২ প্রয়োগ করো।",
+      "steps": [
+        "মনে করি, $\\triangle ABC$ একটি সমবাহু ত্রিভুজ, অর্থাৎ $AB = BC = CA$। প্রমাণ করতে হবে, $\\angle A = \\angle B = \\angle C$।",
+        "যেহেতু $AB = AC$, তাই তাদের বিপরীত কোণ সমান: $\\angle C = \\angle B$ [উপপাদ্য ২]।",
+        "আবার $AB = BC$, তাই তাদের বিপরীত কোণ সমান: $\\angle C = \\angle A$ [উপপাদ্য ২]।",
+        "সুতরাং, $\\angle A = \\angle B = \\angle C$।"
+      ],
+      "answerDisplayBn": "$\\angle A = \\angle B = \\angle C$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e6",
+      "exerciseSet": "অনুশীলনী ১০.২",
+      "numberBn": "১",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "$\\triangle ABC$-এ $AB = AC$ এবং $O$, $\\triangle ABC$-এর অভ্যন্তরে এমন একটি বিন্দু যেন $OB = OC$ হয়। প্রমাণ করো যে, $\\angle AOB = \\angle AOC$।",
+      "hintBn": "$A, O$ যোগ করে $\\triangle AOB$ ও $\\triangle AOC$-এ SSS উপপাদ্য প্রয়োগ করো।",
+      "steps": [
+        "$A$ ও $O$ বিন্দু যোগ করি।",
+        "$\\triangle AOB$ ও $\\triangle AOC$-এ: $AB = AC$ (প্রদত্ত), $OB = OC$ (প্রদত্ত), এবং $AO$ সাধারণ বাহু।",
+        "সুতরাং বাহু-বাহু-বাহু (SSS) উপপাদ্য অনুযায়ী $\\triangle AOB \\cong \\triangle AOC$।",
+        "অতএব, অনুরূপ কোণ $\\angle AOB = \\angle AOC$।"
+      ],
+      "answerDisplayBn": "$\\angle AOB = \\angle AOC$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e7",
+      "exerciseSet": "অনুশীলনী ১০.২",
+      "numberBn": "৪",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "চিত্রে $D, B, C, E$ একই সরলরেখায় অবস্থিত, $AB = AC$ এবং $\\angle BAD = \\angle CAE$। প্রমাণ করো যে, $AD = AE$।",
+      "hintBn": "$\\angle ABC = \\angle ACB$ ব্যবহার করে সম্পূরক কোণ $\\angle ABD = \\angle ACE$ দেখাও, তারপর ASA প্রয়োগ করো।",
+      "steps": [
+        "$\\triangle ABC$-এ $AB = AC$ বলে $\\angle ABC = \\angle ACB$ [উপপাদ্য ২]।",
+        "$D, B, C, E$ একই সরলরেখায় হওয়ায় $\\angle ABD + \\angle ABC = 180^\\circ$ এবং $\\angle ACE + \\angle ACB = 180^\\circ$।",
+        "তাই $\\angle ABD = 180^\\circ - \\angle ABC = 180^\\circ - \\angle ACB = \\angle ACE$।",
+        "এখন $\\triangle ABD$ ও $\\triangle ACE$-এ: $\\angle BAD = \\angle CAE$ (প্রদত্ত), $AB = AC$ (প্রদত্ত), এবং $\\angle ABD = \\angle ACE$।",
+        "সুতরাং কোণ-বাহু-কোণ (ASA) উপপাদ্য অনুযায়ী $\\triangle ABD \\cong \\triangle ACE$। অতএব, $AD = AE$।"
+      ],
+      "answerDisplayBn": "$AD = AE$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e8",
+      "exerciseSet": "অনুশীলনী ১০.২",
+      "numberBn": "৫",
+      "type": "proof",
+      "difficulty": "easy",
+      "questionBn": "$ABCD$ চতুর্ভুজে $AC$ কর্ণ $\\angle BAD$ এবং $\\angle BCD$-এর সমদ্বিখণ্ডক। প্রমাণ করো যে, $\\angle B = \\angle D$।",
+      "hintBn": "$\\triangle ABC$ এবং $\\triangle ADC$-এ সাধারণ বাহু $AC$ নিয়ে ASA উপপাদ্য ব্যবহার করো।",
+      "steps": [
+        "$\\triangle ABC$ এবং $\\triangle ADC$-এ: $\\angle BAC = \\angle DAC$ [কারণ $AC$, $\\angle BAD$-এর সমদ্বিখণ্ডক]।",
+        "$\\angle BCA = \\angle DCA$ [কারণ $AC$, $\\angle BCD$-এর সমদ্বিখণ্ডক]।",
+        "$AC$ সাধারণ বাহু।",
+        "সুতরাং কোণ-বাহু-কোণ (ASA) উপপাদ্য অনুযায়ী $\\triangle ABC \\cong \\triangle ADC$।",
+        "অতএব, অনুরূপ কোণ $\\angle B = \\angle D$।"
+      ],
+      "answerDisplayBn": "$\\angle B = \\angle D$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e9",
+      "exerciseSet": "অনুশীলনী ১০.২",
+      "numberBn": "৬",
+      "type": "proof",
+      "difficulty": "hard",
+      "questionBn": "$ABCD$ চতুর্ভুজে $AB$ এবং $CD$ পরস্পর সমান ও সমান্তরাল এবং $AC$ ও $BD$ কর্ণ দুটি $O$ বিন্দুতে ছেদ করেছে। প্রমাণ করো যে, $AD = BC$।",
+      "hintBn": "একান্তর কোণ সমান দেখিয়ে প্রথমে $\\triangle AOB \\cong \\triangle COD$ প্রমাণ করো, এরপর $\\triangle AOD \\cong \\triangle COB$ থেকে $AD = BC$ পাও।",
+      "steps": [
+        "যেহেতু $AB \\parallel CD$ এবং $AC$ ছেদক, তাই একান্তর $\\angle OAB = \\angle OCD$। অনুরূপে $BD$ ছেদক হওয়ায় একান্তর $\\angle OBA = \\angle ODC$।",
+        "$\\triangle AOB$ ও $\\triangle COD$-এ: $\\angle OAB = \\angle OCD$, $\\angle OBA = \\angle ODC$, এবং $AB = CD$ (প্রদত্ত)।",
+        "সুতরাং ASA উপপাদ্য অনুযায়ী $\\triangle AOB \\cong \\triangle COD$। অতএব, $AO = CO$ এবং $BO = DO$।",
+        "এখন $\\triangle AOD$ ও $\\triangle COB$-এ: $AO = CO$, $DO = BO$, এবং অন্তর্ভুক্ত $\\angle AOD =$ অন্তর্ভুক্ত $\\angle COB$ [বিপ্রতীপ কোণ]।",
+        "সুতরাং SAS উপপাদ্য অনুযায়ী $\\triangle AOD \\cong \\triangle COB$। অতএব, $AD = BC$।"
+      ],
+      "answerDisplayBn": "$AD = BC$ (প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e10",
+      "exerciseSet": "অনুশীলনী ১০.২",
+      "numberBn": "৯",
+      "type": "proof",
+      "difficulty": "easy",
+      "questionBn": "$ABCD$ চতুর্ভুজের $AB = AD$ এবং $\\angle B = \\angle D =$ এক সমকোণ। প্রমাণ করো যে, $\\triangle ABC \\cong \\triangle ADC$।",
+      "hintBn": "সমকোণী ত্রিভুজে সাধারণ অতিভুজ $AC$ নিয়ে RHS উপপাদ্য প্রয়োগ করো।",
+      "steps": [
+        "$A, C$ যোগ করলে দুটি সমকোণী ত্রিভুজ $\\triangle ABC$ ও $\\triangle ADC$ উৎপন্ন হয় (কারণ $\\angle B = \\angle D = 90^\\circ$)।",
+        "উভয় সমকোণী ত্রিভুজের অতিভুজ $AC =$ অতিভুজ $AC$ (সাধারণ বাহু)।",
+        "এবং বাহু $AB = AD$ (প্রদত্ত)।",
+        "সুতরাং সমকোণী ত্রিভুজের অতিভুজ-বাহু (RHS) উপপাদ্য অনুযায়ী, $\\triangle ABC \\cong \\triangle ADC$।"
+      ],
+      "answerDisplayBn": "$\\triangle ABC \\cong \\triangle ADC$ (RHS উপপাদ্যে প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e11",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "১",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "চিত্রে $ABCD$ একটি সামান্তরিক। $\\angle B =$ কত?",
+      "options": [
+        "$\\angle C$",
+        "$\\angle D$",
+        "$\\angle A - \\angle D$",
+        "$\\angle C - \\angle D$"
+      ],
+      "correctOptionIndex": 1,
+      "hintBn": "সামান্তরিকের বিপরীত কোণগুলো পরস্পর সমান।",
+      "steps": [
+        "সামান্তরিক $ABCD$-এর বিপরীত কোণগুলো পরস্পর সমান।",
+        "$\\angle B$-এর বিপরীত কোণ হলো $\\angle D$, তাই $\\angle B = \\angle D$।"
+      ],
+      "answerDisplayBn": "(খ) $\\angle D$"
+    },
+    {
+      "id": "ch10-e12",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "২",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\triangle ABC$-এ $\\angle B > \\angle C$ হলে নিচের কোনটি সঠিক?",
+      "options": [
+        "$BC > AC$",
+        "$AB > AC$",
+        "$AC > BC$",
+        "$AC > AB$"
+      ],
+      "correctOptionIndex": 3,
+      "hintBn": "কোনো ত্রিভুজের বৃহত্তর কোণের বিপরীত বাহু ক্ষুদ্রতর কোণের বিপরীত বাহু অপেক্ষা বৃহত্তর।",
+      "steps": [
+        "$\\triangle ABC$-এ $\\angle B$-এর বিপরীত বাহু $AC$ এবং $\\angle C$-এর বিপরীত বাহু $AB$।",
+        "যেহেতু $\\angle B > \\angle C$, তাই বৃহত্তর কোণের বিপরীত বাহু হিসেবে $AC > AB$।"
+      ],
+      "answerDisplayBn": "(ঘ) $AC > AB$"
+    },
+    {
+      "id": "ch10-e13",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "৩",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "চতুর্ভুজের চার কোণের সমষ্টি কত?",
+      "options": [
+        "১ সমকোণ",
+        "২ সমকোণ",
+        "৩ সমকোণ",
+        "৪ সমকোণ"
+      ],
+      "correctOptionIndex": 3,
+      "hintBn": "একটি কর্ণ চতুর্ভুজকে দুটি ত্রিভুজে ভাগ করে; প্রতি ত্রিভুজের তিন কোণের সমষ্টি ২ সমকোণ।",
+      "steps": [
+        "চতুর্ভুজের একটি কর্ণ চতুর্ভুজটিকে দুটি ত্রিভুজে বিভক্ত করে।",
+        "তাই চার কোণের সমষ্টি $= 2 \\times 2$ সমকোণ $= 4$ সমকোণ ($360^\\circ$)।"
+      ],
+      "answerDisplayBn": "(ঘ) ৪ সমকোণ"
+    },
+    {
+      "id": "ch10-e14",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "৬",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "চিত্রে $\\triangle PTN$-এর বাহুগুলো $PN = 3$, $PT = 4$, $TN = 5$ এবং $\\triangle RWT$-এ $TR = 9$, $WR = 12$ ও $WN = 10$ (যেখানে $N$ বিন্দু $WT$ বাহুর ওপর, তাই $WT = TN + WN$)। দেখাও যে, $\\triangle PTN$ এবং $\\triangle RWT$ সদৃশ।",
+      "hintBn": "প্রথমে $WT = 5 + 10 = 15$ বের করো এবং অনুরূপ বাহুগুলোর অনুপাত যাচাই করো।",
+      "steps": [
+        "এখানে $WT = TN + WN = 5 + 10 = 15$।",
+        "ত্রিভুজ দুটির অনুরূপ বাহুগুলোর অনুপাত নির্ণয় করি:",
+        "$\\frac{PN}{TR} = \\frac{3}{9} = \\frac{1}{3}$, $\\frac{PT}{WR} = \\frac{4}{12} = \\frac{1}{3}$ এবং $\\frac{TN}{WT} = \\frac{5}{15} = \\frac{1}{3}$।",
+        "যেহেতু তিনটি অনুরূপ বাহুর অনুপাত সমান ($\\frac{1}{3}$), তাই বাহু-বাহু-বাহু (SSS) সদৃশতা শর্ত অনুযায়ী $\\triangle PTN \\sim \\triangle RWT$।"
+      ],
+      "answerDisplayBn": "$\\triangle PTN \\sim \\triangle RWT$ (SSS সদৃশতা শর্তে প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e15",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "৭",
+      "type": "proof",
+      "difficulty": "medium",
+      "questionBn": "চিত্রে $DY$ রেখাংশ $\\angle CDW$ কোণটির সমদ্বিখণ্ডক এবং $CD = 6.75$, $DY = 9$, $DW = 12$। দেখাও যে, $\\triangle CDY$ ও $\\triangle YDW$ সদৃশ।",
+      "hintBn": "$\\angle CDY = \\angle YDW$ এবং $\\frac{CD}{DY}$ ও $\\frac{DY}{DW}$ অনুপাত দুটি হিসাব করো।",
+      "steps": [
+        "যেহেতু $DY$, $\\angle CDW$-এর সমদ্বিখণ্ডক, তাই $\\angle CDY = \\angle YDW$।",
+        "অন্তর্ভুক্ত কোণদ্বয় সংলগ্ন বাহুগুলোর অনুপাত: $\\frac{CD}{DY} = \\frac{6.75}{9} = 0.75 = \\frac{3}{4}$ এবং $\\frac{DY}{DW} = \\frac{9}{12} = 0.75 = \\frac{3}{4}$।",
+        "অর্থাৎ $\\frac{CD}{DY} = \\frac{DY}{DW}$ এবং অন্তর্ভুক্ত $\\angle CDY = \\angle YDW$।",
+        "সুতরাং বাহু-কোণ-বাহু (SAS) সদৃশতা শর্ত অনুযায়ী $\\triangle CDY \\sim \\triangle YDW$।"
+      ],
+      "answerDisplayBn": "$\\triangle CDY \\sim \\triangle YDW$ (SAS সদৃশতা শর্তে প্রমাণিত)"
+    },
+    {
+      "id": "ch10-e16",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "৮(ক)",
+      "type": "numeric",
+      "difficulty": "easy",
+      "questionBn": "একজোড়া সদৃশ সমকোণী ত্রিভুজের ছোটটির বাহুগুলোর দৈর্ঘ্য $y$ (অতিভুজ), $6$ ও $8$ এবং বড়টির অনুরূপ বাহুগুলোর দৈর্ঘ্য $20$ (অতিভুজ), $12$ ও $16$। $y$-এর মান কত?",
+      "correctAnswer": "10",
+      "acceptedAnswers": [
+        "10",
+        "১০"
+      ],
+      "hintBn": "অনুরূপ বাহুর অনুপাত $\\frac{y}{20} = \\frac{6}{12}$ সমীকরণটি সমাধান করো।",
+      "steps": [
+        "সদৃশ ত্রিভুজের অনুরূপ বাহুগুলো সমানুপাতিক: $\\frac{y}{20} = \\frac{6}{12} = \\frac{8}{16} = \\frac{1}{2}$।",
+        "সুতরাং $y = 20 \\times \\frac{1}{2} = 10$।"
+      ],
+      "answerDisplayBn": "$y = 10$"
+    },
+    {
+      "id": "ch10-e17",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "৮(খ)",
+      "type": "numeric",
+      "difficulty": "medium",
+      "questionBn": "একজোড়া সদৃশ ত্রিভুজে দুটি অনুরূপ কোণের মধ্যবর্তী বাহুর দৈর্ঘ্য যথাক্রমে $6$ ও $10$ এবং একটি চিহ্নিত কোণ-সংলগ্ন অপর বাহুদ্বয়ের দৈর্ঘ্য যথাক্রমে $7.5$ ও $y$। $y$-এর মান কত?",
+      "correctAnswer": "12.5",
+      "acceptedAnswers": [
+        "12.5",
+        "১২.৫"
+      ],
+      "hintBn": "$\\frac{y}{7.5} = \\frac{10}{6}$ থেকে $y$ নির্ণয় করো।",
+      "steps": [
+        "সদৃশ ত্রিভুজের অনুরূপ বাহুগুলো সমানুপাতিক হওয়ায়: $\\frac{y}{7.5} = \\frac{10}{6} = \\frac{5}{3}$।",
+        "সুতরাং $y = \\frac{7.5 \\times 5}{3} = 2.5 \\times 5 = 12.5$।"
+      ],
+      "answerDisplayBn": "$y = 12.5$"
+    },
+    {
+      "id": "ch10-e18",
+      "exerciseSet": "অনুশীলনী ১০.৩",
+      "numberBn": "১১",
+      "type": "numeric",
+      "difficulty": "medium",
+      "questionBn": "$1$ মিটার দৈর্ঘ্যের একটি লাঠি মাটিতে দণ্ডায়মান অবস্থায় $0.4$ মিটার ছায়া ফেলে। একই সময়ে একটি খাড়া গাছের ছায়ার দৈর্ঘ্য $7$ মিটার হলে গাছটির উচ্চতা কত মিটার?",
+      "correctAnswer": "17.5",
+      "acceptedAnswers": [
+        "17.5",
+        "১৭.৫",
+        "17.5 মিটার",
+        "১৭.৫ মিটার"
+      ],
+      "hintBn": "লাঠি ও তার ছায়া এবং গাছ ও তার ছায়া সদৃশ সমকোণী ত্রিভুজ গঠন করে; তাই $\\frac{h}{1} = \\frac{7}{0.4}$।",
+      "steps": [
+        "ধরি, গাছটির উচ্চতা $h$ মিটার। একই সময়ে সূর্যের আলোর কোণ সমান হওয়ায় গঠিত সমকোণী ত্রিভুজ দুটি সদৃশ।",
+        "সদৃশ ত্রিভুজের অনুরূপ বাহুর অনুপাত থেকে: $\\frac{h}{1} = \\frac{7}{0.4}$।",
+        "সুতরাং $h = \\frac{7}{0.4} = \\frac{70}{4} = 17.5$ মিটার।"
+      ],
+      "answerDisplayBn": "$17.5$ মিটার"
+    }
+  ],
+  "exerciseSets": [
+    "অনুশীলনী ১০.১",
+    "অনুশীলনী ১০.২",
+    "অনুশীলনী ১০.৩"
+  ]
+}

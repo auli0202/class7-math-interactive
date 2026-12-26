@@ -1,0 +1,1142 @@
+{
+  "id": 6,
+  "slug": "ch6",
+  "chapterLabelBn": "ষষ্ঠ অধ্যায়",
+  "titleBn": "বীজগণিতীয় ভগ্নাংশ",
+  "titleEn": "Algebraic Fractions",
+  "pageRangeBn": "৮৯–১০১",
+  "color": "#9333EA",
+  "icon": "Divide",
+  "labId": "fraction-lab",
+  "labTitleBn": "বীজগণিতীয় ভগ্নাংশ ও ল.সা.গু ল্যাব",
+  "labTitleEn": "Algebraic Fraction Workbench",
+  "overviewBn": "ভগ্নাংশ অর্থ ভাঙা অংশ। পাটিগণিতীয় ভগ্নাংশের মতো বীজগণিতীয় ভগ্নাংশেও লঘুকরণ ও সাধারণ হরবিশিষ্টকরণ গুরুত্বপূর্ণ ভূমিকা রাখে। পাটিগণিতীয় ভগ্নাংশের অনেক জটিল সমস্যা বীজগণিতীয় ভগ্নাংশের মাধ্যমে সহজে সমাধান করা যায়। এ অধ্যায়ে বীজগণিতীয় ভগ্নাংশের ধারণা, সমতুল ভগ্নাংশ, লঘুকরণ, সাধারণ হরবিশিষ্টকরণ এবং যোগ, বিয়োগ ও সরলীকরণ উপস্থাপন করা হয়েছে।",
+  "overviewEn": "A fraction represents a part of a whole. Just like arithmetic fractions, algebraic fractions rely on reducing to lowest terms and converting to a common denominator. This chapter introduces algebraic fractions, equivalent fractions, simplification/reduction, common denominators (via LCM), and addition, subtraction, and combined simplification.",
+  "learningOutcomesBn": [
+    "বীজগণিতীয় ভগ্নাংশ কী তা ব্যাখ্যা করতে পারবে;",
+    "বীজগণিতীয় ভগ্নাংশের লঘুকরণ ও সাধারণ হরবিশিষ্টকরণ করতে পারবে;",
+    "বীজগণিতীয় ভগ্নাংশের যোগ, বিয়োগ ও সরলীকরণ করতে পারবে।"
+  ],
+  "formulas": [
+    {
+      "id": "ch6-f1",
+      "titleBn": "সমতুল ভগ্নাংশ (গুণের বিধি)",
+      "titleEn": "Equivalent Fraction (Multiplication)",
+      "latex": "\\frac{a}{b} = \\frac{a \\times c}{b \\times c} = \\frac{ac}{bc} \\quad (b \\neq 0,\\; c \\neq 0)",
+      "noteBn": "লব ও হরকে শূন্য ছাড়া একই রাশি দ্বারা গুণ করলে ভগ্নাংশের মানের কোনো পরিবর্তন হয় না।",
+      "noteEn": "Multiplying numerator and denominator by the same non-zero expression leaves the fraction unchanged."
+    },
+    {
+      "id": "ch6-f2",
+      "titleBn": "ভগ্নাংশের লঘুকরণ (ভাগের বিধি)",
+      "titleEn": "Reduction to Lowest Terms (Division)",
+      "latex": "\\frac{ac}{bc} = \\frac{ac \\div c}{bc \\div c} = \\frac{a}{b} \\quad (b \\neq 0,\\; c \\neq 0)",
+      "noteBn": "লব ও হরকে তাদের গ.সা.গু. (সাধারণ উৎপাদক) দ্বারা ভাগ করলে ভগ্নাংশটি লঘিষ্ঠ আকারে প্রকাশ পায়।",
+      "noteEn": "Dividing numerator and denominator by their HCF (common factor) reduces the fraction to lowest terms."
+    },
+    {
+      "id": "ch6-f3",
+      "titleBn": "সাধারণ হরবিশিষ্টকরণ (সমহর)",
+      "titleEn": "Common Denominator Rule",
+      "latex": "\\frac{a}{b} = \\frac{a \\times (L \\div b)}{L},\\quad \\frac{c}{d} = \\frac{c \\times (L \\div d)}{L}",
+      "noteBn": "এখানে $L$ হলো হরসমূহের ল.সা.গু.। প্রতিটি ভগ্নাংশের লব ও হরকে $(L \\div \\text{হর})$ দ্বারা গুণ করতে হয়।",
+      "noteEn": "Here L is the LCM of the denominators. Multiply each fraction's numerator and denominator by L divided by its denominator."
+    },
+    {
+      "id": "ch6-f4",
+      "titleBn": "সমহর ভগ্নাংশের যোগ ও বিয়োগ",
+      "titleEn": "Addition & Subtraction (Like Denominators)",
+      "latex": "\\frac{a}{x} \\pm \\frac{b}{x} = \\frac{a \\pm b}{x} \\quad (x \\neq 0)",
+      "noteBn": "হর একই থাকলে হর অপরিবর্তিত রেখে শুধু লবগুলোর যোগ বা বিয়োগ করা হয়।",
+      "noteEn": "When denominators are identical, keep the denominator and add or subtract the numerators."
+    },
+    {
+      "id": "ch6-f5",
+      "titleBn": "ভিন্ন হরবিশিষ্ট ভগ্নাংশের যোগ",
+      "titleEn": "Addition (Unlike Denominators)",
+      "latex": "\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd} \\quad (b \\neq 0,\\; d \\neq 0)",
+      "noteBn": "ভগ্নাংশগুলোকে লঘিষ্ঠ সাধারণ হরবিশিষ্ট করে রূপান্তরিত লবগুলোর যোগফল বের করতে হয়।",
+      "noteEn": "Convert fractions to their least common denominator and sum the transformed numerators."
+    },
+    {
+      "id": "ch6-f6",
+      "titleBn": "ভিন্ন হরবিশিষ্ট ভগ্নাংশের বিয়োগ",
+      "titleEn": "Subtraction (Unlike Denominators)",
+      "latex": "\\frac{a}{b} - \\frac{c}{d} = \\frac{ad - bc}{bd} \\quad (b \\neq 0,\\; d \\neq 0)",
+      "noteBn": "ভগ্নাংশগুলোকে লঘিষ্ঠ সাধারণ হরবিশিষ্ট করে রূপান্তরিত লবগুলোর বিয়োগফল বের করতে হয়।",
+      "noteEn": "Convert fractions to their least common denominator and subtract the transformed numerators."
+    },
+    {
+      "id": "ch6-f7",
+      "titleBn": "সহায়ক উৎপাদক সূত্র (বর্গের অন্তর)",
+      "titleEn": "Difference of Squares Identity",
+      "latex": "x^2 - y^2 = (x + y)(x - y)",
+      "noteBn": "লঘুকরণ, ল.সা.গু. নির্ণয় এবং যোগ-বিয়োগে হর ও লব উৎপাদকে বিশ্লেষণ করতে এই সূত্রটি বহুল ব্যবহৃত হয়।",
+      "noteEn": "Frequently used to factor numerators and denominators during reduction and finding the LCM."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ch6-l1",
+      "numberBn": "৬.১",
+      "titleBn": "ভগ্নাংশ, সমতুল ভগ্নাংশ, লঘুকরণ ও সাধারণ হরবিশিষ্টকরণ",
+      "titleEn": "Algebraic Fractions, Equivalence, Reduction & Common Denominators",
+      "summaryBn": "পাঠ্যবইয়ের ৬.১ থেকে ৬.৪ অনুচ্ছেদে আলোচিত বীজগণিতীয় ভগ্নাংশের সংজ্ঞা, সমতুল ভগ্নাংশ, গ.সা.গু. ব্যবহার করে লঘিষ্ঠ আকারে প্রকাশ এবং ল.সা.গু. ব্যবহার করে সাধারণ হরবিশিষ্টকরণ।",
+      "summaryEn": "Textbook sections 6.1–6.4 covering definitions, equivalent fractions, reducing to lowest terms using HCF, and converting to common denominators using LCM.",
+      "contentBlocks": [
+        {
+          "type": "definition",
+          "titleBn": "৬.১ বীজগণিতীয় ভগ্নাংশ",
+          "bodyBn": "আবির একটি আপেল সমান দুই ভাগে ভাগ করে এক ভাগ তার ভাই কবিরকে দিল—প্রত্যেকে পেল $\\frac{1}{2}$ অংশ। টিনা একটি বৃত্তের $4$ ভাগের $3$ ভাগ রং করলে রং করা অংশ হয় $\\frac{3}{4}$। এখানে $\\frac{1}{2}, \\frac{3}{4}$ পাটিগণিতীয় ভগ্নাংশ। যদি কোনো ভগ্নাংশের শুধু লব বা শুধু হর বা লব ও হর উভয়কে বীজগণিতীয় প্রতীক বা রাশি দ্বারা প্রকাশ করা হয়, তবে তা হবে **বীজগণিতীয় ভগ্নাংশ**।",
+          "items": [
+            "উদাহরণ: $\\frac{a}{4},\\ \\frac{5}{b},\\ \\frac{a}{b},\\ \\frac{2a}{a+b},\\ \\frac{a}{5x},\\ \\frac{x}{x+1},\\ \\frac{2x+1}{x-3}$ ইত্যাদি।",
+            "শর্ত: কোনো ভগ্নাংশের হর কখনো শূন্য ($0$) হতে পারে না।"
+          ]
+        },
+        {
+          "type": "definition",
+          "titleBn": "৬.২ সমতুল ভগ্নাংশ",
+          "bodyBn": "দুটি সমান বর্গাকার ক্ষেত্রের $\\frac{1}{2}$ অংশ ও $\\frac{2}{4}$ অংশ সমান। তাই $\\frac{1}{2} = \\frac{1 \\times 2}{2 \\times 2} = \\frac{2}{4} = \\frac{3}{6} = \\frac{5}{10} = \\dots$ পরস্পর সমতুল ভগ্নাংশ। একইভাবে বীজগণিতীয় ভগ্নাংশের ক্ষেত্রে, কোনো ভগ্নাংশের লব ও হরকে শূন্য ছাড়া একই রাশি দ্বারা গুণ বা ভাগ করলে ভগ্নাংশের মানের কোনো পরিবর্তন হয় না।",
+          "latex": "\\frac{a}{b} = \\frac{a \\times c}{b \\times c} = \\frac{ac}{bc} \\quad \\text{এবং} \\quad \\frac{ac}{bc} = \\frac{ac \\div c}{bc \\div c} = \\frac{a}{b} \\quad (c \\neq 0)"
+        },
+        {
+          "type": "rule",
+          "titleBn": "৬.৩ ভগ্নাংশের লঘুকরণ",
+          "bodyBn": "কোনো ভগ্নাংশের লঘুকরণের অর্থ হলো ভগ্নাংশটিকে লঘিষ্ঠ আকারে পরিণত করা। এ জন্য লব ও হরকে এদের সাধারণ গুণনীয়ক বা উৎপাদক (অথবা গ.সা.গু.) দ্বারা ভাগ করা হয়। কোনো ভগ্নাংশের লব ও হরের মধ্যে কোনো সাধারণ গুণনীয়ক বা উৎপাদক না থাকলে এরূপ ভগ্নাংশকে **লঘিষ্ঠ আকারের ভগ্নাংশ** বলা হয়।",
+          "items": [
+            "ধাপ ১: লব ও হরকে উৎপাদকে বিশ্লেষণ করো।",
+            "ধাপ ২: লব ও হরের সাধারণ উৎপাদক (বা গ.সা.গু.) চিহ্নিত করো।",
+            "ধাপ ৩: লব ও হর উভয়কে সাধারণ উৎপাদক দ্বারা ভাগ করে লঘিষ্ঠ রূপ লেখো।"
+          ]
+        },
+        {
+          "type": "table",
+          "titleBn": "লঘুকরণের অনুশীলন ছক (পৃষ্ঠা ৯১)",
+          "bodyBn": "ভগ্নাংশের লঘুকরণের মাধ্যমে খালি ঘরগুলো পূরণ করা হয়েছে (বইয়ে প্রথম ও চতুর্থটি করে দেখানো হয়েছে):",
+          "headers": [
+            "প্রদত্ত ভগ্নাংশ",
+            "উৎপাদক রূপ",
+            "লঘিষ্ঠ আকার"
+          ],
+          "rows": [
+            [
+              "$\\frac{9}{12}$",
+              "$\\frac{3 \\times 3}{2 \\times 2 \\times 3}$",
+              "$\\frac{3}{4}$"
+            ],
+            [
+              "$\\frac{2^3}{2^4}$",
+              "$\\frac{2 \\times 2 \\times 2}{2 \\times 2 \\times 2 \\times 2}$",
+              "$\\frac{1}{2}$"
+            ],
+            [
+              "$\\frac{a^2b}{ab^2}$",
+              "$\\frac{a \\times a \\times b}{a \\times b \\times b}$",
+              "$\\frac{a}{b}$"
+            ],
+            [
+              "$\\frac{x^3}{x^2}$",
+              "$\\frac{x \\times x \\times x}{x \\times x}$",
+              "$x$"
+            ],
+            [
+              "$\\frac{3x}{6xy}$",
+              "$\\frac{3 \\times x}{2 \\times 3 \\times x \\times y}$",
+              "$\\frac{1}{2y}$"
+            ],
+            [
+              "$\\frac{2mn}{4m^2}$",
+              "$\\frac{2 \\times m \\times n}{2 \\times 2 \\times m \\times m}$",
+              "$\\frac{n}{2m}$"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "titleBn": "৬.৪ সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করার নিয়ম",
+          "bodyBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশকে **সমহরবিশিষ্ট ভগ্নাংশও** বলে। এক্ষেত্রে প্রদত্ত ভগ্নাংশগুলোর হর সমান করতে হয়। যেমন, $\\frac{a}{2b}$ ও $\\frac{m}{3n}$ এর হরের ল.সা.গু. $6bn$; তাই এগুলো হয় $\\frac{3an}{6bn}$ ও $\\frac{2bm}{6bn}$।",
+          "items": [
+            "ভগ্নাংশগুলোর হরের ল.সা.গু. বের করতে হয়।",
+            "ল.সা.গু.-কে প্রত্যেক ভগ্নাংশের হর দ্বারা ভাগ করে ভাগফল বের করতে হয়।",
+            "প্রাপ্ত ভাগফল দ্বারা সংশ্লিষ্ট ভগ্নাংশের লব ও হরকে গুণ করতে হয়।"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "ch6-ex1",
+          "labelBn": "উদাহরণ ১",
+          "problemBn": "$\\frac{4a^2bc}{6ab^2c}$ কে লঘুকরণ করো।",
+          "steps": [
+            "লব ও হরকে মৌলিক ও বীজগণিতীয় উৎপাদকে ভেঙে পাই: $\\frac{4a^2bc}{6ab^2c} = \\frac{2 \\times 2 \\times a \\times a \\times b \\times c}{2 \\times 3 \\times a \\times b \\times b \\times c}$",
+            "সাধারণ উৎপাদক $2, a, b, c$ (গ.সা.গু. $2abc$) বাদ দিয়ে পাই: $\\frac{2abc \\times 2a}{2abc \\times 3b}$",
+            "অতএব, লঘিষ্ঠ আকার $= \\frac{2a}{3b}$।"
+          ],
+          "answerBn": "$\\frac{2a}{3b}$"
+        },
+        {
+          "id": "ch6-ex2",
+          "labelBn": "উদাহরণ ২",
+          "problemBn": "$\\frac{2a^2+3ab}{4a^2-9b^2}$ কে লঘিষ্ঠ আকারে পরিণত করো।",
+          "steps": [
+            "লব থেকে $a$ কমন নিই এবং হরকে বর্গের অন্তর রূপে লিখি: $\\frac{a(2a+3b)}{(2a)^2-(3b)^2}$",
+            "$x^2-y^2 = (x+y)(x-y)$ সূত্র প্রয়োগ করে পাই: $\\frac{a(2a+3b)}{(2a+3b)(2a-3b)}$",
+            "লব ও হরকে সাধারণ উৎপাদক $(2a+3b)$ দ্বারা ভাগ করে পাই: $\\frac{a}{2a-3b}$।"
+          ],
+          "answerBn": "$\\frac{a}{2a-3b}$"
+        },
+        {
+          "id": "ch6-ex3",
+          "labelBn": "উদাহরণ ৩",
+          "problemBn": "লঘুকরণ করো: $\\frac{x^2+5x+6}{x^2+3x+2}$",
+          "steps": [
+            "মধ্যপদ বিশ্লেষণ করে পাই: $\\frac{x^2+2x+3x+6}{x^2+x+2x+2}$",
+            "গ্রুপ করে উৎপাদকে ভাঙি: $\\frac{x(x+2)+3(x+2)}{x(x+1)+2(x+1)} = \\frac{(x+2)(x+3)}{(x+1)(x+2)}$",
+            "সাধারণ উৎপাদক $(x+2)$ দ্বারা ভাগ করে পাই: $\\frac{x+3}{x+1}$।"
+          ],
+          "answerBn": "$\\frac{x+3}{x+1}$"
+        },
+        {
+          "id": "ch6-ex4",
+          "labelBn": "উদাহরণ ৪",
+          "problemBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{a}{4x},\\ \\frac{b}{2x^2}$",
+          "steps": [
+            "হর $4x$ এবং $2x^2$ এর ল.সা.গু. $= 4x^2$।",
+            "$\\frac{a}{4x} = \\frac{a \\times x}{4x \\times x} = \\frac{ax}{4x^2}$ [যেহেতু $4x^2 \\div 4x = x$]",
+            "$\\frac{b}{2x^2} = \\frac{b \\times 2}{2x^2 \\times 2} = \\frac{2b}{4x^2}$ [যেহেতু $4x^2 \\div 2x^2 = 2$]"
+          ],
+          "answerBn": "$\\frac{ax}{4x^2},\\ \\frac{2b}{4x^2}$"
+        },
+        {
+          "id": "ch6-ex5",
+          "labelBn": "উদাহরণ ৫",
+          "problemBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে রূপান্তর করো: $\\frac{2}{a^2-4},\\ \\frac{5}{a^2+3a-10}$",
+          "steps": [
+            "১ম ভগ্নাংশের হর $= a^2-4 = (a+2)(a-2)$।",
+            "২য় ভগ্নাংশের হর $= a^2+3a-10 = a^2-2a+5a-10 = a(a-2)+5(a-2) = (a-2)(a+5)$।",
+            "হর দুইটির ল.সা.গু. $= (a+2)(a-2)(a+5)$।",
+            "১ম ভগ্নাংশ $= \\frac{2 \\times (a+5)}{(a+2)(a-2)(a+5)} = \\frac{2(a+5)}{(a^2-4)(a+5)}$।",
+            "২য় ভগ্নাংশ $= \\frac{5 \\times (a+2)}{(a-2)(a+5)(a+2)} = \\frac{5(a+2)}{(a^2-4)(a+5)}$।"
+          ],
+          "answerBn": "$\\frac{2(a+5)}{(a^2-4)(a+5)},\\ \\frac{5(a+2)}{(a^2-4)(a+5)}$"
+        },
+        {
+          "id": "ch6-ex6",
+          "labelBn": "উদাহরণ ৬",
+          "problemBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে পরিণত করো: $\\frac{1}{x^2+3x},\\ \\frac{2}{x^2+5x+6},\\ \\frac{3}{x^2-x-12}$",
+          "steps": [
+            "১ম হর $= x^2+3x = x(x+3)$।",
+            "২য় হর $= x^2+5x+6 = (x+2)(x+3)$।",
+            "৩য় হর $= x^2-x-12 = (x+3)(x-4)$।",
+            "ল.সা.গু. $= x(x+2)(x+3)(x-4)$।",
+            "১ম ভগ্নাংশ $= \\frac{1 \\times (x+2)(x-4)}{x(x+3)(x+2)(x-4)} = \\frac{(x+2)(x-4)}{x(x+2)(x+3)(x-4)}$।",
+            "২য় ভগ্নাংশ $= \\frac{2 \\times x(x-4)}{(x+2)(x+3)x(x-4)} = \\frac{2x(x-4)}{x(x+2)(x+3)(x-4)}$।",
+            "৩য় ভগ্নাংশ $= \\frac{3 \\times x(x+2)}{(x+3)(x-4)x(x+2)} = \\frac{3x(x+2)}{x(x+2)(x+3)(x-4)}$।"
+          ],
+          "answerBn": "$\\frac{(x+2)(x-4)}{x(x+2)(x+3)(x-4)},\\ \\frac{2x(x-4)}{x(x+2)(x+3)(x-4)},\\ \\frac{3x(x+2)}{x(x+2)(x+3)(x-4)}$"
+        }
+      ],
+      "kajActivities": [
+        {
+          "id": "ch6-kaj1",
+          "titleBn": "কাজ (পৃষ্ঠা ৯০): সমতুল ভগ্নাংশ তৈরি",
+          "promptBn": "$\\frac{2}{5}$ এবং $\\frac{a}{x}$ এর প্রতিটির তিনটি করে সমতুল ভগ্নাংশ লেখো।",
+          "hintBn": "প্রতিটি ভগ্নাংশের লব ও হরকে $2, 3, 4$ (বা অন্য যেকোনো অশূন্য রাশি) দ্বারা গুণ করো।",
+          "solutionBn": "$\\frac{2}{5}$ এর তিনটি সমতুল ভগ্নাংশ: $\\frac{2\\times 2}{5\\times 2} = \\frac{4}{10},\\ \\frac{2\\times 3}{5\\times 3} = \\frac{6}{15},\\ \\frac{2\\times 4}{5\\times 4} = \\frac{8}{20}$। এবং $\\frac{a}{x}$ এর তিনটি সমতুল ভগ্নাংশ: $\\frac{2a}{2x},\\ \\frac{3a}{3x},\\ \\frac{4a}{4x}$ (অথবা যেকোনো অশূন্য $m$ দিয়ে $\\frac{am}{xm}$)।"
+        },
+        {
+          "id": "ch6-kaj2",
+          "titleBn": "কাজ (পৃষ্ঠা ৯৪): ল.সা.গু. ও সমহর নির্ণয়",
+          "promptBn": "১। রাশি তিনটির ল.সা.গু. নির্ণয় করো: $a^2+3a,\\ a^2+5a+6,\\ a^2-a-12$। ২। সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{a}{2x},\\ \\frac{b}{4y}$।",
+          "hintBn": "১ নং-এ প্রতিটি রাশিকে উৎপাদকে বিশ্লেষণ করো; ২ নং-এ হর $2x$ ও $4y$ এর ল.সা.গু. $4xy$ নাও।",
+          "solutionBn": "১। $a^2+3a = a(a+3)$, $a^2+5a+6 = (a+2)(a+3)$, $a^2-a-12 = (a+3)(a-4)$; অতএব ল.সা.গু. $= a(a+2)(a+3)(a-4)$। ২। হর $2x$ ও $4y$ এর ল.সা.গু. $4xy$; তাই $\\frac{a}{2x} = \\frac{2ay}{4xy}$ এবং $\\frac{b}{4y} = \\frac{bx}{4xy}$।"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "page",
+          "pageBn": "৮৯"
+        },
+        {
+          "kind": "block",
+          "index": 0
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯০"
+        },
+        {
+          "kind": "block",
+          "index": 1
+        },
+        {
+          "kind": "kaj",
+          "id": "ch6-kaj1"
+        },
+        {
+          "kind": "block",
+          "index": 2
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex1"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯১"
+        },
+        {
+          "kind": "block",
+          "index": 3
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex2"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex3"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯২"
+        },
+        {
+          "kind": "block",
+          "index": 4
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex4"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex5"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯৩"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex6"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯৪"
+        },
+        {
+          "kind": "kaj",
+          "id": "ch6-kaj2"
+        }
+      ]
+    },
+    {
+      "id": "ch6-l2",
+      "numberBn": "৬.২",
+      "titleBn": "বীজগণিতীয় ভগ্নাংশের যোগ, বিয়োগ ও সরলীকরণ",
+      "titleEn": "Addition, Subtraction & Simplification of Algebraic Fractions",
+      "summaryBn": "পাঠ্যবইয়ের ৬.৫ অনুচ্ছেদ: পাটিগণিত ও বীজগণিতীয় ভগ্নাংশের যোগ-বিয়োগের তুলনা, লঘিষ্ঠ সাধারণ হরবিশিষ্ট করে যোগ-বিয়োগের নিয়ম এবং একাধিক ভগ্নাংশের সরলীকরণ।",
+      "summaryEn": "Textbook section 6.5 comparing arithmetic and algebraic fraction operations, rules for addition and subtraction via LCD, and multi-term simplification.",
+      "contentBlocks": [
+        {
+          "type": "table",
+          "titleBn": "৬.৫ পাটিগণিত বনাম বীজগণিতীয় ভগ্নাংশের যোগ ও বিয়োগ (পৃষ্ঠা ৯৫)",
+          "bodyBn": "একটি সম্পূর্ণ বর্গাকার ক্ষেত্রকে পাটিগণিতে $1$ এবং বীজগণিতে $x$ ধরে এর কালো অংশ ($\\frac{2}{4}$), দাগটানা অংশ ($\\frac{1}{4}$) এবং সাদা অংশের তুলনা:",
+          "headers": [
+            "অংশ",
+            "পাটিগণিত (মোট ক্ষেত্র = 1)",
+            "বীজগণিত (মোট ক্ষেত্র = x)"
+          ],
+          "rows": [
+            [
+              "কালো অংশ",
+              "$1 \\text{ এর } \\frac{2}{4} = \\frac{2}{4}$",
+              "$x \\text{ এর } \\frac{2}{4} = \\frac{2x}{4}$"
+            ],
+            [
+              "দাগটানা অংশ",
+              "$1 \\text{ এর } \\frac{1}{4} = \\frac{1}{4}$",
+              "$x \\text{ এর } \\frac{1}{4} = \\frac{x}{4}$"
+            ],
+            [
+              "মোট রং করা অংশ",
+              "$\\frac{2}{4} + \\frac{1}{4} = \\frac{2+1}{4} = \\frac{3}{4}$",
+              "$\\frac{2x}{4} + \\frac{x}{4} = \\frac{2x+x}{4} = \\frac{3x}{4}$"
+            ],
+            [
+              "সাদা অংশ",
+              "$1 - \\frac{3}{4} = \\frac{4}{4} - \\frac{3}{4} = \\frac{1}{4}$",
+              "$x - \\frac{3x}{4} = \\frac{4x}{4} - \\frac{3x}{4} = \\frac{x}{4}$"
+            ]
+          ]
+        },
+        {
+          "type": "rule",
+          "titleBn": "বীজগণিতীয় ভগ্নাংশের যোগ ও বিয়োগের নিয়ম",
+          "bodyBn": "যোগ ও বিয়োগের ক্ষেত্রে প্রথমে ভগ্নাংশগুলোকে সাধারণ হরবিশিষ্ট করতে হয়:",
+          "items": [
+            "ভগ্নাংশগুলোকে লঘিষ্ঠ সাধারণ হরবিশিষ্ট করতে হয়।",
+            "যোগফলের হর লঘিষ্ঠ সাধারণ হর এবং লব রূপান্তরিত ভগ্নাংশগুলোর লবের যোগফল।",
+            "বিয়োগফলের হর লঘিষ্ঠ সাধারণ হর এবং লব রূপান্তরিত ভগ্নাংশগুলোর লবের বিয়োগফল।"
+          ]
+        },
+        {
+          "type": "definition",
+          "titleBn": "বীজগণিতীয় ভগ্নাংশের সরলীকরণ",
+          "bodyBn": "প্রক্রিয়া চিহ্ন ($+, -$) দ্বারা সংযুক্ত দুই বা ততোধিক বীজগণিতীয় ভগ্নাংশকে একটি ভগ্নাংশে বা রাশিতে পরিণত করাই হলো ভগ্নাংশের **সরলীকরণ**। এতে প্রাপ্ত ভগ্নাংশটিকে অবশ্যই লঘিষ্ঠ আকারে প্রকাশ করা হয়।"
+        },
+        {
+          "type": "table",
+          "titleBn": "যোগ ও বিয়োগের অনুশীলন ছক — কাজ (পৃষ্ঠা ৯৭)",
+          "bodyBn": "পাঠ্যবইয়ের কাজ অনুযায়ী প্রতিটি যোগফল ও বিয়োগফলের সমাধান:",
+          "headers": [
+            "যোগ",
+            "যোগফল",
+            "বিয়োগ",
+            "বিয়োগফল"
+          ],
+          "rows": [
+            [
+              "$\\frac{1}{5} + \\frac{3}{5}$",
+              "$\\frac{4}{5}$",
+              "$\\frac{4}{5} - \\frac{2}{5}$",
+              "$\\frac{2}{5}$"
+            ],
+            [
+              "$\\frac{3}{m} + \\frac{2}{n}$",
+              "$\\frac{3n+2m}{mn}$",
+              "$\\frac{5}{ab} - \\frac{1}{a}$",
+              "$\\frac{5-b}{ab}$"
+            ],
+            [
+              "$\\frac{2}{x} + \\frac{5}{2x}$",
+              "$\\frac{9}{2x}$",
+              "$\\frac{7}{xyz} - \\frac{2z}{xy}$",
+              "$\\frac{7-2z^2}{xyz}$"
+            ],
+            [
+              "$\\frac{3}{m} + \\frac{2}{m^2}$",
+              "$\\frac{3m+2}{m^2}$",
+              "$\\frac{5}{p^2} - \\frac{2}{3p}$",
+              "$\\frac{15-2p}{3p^2}$"
+            ]
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "id": "ch6-ex7",
+          "labelBn": "উদাহরণ ৭",
+          "problemBn": "যোগ করো: $\\frac{x}{a}$ এবং $\\frac{y}{a}$",
+          "steps": [
+            "দুটি ভগ্নাংশেরই হর $a$ (সমহর)।",
+            "সুতরাং $\\frac{x}{a} + \\frac{y}{a} = \\frac{x+y}{a}$।"
+          ],
+          "answerBn": "$\\frac{x+y}{a}$"
+        },
+        {
+          "id": "ch6-ex8",
+          "labelBn": "উদাহরণ ৮",
+          "problemBn": "যোগফল নির্ণয় করো: $\\frac{3a}{2x} + \\frac{b}{2y}$",
+          "steps": [
+            "হর $2x$ ও $2y$ এর ল.সা.গু. $= 2xy$।",
+            "$\\frac{3a}{2x} + \\frac{b}{2y} = \\frac{3a \\times y}{2x \\times y} + \\frac{b \\times x}{2y \\times x} = \\frac{3ay + bx}{2xy}$।"
+          ],
+          "answerBn": "$\\frac{3ay+bx}{2xy}$"
+        },
+        {
+          "id": "ch6-ex9",
+          "labelBn": "উদাহরণ ৯",
+          "problemBn": "বিয়োগ করো: $\\frac{a}{x}$ থেকে $\\frac{b}{x}$",
+          "steps": [
+            "উভয় ভগ্নাংশের হর $x$ সমান।",
+            "সুতরাং $\\frac{a}{x} - \\frac{b}{x} = \\frac{a-b}{x}$।"
+          ],
+          "answerBn": "$\\frac{a-b}{x}$"
+        },
+        {
+          "id": "ch6-ex10",
+          "labelBn": "উদাহরণ ১০",
+          "problemBn": "$\\frac{2a}{3x}$ থেকে $\\frac{b}{3y}$ বিয়োগ করো।",
+          "steps": [
+            "হর $3x$ ও $3y$ এর ল.সা.গু. $= 3xy$।",
+            "$\\frac{2a}{3x} - \\frac{b}{3y} = \\frac{2a \\times y}{3xy} - \\frac{b \\times x}{3xy} = \\frac{2ay - bx}{3xy}$।"
+          ],
+          "answerBn": "$\\frac{2ay-bx}{3xy}$"
+        },
+        {
+          "id": "ch6-ex11",
+          "labelBn": "উদাহরণ ১১",
+          "problemBn": "বিয়োগফল নির্ণয় করো: $\\frac{1}{a+2} - \\frac{1}{a^2-4}$",
+          "steps": [
+            "২য় হর উৎপাদকে ভেঙে পাই: $a^2-4 = (a+2)(a-2)$।",
+            "ল.সা.গু. $= (a+2)(a-2)$।",
+            "$\\frac{1 \\times (a-2)}{(a+2)(a-2)} - \\frac{1}{(a+2)(a-2)} = \\frac{(a-2)-1}{(a+2)(a-2)} = \\frac{a-3}{a^2-4}$।"
+          ],
+          "answerBn": "$\\frac{a-3}{a^2-4}$"
+        },
+        {
+          "id": "ch6-ex12",
+          "labelBn": "উদাহরণ ১২",
+          "problemBn": "সরল করো: $\\frac{a}{a+b} + \\frac{b}{a-b}$",
+          "steps": [
+            "হর $(a+b)$ ও $(a-b)$ এর ল.সা.গু. $= (a+b)(a-b)$।",
+            "$\\frac{a(a-b) + b(a+b)}{(a+b)(a-b)} = \\frac{a^2 - ab + ab + b^2}{(a+b)(a-b)} = \\frac{a^2+b^2}{a^2-b^2}$।"
+          ],
+          "answerBn": "$\\frac{a^2+b^2}{a^2-b^2}$"
+        },
+        {
+          "id": "ch6-ex13",
+          "labelBn": "উদাহরণ ১৩",
+          "problemBn": "সরল করো: $\\frac{x+y}{xy} - \\frac{y+z}{yz}$",
+          "steps": [
+            "হর $xy$ ও $yz$ এর ল.সা.গু. $= xyz$।",
+            "$\\frac{z(x+y) - x(y+z)}{xyz} = \\frac{zx + zy - xy - xz}{xyz} = \\frac{yz - xy}{xyz}$",
+            "লব থেকে $y$ কমন নিয়ে লঘুকরণ: $\\frac{y(z-x)}{xyz} = \\frac{z-x}{xz}$।"
+          ],
+          "answerBn": "$\\frac{z-x}{xz}$"
+        },
+        {
+          "id": "ch6-ex14",
+          "labelBn": "উদাহরণ ১৪",
+          "problemBn": "সরল করো: $\\frac{x-y}{xy} + \\frac{y-z}{yz} - \\frac{z-x}{zx}$",
+          "steps": [
+            "হর $xy, yz, zx$ এর ল.সা.গু. $= xyz$।",
+            "$\\frac{(x-y)z + (y-z)x - (z-x)y}{xyz} = \\frac{zx - yz + xy - zx - yz + xy}{xyz}$",
+            "সদৃশ পদ যোগ-বিয়োগ করে: $\\frac{2xy - 2yz}{xyz} = \\frac{2y(x-z)}{xyz} = \\frac{2(x-z)}{xz}$।"
+          ],
+          "answerBn": "$\\frac{2(x-z)}{xz}$"
+        }
+      ],
+      "kajActivities": [
+        {
+          "id": "ch6-kaj3",
+          "titleBn": "কাজ (পৃষ্ঠা ৯৭): ভগ্নাংশের যোগ ও বিয়োগ অনুশীলন",
+          "promptBn": "লঘিষ্ঠ সাধারণ হর নির্ণয় করে মান বের করো: (ক) $\\frac{2}{x} + \\frac{5}{2x}$, (খ) $\\frac{7}{xyz} - \\frac{2z}{xy}$, (গ) $\\frac{5}{p^2} - \\frac{2}{3p}$।",
+          "hintBn": "প্রতিটি জোড়ার হরগুলোর ল.সা.গু. বের করো: যথাক্রমে $2x$, $xyz$, এবং $3p^2$।",
+          "solutionBn": "(ক) $\\frac{4+5}{2x} = \\frac{9}{2x}$; (খ) $\\frac{7 - 2z \\cdot z}{xyz} = \\frac{7-2z^2}{xyz}$; (গ) $\\frac{15 - 2p}{3p^2}$।"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "page",
+          "pageBn": "৯৫"
+        },
+        {
+          "kind": "block",
+          "index": 0
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯৬"
+        },
+        {
+          "kind": "block",
+          "index": 1
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex7"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex8"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex9"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex10"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex11"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯৭"
+        },
+        {
+          "kind": "kaj",
+          "id": "ch6-kaj3"
+        },
+        {
+          "kind": "block",
+          "index": 3
+        },
+        {
+          "kind": "block",
+          "index": 2
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex12"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex13"
+        },
+        {
+          "kind": "page",
+          "pageBn": "৯৮"
+        },
+        {
+          "kind": "example",
+          "id": "ch6-ex14"
+        }
+      ]
+    }
+  ],
+  "realLifeApplications": [
+    {
+      "id": "ch6-app1",
+      "titleBn": "গড় গতিবেগ নির্ণয়",
+      "titleEn": "Calculating Average Speed",
+      "categoryBn": "যাতায়াত ও পদার্থবিজ্ঞান",
+      "scenarioBn": "ঢাকা থেকে পদ্মা সেতু হয়ে কোনো গন্তব্যে যাওয়ার সময় বাসটি যানজটমুক্ত রাস্তায় বেশি গতিতে চলে এবং ফেরার পথে যানজটের কারণে কম গতিতে ফিরে আসে। যাওয়া ও আসার দূরত্ব সমান হলেও গড় গতিবেগ কিন্তু দুই গতিবেগের সাধারণ গড় নয়!",
+      "howMathHelpsBn": "মনে করি এক দিকের দূরত্ব $d$ কি.মি. এবং যাওয়া ও আসার গতিবেগ যথাক্রমে $u$ ও $v$ কি.মি./ঘণ্টা। মোট সময় $= \\frac{d}{u} + \\frac{d}{v} = \\frac{d(u+v)}{uv}$ ঘণ্টা। মোট দূরত্ব $2d$ কে মোট সময় দিয়ে ভাগ করলে গড় গতিবেগ হয় $\\frac{2uv}{u+v}$ কি.মি./ঘণ্টা।",
+      "miniExampleBn": "যাওয়ার গতি $u = 40$ কি.মি./ঘণ্টা এবং আসার গতি $v = 60$ কি.মি./ঘণ্টা হলে গড় গতিবেগ $= \\frac{2 \\times 40 \\times 60}{40 + 60} = \\frac{4800}{100} = 48$ কি.মি./ঘণ্টা (50 নয়!)।",
+      "icon": "Gauge"
+    },
+    {
+      "id": "ch6-app2",
+      "titleBn": "একসাথে কাজ করার সময় (নল ও চৌবাচ্চা)",
+      "titleEn": "Combined Work Time (Pipes & Tank)",
+      "categoryBn": "দৈনন্দিন জীবন",
+      "scenarioBn": "একটি বহুতল ভবনের ছাদের পানির ট্যাংক প্রথম বৈদ্যুতিক মোটরের নল দিয়ে একাই ভরতে কয়েক ঘণ্টা লাগে, আর দ্বিতীয় নলটি দিয়ে আরও দ্রুত ভরে। দুটি নল একসাথে চালু করলে ট্যাংকটি কতক্ষণে পূর্ণ হবে?",
+      "howMathHelpsBn": "১ম নল $a$ ঘণ্টায় এবং ২য় নল $b$ ঘণ্টায় ট্যাংক পূর্ণ করলে ১ ঘণ্টায় একসাথে পূর্ণ হয় $\\frac{1}{a} + \\frac{1}{b} = \\frac{a+b}{ab}$ অংশ। তাই সম্পূর্ণ ট্যাংক পূর্ণ হতে মোট সময় লাগবে $\\frac{ab}{a+b}$ ঘণ্টা।",
+      "miniExampleBn": "১ম নল $6$ ঘণ্টায় এবং ২য় নল $3$ ঘণ্টায় পূর্ণ করলে ১ ঘণ্টায় পূর্ণ হয় $\\frac{1}{6} + \\frac{1}{3} = \\frac{1+2}{6} = \\frac{1}{2}$ অংশ; অর্থাৎ একসাথে মাত্র $2$ ঘণ্টায় ট্যাংক পূর্ণ হবে।",
+      "icon": "Droplets"
+    },
+    {
+      "id": "ch6-app3",
+      "titleBn": "বৈদ্যুতিক সার্কিটে সমান্তরাল রোধ",
+      "titleEn": "Parallel Resistance in Circuits",
+      "categoryBn": "বিজ্ঞান ও প্রযুক্তি",
+      "scenarioBn": "বাংলাদেশের বাসাবাড়ি ও বিদ্যালয়ের বিজ্ঞান ল্যাবে লাইট, ফ্যান ও বৈদ্যুতিক যন্ত্রপাতি সমান্তরাল সমবায়ে সংযুক্ত থাকে। এতে মোট তুল্য রোধ কমে যায় এবং প্রতিটি যন্ত্র সঠিক ভোল্টেজ পায়।",
+      "howMathHelpsBn": "দুটি রোধ $R_1$ ও $R_2$ সমান্তরালে যুক্ত থাকলে তুল্য রোধ $R$ এর সম্পর্ক হলো $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} = \\frac{R_1 + R_2}{R_1 R_2}$। অর্থাৎ ভগ্নাংশের যোগ ব্যবহার করেই সরাসরি পাওয়া যায় $R = \\frac{R_1 R_2}{R_1 + R_2}$।",
+      "miniExampleBn": "একটি $6\\ \\Omega$ এবং একটি $12\\ \\Omega$ রোধ সমান্তরালে যুক্ত হলে $\\frac{1}{R} = \\frac{1}{6} + \\frac{1}{12} = \\frac{3}{12} = \\frac{1}{4}$, তাই তুল্য রোধ $R = 4\\ \\Omega$।",
+      "icon": "Zap"
+    },
+    {
+      "id": "ch6-app4",
+      "titleBn": "দ্রবণের মিশ্রণ ও অনুপাত",
+      "titleEn": "Solution Mixing & Concentration",
+      "categoryBn": "স্বাস্থ্য ও রসায়ন",
+      "scenarioBn": "গরমের দিনে বাড়িতে খাবার স্যালাইন বা চিনির শরবত তৈরিতে এবং স্কুলের রসায়ন ল্যাবে দুটি ভিন্ন ঘনমাত্রার দ্রবণ একত্রে মেশালে নতুন মিশ্রণে চিনি বা লবণের অংশ কত হবে তা বীজগণিতীয় ভগ্নাংশ দিয়ে নির্ণয় করা যায়।",
+      "howMathHelpsBn": "১ম পাত্রে $a$ গ্রাম চিনি ও $x$ গ্রাম পানি থাকলে চিনির ভগ্নাংশ $\\frac{a}{a+x}$ এবং ২য় পাত্রে $b$ গ্রাম চিনি ও $y$ গ্রাম পানি থাকলে চিনির ভগ্নাংশ $\\frac{b}{b+y}$। উভয় মিশ্রণ একত্র করলে নতুন মিশ্রণে চিনির ভগ্নাংশ হয় $\\frac{a+b}{a+b+x+y}$।",
+      "miniExampleBn": "$100$ গ্রাম দ্রবণে $20$ গ্রাম চিনি ($\\frac{1}{5}$ অংশ) এবং অপর $100$ গ্রাম দ্রবণে $30$ গ্রাম চিনি ($\\frac{3}{10}$ অংশ) মেশালে মোট মিশ্রণে চিনির অংশ $\\frac{20+30}{200} = \\frac{50}{200} = \\frac{1}{4}$।",
+      "icon": "FlaskConical"
+    },
+    {
+      "id": "ch6-app5",
+      "titleBn": "খামার বা পোশাক কারখানায় উৎপাদন হার",
+      "titleEn": "Production Rate in Farms & Factories",
+      "categoryBn": "শিল্প ও কৃষি",
+      "scenarioBn": "নারায়ণগঞ্জ বা গাজীপুরের একটি পোশাক কারখানায় দুটি ভিন্ন গতির সেলাই মেশিন একসাথে চালু করলে নির্দিষ্ট সময়ের মধ্যে কতটি পোশাক তৈরি হবে—কিংবা রাজশাহীর কোনো খামারে দুটি ট্রাক্টর একসাথে কত দ্রুত জমি চাষ করবে—তা নির্ণয় করতে ভগ্নাংশের যোগ অপরিহার্য।",
+      "howMathHelpsBn": "দুটি মেশিন যথাক্রমে $t_1$ ও $t_2$ ঘণ্টায় $w$ টি পণ্য উৎপাদন করতে পারলে একত্রে ১ ঘণ্টায় মোট উৎপাদন হার হলো $\\frac{w}{t_1} + \\frac{w}{t_2} = \\frac{w(t_1+t_2)}{t_1 t_2}$।",
+      "miniExampleBn": "একটি মেশিন $4$ ঘণ্টায় ও অন্যটি $6$ ঘণ্টায় $120$ টি টি-শার্ট তৈরি করলে একত্রে ১ ঘণ্টায় তৈরি হবে $\\frac{120}{4} + \\frac{120}{6} = 30 + 20 = 50$ টি টি-শার্ট। তাই $120$ টি তৈরি করতে সময় লাগবে $\\frac{120}{50} = 2.4$ ঘণ্টা।",
+      "icon": "Factory"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ch6-1-q1",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "১",
+      "type": "short",
+      "difficulty": "easy",
+      "questionBn": "লঘিষ্ঠ আকারে প্রকাশ করো: $\\frac{a^2b}{a^3c}$",
+      "correctAnswer": "\\frac{b}{ac}",
+      "acceptedAnswers": [
+        "b/ac",
+        "b/(ac)",
+        "\\frac{b}{ac}"
+      ],
+      "hintBn": "লব ও হরের সাধারণ উৎপাদক $a^2$ দ্বারা উভয়কে ভাগ করো।",
+      "steps": [
+        "$\\frac{a^2b}{a^3c} = \\frac{a^2 \\times b}{a^2 \\times a \\times c}$",
+        "লব ও হরকে $a^2$ দ্বারা ভাগ করে পাই: $\\frac{b}{ac}$।"
+      ],
+      "answerDisplayBn": "$\\frac{b}{ac}$"
+    },
+    {
+      "id": "ch6-1-q4",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "৪",
+      "type": "short",
+      "difficulty": "easy",
+      "questionBn": "লঘিষ্ঠ আকারে প্রকাশ করো: $\\frac{x^2+x}{xy+y}$",
+      "correctAnswer": "\\frac{x}{y}",
+      "acceptedAnswers": [
+        "x/y",
+        "\\frac{x}{y}"
+      ],
+      "hintBn": "লব থেকে $x$ এবং হর থেকে $y$ কমন নাও।",
+      "steps": [
+        "$\\frac{x^2+x}{xy+y} = \\frac{x(x+1)}{y(x+1)}$",
+        "সাধারণ উৎপাদক $(x+1)$ দ্বারা ভাগ করে পাই: $\\frac{x}{y}$।"
+      ],
+      "answerDisplayBn": "$\\frac{x}{y}$"
+    },
+    {
+      "id": "ch6-1-q6",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "৬",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "লঘিষ্ঠ আকারে প্রকাশ করো: $\\frac{2a-4ab}{1-4b^2}$",
+      "correctAnswer": "\\frac{2a}{1+2b}",
+      "acceptedAnswers": [
+        "2a/(1+2b)",
+        "\\frac{2a}{1+2b}"
+      ],
+      "hintBn": "লব থেকে $2a$ কমন নাও এবং হরে $1^2 - (2b)^2$ সূত্র প্রয়োগ করো।",
+      "steps": [
+        "লব $= 2a(1-2b)$ এবং হর $= 1^2 - (2b)^2 = (1+2b)(1-2b)$।",
+        "$\\frac{2a(1-2b)}{(1+2b)(1-2b)} = \\frac{2a}{1+2b}$ [সাধারণ উৎপাদক $(1-2b)$ বাদ দিয়ে]।"
+      ],
+      "answerDisplayBn": "$\\frac{2a}{1+2b}$"
+    },
+    {
+      "id": "ch6-1-q8",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "৮",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "লঘিষ্ঠ আকারে প্রকাশ করো: $\\frac{a^2+4a+4}{a^2-4}$",
+      "correctAnswer": "\\frac{a+2}{a-2}",
+      "acceptedAnswers": [
+        "(a+2)/(a-2)",
+        "\\frac{a+2}{a-2}"
+      ],
+      "hintBn": "লবটি $(a+2)^2$ এর পূর্ণবর্গ সূত্র এবং হরটি $a^2-2^2$।",
+      "steps": [
+        "$\\frac{a^2+4a+4}{a^2-4} = \\frac{(a+2)^2}{(a+2)(a-2)}$",
+        "সাধারণ উৎপাদক $(a+2)$ দ্বারা ভাগ করে পাই: $\\frac{a+2}{a-2}$।"
+      ],
+      "answerDisplayBn": "$\\frac{a+2}{a-2}$"
+    },
+    {
+      "id": "ch6-1-q10",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "১০",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "লঘিষ্ঠ আকারে প্রকাশ করো: $\\frac{x^2+2x-15}{x^2+9x+20}$",
+      "correctAnswer": "\\frac{x-3}{x+4}",
+      "acceptedAnswers": [
+        "(x-3)/(x+4)",
+        "\\frac{x-3}{x+4}"
+      ],
+      "hintBn": "লব ও হর উভয়কে মধ্যপদ বিশ্লেষণ (Middle-term factoring) করে উৎপাদকে ভাঙো।",
+      "steps": [
+        "লব $= x^2+5x-3x-15 = x(x+5)-3(x+5) = (x+5)(x-3)$।",
+        "হর $= x^2+5x+4x+20 = x(x+5)+4(x+5) = (x+5)(x+4)$।",
+        "$\\frac{(x+5)(x-3)}{(x+5)(x+4)} = \\frac{x-3}{x+4}$।"
+      ],
+      "answerDisplayBn": "$\\frac{x-3}{x+4}$"
+    },
+    {
+      "id": "ch6-1-q11",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "১১",
+      "type": "short",
+      "difficulty": "easy",
+      "questionBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{a}{bc},\\ \\frac{a}{ac}$",
+      "hintBn": "হর $bc$ ও $ac$ এর ল.সা.গু. হলো $abc$।",
+      "steps": [
+        "হর $bc$ ও $ac$ এর ল.সা.গু. $= abc$।",
+        "১ম ভগ্নাংশ: $\\frac{a}{bc} = \\frac{a \\times a}{bc \\times a} = \\frac{a^2}{abc}$।",
+        "২য় ভগ্নাংশ: $\\frac{a}{ac} = \\frac{a \\times b}{ac \\times b} = \\frac{ab}{abc}$।"
+      ],
+      "answerDisplayBn": "$\\frac{a^2}{abc},\\ \\frac{ab}{abc}$"
+    },
+    {
+      "id": "ch6-1-q14",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "১৪",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{a}{a-b},\\ \\frac{b}{a+b}$",
+      "hintBn": "হর $(a-b)$ ও $(a+b)$ এর ল.সা.গু. $= (a-b)(a+b) = a^2-b^2$।",
+      "steps": [
+        "হর দুইটির ল.সা.গু. $= (a-b)(a+b) = a^2-b^2$।",
+        "১ম ভগ্নাংশ: $\\frac{a \\times (a+b)}{(a-b)(a+b)} = \\frac{a(a+b)}{a^2-b^2}$।",
+        "২য় ভগ্নাংশ: $\\frac{b \\times (a-b)}{(a+b)(a-b)} = \\frac{b(a-b)}{a^2-b^2}$।"
+      ],
+      "answerDisplayBn": "$\\frac{a(a+b)}{a^2-b^2},\\ \\frac{b(a-b)}{a^2-b^2}$"
+    },
+    {
+      "id": "ch6-1-q16",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "১৬",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{3}{a^2-4},\\ \\frac{2}{a(a+2)}$",
+      "hintBn": "$a^2-4 = (a+2)(a-2)$ লিখে উভয় হরের ল.সা.গু. $a(a+2)(a-2) = a(a^2-4)$ নির্ণয় করো।",
+      "steps": [
+        "১ম হর $= (a+2)(a-2)$, ২য় হর $= a(a+2)$।",
+        "ল.সা.গু. $= a(a+2)(a-2) = a(a^2-4)$।",
+        "১ম ভগ্নাংশ $= \\frac{3 \\times a}{a(a^2-4)} = \\frac{3a}{a(a^2-4)}$।",
+        "২য় ভগ্নাংশ $= \\frac{2 \\times (a-2)}{a(a+2)(a-2)} = \\frac{2(a-2)}{a(a^2-4)}$।"
+      ],
+      "answerDisplayBn": "$\\frac{3a}{a(a^2-4)},\\ \\frac{2(a-2)}{a(a^2-4)}$"
+    },
+    {
+      "id": "ch6-1-q20",
+      "exerciseSet": "অনুশীলনী ৬.১",
+      "numberBn": "২০",
+      "type": "short",
+      "difficulty": "hard",
+      "questionBn": "সাধারণ হরবিশিষ্ট ভগ্নাংশে প্রকাশ করো: $\\frac{2}{x^2-x-2},\\ \\frac{3}{x^2+x-6}$",
+      "hintBn": "মধ্যপদ বিশ্লেষণ করো: $x^2-x-2 = (x+1)(x-2)$ এবং $x^2+x-6 = (x-2)(x+3)$।",
+      "steps": [
+        "১ম হর $= x^2-2x+x-2 = (x-2)(x+1)$।",
+        "২য় হর $= x^2+3x-2x-6 = (x+3)(x-2)$।",
+        "ল.সা.গু. $= (x+1)(x-2)(x+3)$।",
+        "১ম ভগ্নাংশ $= \\frac{2(x+3)}{(x+1)(x-2)(x+3)}$।",
+        "২য় ভগ্নাংশ $= \\frac{3(x+1)}{(x+1)(x-2)(x+3)}$।"
+      ],
+      "answerDisplayBn": "$\\frac{2(x+3)}{(x+1)(x-2)(x+3)},\\ \\frac{3(x+1)}{(x+1)(x-2)(x+3)}$"
+    },
+    {
+      "id": "ch6-2-q1",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\frac{2}{3a}$ ও $\\frac{3}{5ab}$ এর সমহরবিশিষ্ট ভগ্নাংশ নিচের কোনটি?",
+      "options": [
+        "$\\frac{10b}{15ab},\\ \\frac{9}{15ab}$",
+        "$\\frac{6}{15ab},\\ \\frac{b}{15ab}$",
+        "$\\frac{2}{15a^2b},\\ \\frac{3}{15a^2b}$",
+        "$\\frac{10a}{15a^2b},\\ \\frac{9a}{15a^2b}$"
+      ],
+      "correctOptionIndex": 0,
+      "hintBn": "$3a$ ও $5ab$ এর ল.সা.গু. নির্ণয় করো: $15ab$।",
+      "steps": [
+        "হর $3a$ ও $5ab$ এর ল.সা.গু. $= 15ab$।",
+        "$\\frac{2}{3a} = \\frac{2 \\times 5b}{3a \\times 5b} = \\frac{10b}{15ab}$।",
+        "$\\frac{3}{5ab} = \\frac{3 \\times 3}{5ab \\times 3} = \\frac{9}{15ab}$।"
+      ],
+      "answerDisplayBn": "(ক) $\\frac{10b}{15ab},\\ \\frac{9}{15ab}$"
+    },
+    {
+      "id": "ch6-2-q2",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\frac{x}{yz}$ ও $\\frac{y}{zx}$ এর সাধারণ হরবিশিষ্ট ভগ্নাংশ নিচের কোনটি?",
+      "options": [
+        "$\\frac{zx^2}{xyz^2},\\ \\frac{y^2z}{xyz^2}$",
+        "$\\frac{x^2}{xyz^2},\\ \\frac{y^2}{xyz^2}$",
+        "$\\frac{x}{xyz},\\ \\frac{y}{xyz}$",
+        "$\\frac{x^2}{xyz},\\ \\frac{y^2}{xyz}$"
+      ],
+      "correctOptionIndex": 3,
+      "hintBn": "হর $yz$ ও $zx$ এর ল.সা.গু. $= xyz$।",
+      "steps": [
+        "হর $yz$ ও $zx$ এর ল.সা.গু. $= xyz$।",
+        "$\\frac{x}{yz} = \\frac{x \\times x}{yz \\times x} = \\frac{x^2}{xyz}$।",
+        "$\\frac{y}{zx} = \\frac{y \\times y}{zx \\times y} = \\frac{y^2}{xyz}$।"
+      ],
+      "answerDisplayBn": "(ঘ) $\\frac{x^2}{xyz},\\ \\frac{y^2}{xyz}$"
+    },
+    {
+      "id": "ch6-2-q3",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "৩",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\frac{x}{2} + 1 = 3$ হলে, $x =$ কত?",
+      "options": [
+        "$1$",
+        "$4$",
+        "$6$",
+        "$8$"
+      ],
+      "correctOptionIndex": 1,
+      "hintBn": "উভয় পক্ষ থেকে $1$ বিয়োগ করে তারপর $2$ দ্বারা গুণ করো।",
+      "steps": [
+        "$\\frac{x}{2} + 1 = 3$",
+        "$\\Rightarrow \\frac{x}{2} = 3 - 1 = 2$",
+        "$\\Rightarrow x = 2 \\times 2 = 4$।"
+      ],
+      "answerDisplayBn": "(খ) $4$"
+    },
+    {
+      "id": "ch6-2-q4",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "৪",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\frac{a}{b}$ এর সমতুল ভগ্নাংশ নিচের কোনটি?",
+      "options": [
+        "$\\frac{a^2}{bc}$",
+        "$\\frac{ac}{b}$",
+        "$\\frac{a^3}{b^2}$",
+        "$\\frac{ac}{bc}$"
+      ],
+      "correctOptionIndex": 3,
+      "hintBn": "লব ও হরকে একই অশূন্য রাশি দ্বারা গুণ করলে সমতুল ভগ্নাংশ পাওয়া যায়।",
+      "steps": [
+        "$\\frac{a}{b}$ এর লব ও হর উভয়কে $c$ ($c \\neq 0$) দ্বারা গুণ করলে পাই $\\frac{a \\times c}{b \\times c} = \\frac{ac}{bc}$।"
+      ],
+      "answerDisplayBn": "(ঘ) $\\frac{ac}{bc}$"
+    },
+    {
+      "id": "ch6-2-q5",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "৫",
+      "type": "mcq",
+      "difficulty": "medium",
+      "questionBn": "$\\frac{4a^2b - 9b^3}{4a^2b + 6ab^2}$ এর লঘিষ্ঠ রূপ নিচের কোনটি?",
+      "options": [
+        "$\\frac{2a+3b}{2ab}$",
+        "$\\frac{2a-3b}{2ab}$",
+        "$\\frac{2a-3b}{2a}$",
+        "$\\frac{2a+3b}{2a}$"
+      ],
+      "correctOptionIndex": 2,
+      "hintBn": "লব থেকে $b$ এবং হর থেকে $2ab$ কমন নাও।",
+      "steps": [
+        "লব $= b(4a^2-9b^2) = b(2a+3b)(2a-3b)$।",
+        "হর $= 2ab(2a+3b)$।",
+        "$\\frac{b(2a+3b)(2a-3b)}{2ab(2a+3b)} = \\frac{2a-3b}{2a}$।"
+      ],
+      "answerDisplayBn": "(গ) $\\frac{2a-3b}{2a}$"
+    },
+    {
+      "id": "ch6-2-q6",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "৬",
+      "type": "mcq",
+      "difficulty": "easy",
+      "questionBn": "$\\frac{a}{x} + \\frac{b}{x} - \\frac{c}{x}$ এর মান কত?",
+      "options": [
+        "$\\frac{a+b+c}{x}$",
+        "$\\frac{a+b-c}{x}$",
+        "$\\frac{a-b-c}{x}$",
+        "$\\frac{a-b+c}{x}$"
+      ],
+      "correctOptionIndex": 1,
+      "hintBn": "সবগুলো ভগ্নাংশের হর একই ($x$), তাই শুধু লবগুলো চিহ্ন অনুযায়ী হিসাব করো।",
+      "steps": [
+        "$\\frac{a}{x} + \\frac{b}{x} - \\frac{c}{x} = \\frac{a + b - c}{x}$।"
+      ],
+      "answerDisplayBn": "(খ) $\\frac{a+b-c}{x}$"
+    },
+    {
+      "id": "ch6-2-q9",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "৯",
+      "type": "short",
+      "difficulty": "easy",
+      "questionBn": "যোগফল নির্ণয় করো: $\\frac{x}{2a} + \\frac{y}{3b}$",
+      "correctAnswer": "\\frac{3bx+2ay}{6ab}",
+      "acceptedAnswers": [
+        "(3bx+2ay)/(6ab)",
+        "\\frac{3bx+2ay}{6ab}"
+      ],
+      "hintBn": "হর $2a$ ও $3b$ এর ল.সা.গু. $6ab$ নিয়ে যোগ করো।",
+      "steps": [
+        "ল.সা.গু. $= 6ab$।",
+        "$\\frac{x \\times 3b}{6ab} + \\frac{y \\times 2a}{6ab} = \\frac{3bx + 2ay}{6ab}$।"
+      ],
+      "answerDisplayBn": "$\\frac{3bx+2ay}{6ab}$"
+    },
+    {
+      "id": "ch6-2-q11",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১১",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "যোগফল নির্ণয় করো: $\\frac{a}{a+2} + \\frac{2}{a-2}$",
+      "correctAnswer": "\\frac{a^2+4}{a^2-4}",
+      "acceptedAnswers": [
+        "(a^2+4)/(a^2-4)",
+        "\\frac{a^2+4}{a^2-4}"
+      ],
+      "hintBn": "ল.সা.গু. $(a+2)(a-2) = a^2-4$ নিয়ে লবগুলো যোগ করো।",
+      "steps": [
+        "ল.সা.গু. $= (a+2)(a-2) = a^2-4$।",
+        "$\\frac{a(a-2) + 2(a+2)}{(a+2)(a-2)} = \\frac{a^2 - 2a + 2a + 4}{a^2-4} = \\frac{a^2+4}{a^2-4}$।"
+      ],
+      "answerDisplayBn": "$\\frac{a^2+4}{a^2-4}$"
+    },
+    {
+      "id": "ch6-2-q12",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১২",
+      "type": "short",
+      "difficulty": "hard",
+      "questionBn": "যোগফল নির্ণয় করো: $\\frac{3}{x^2-4x-5} + \\frac{4}{x+1}$",
+      "correctAnswer": "\\frac{4x-17}{(x+1)(x-5)}",
+      "acceptedAnswers": [
+        "(4x-17)/((x+1)(x-5))",
+        "\\frac{4x-17}{(x+1)(x-5)}"
+      ],
+      "hintBn": "$x^2-4x-5 = (x-5)(x+1)$ উৎপাদকে বিশ্লেষণ করো।",
+      "steps": [
+        "১ম হর $= x^2-5x+x-5 = (x-5)(x+1)$।",
+        "ল.সা.গু. $= (x+1)(x-5)$।",
+        "$\\frac{3 + 4(x-5)}{(x+1)(x-5)} = \\frac{3 + 4x - 20}{(x+1)(x-5)} = \\frac{4x-17}{(x+1)(x-5)}$।"
+      ],
+      "answerDisplayBn": "$\\frac{4x-17}{(x+1)(x-5)}$"
+    },
+    {
+      "id": "ch6-2-q16",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১৬",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "বিয়োগফল নির্ণয় করো: $\\frac{3}{x+3} - \\frac{2}{x+2}$",
+      "correctAnswer": "\\frac{x}{(x+2)(x+3)}",
+      "acceptedAnswers": [
+        "x/((x+2)(x+3))",
+        "\\frac{x}{(x+2)(x+3)}"
+      ],
+      "hintBn": "ল.সা.গু. $(x+2)(x+3)$ নিয়ে বন্ধনী খোলার সময় চিহ্নের প্রতি খেয়াল রাখো।",
+      "steps": [
+        "$\\frac{3(x+2) - 2(x+3)}{(x+2)(x+3)} = \\frac{3x + 6 - 2x - 6}{(x+2)(x+3)} = \\frac{x}{(x+2)(x+3)}$।"
+      ],
+      "answerDisplayBn": "$\\frac{x}{(x+2)(x+3)}$"
+    },
+    {
+      "id": "ch6-2-q17",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১৭",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "বিয়োগফল নির্ণয় করো: $\\frac{p+q}{pq} - \\frac{q+r}{qr}$",
+      "correctAnswer": "\\frac{r-p}{pr}",
+      "acceptedAnswers": [
+        "(r-p)/(pr)",
+        "\\frac{r-p}{pr}"
+      ],
+      "hintBn": "হর $pq$ ও $qr$ এর ল.সা.গু. $pqr$ নিয়ে সরল শেষে $q$ কমন নাও।",
+      "steps": [
+        "$\\frac{r(p+q) - p(q+r)}{pqr} = \\frac{pr + qr - pq - pr}{pqr} = \\frac{qr - pq}{pqr}$",
+        "$= \\frac{q(r-p)}{pqr} = \\frac{r-p}{pr}$।"
+      ],
+      "answerDisplayBn": "$\\frac{r-p}{pr}$"
+    },
+    {
+      "id": "ch6-2-q18",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "১৮",
+      "type": "short",
+      "difficulty": "hard",
+      "questionBn": "বিয়োগফল নির্ণয় করো: $\\frac{2x}{x^2-4y^2} - \\frac{x}{xy+2y^2}$",
+      "correctAnswer": "\\frac{x(4y-x)}{y(x^2-4y^2)}",
+      "acceptedAnswers": [
+        "x(4y-x)/(y(x^2-4y^2))",
+        "\\frac{x(4y-x)}{y(x^2-4y^2)}"
+      ],
+      "hintBn": "১ম হর $= (x+2y)(x-2y)$ এবং ২য় হর $= y(x+2y)$।",
+      "steps": [
+        "ল.সা.গু. $= y(x+2y)(x-2y) = y(x^2-4y^2)$।",
+        "$\\frac{2x \\cdot y - x(x-2y)}{y(x+2y)(x-2y)} = \\frac{2xy - x^2 + 2xy}{y(x^2-4y^2)}$",
+        "$= \\frac{4xy - x^2}{y(x^2-4y^2)} = \\frac{x(4y-x)}{y(x^2-4y^2)}$।"
+      ],
+      "answerDisplayBn": "$\\frac{x(4y-x)}{y(x^2-4y^2)}$"
+    },
+    {
+      "id": "ch6-2-q21",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২১",
+      "type": "short",
+      "difficulty": "easy",
+      "questionBn": "সরল করো: $\\frac{a}{3} + \\frac{a}{6} - \\frac{3a}{8}$",
+      "correctAnswer": "\\frac{a}{8}",
+      "acceptedAnswers": [
+        "a/8",
+        "\\frac{a}{8}"
+      ],
+      "hintBn": "হর $3, 6, 8$ এর ল.সা.গু. $= 24$।",
+      "steps": [
+        "$\\frac{8a + 4a - 9a}{24} = \\frac{3a}{24} = \\frac{a}{8}$।"
+      ],
+      "answerDisplayBn": "$\\frac{a}{8}$"
+    },
+    {
+      "id": "ch6-2-q23",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২৩",
+      "type": "short",
+      "difficulty": "medium",
+      "questionBn": "সরল করো: $\\frac{x}{yz} - \\frac{y}{zx} + \\frac{z}{xy}$",
+      "correctAnswer": "\\frac{x^2-y^2+z^2}{xyz}",
+      "acceptedAnswers": [
+        "(x^2-y^2+z^2)/(xyz)",
+        "\\frac{x^2-y^2+z^2}{xyz}"
+      ],
+      "hintBn": "হর $yz, zx, xy$ এর ল.সা.গু. $= xyz$।",
+      "steps": [
+        "$\\frac{x \\cdot x - y \\cdot y + z \\cdot z}{xyz} = \\frac{x^2 - y^2 + z^2}{xyz}$।"
+      ],
+      "answerDisplayBn": "$\\frac{x^2-y^2+z^2}{xyz}$"
+    },
+    {
+      "id": "ch6-2-q24",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২৪",
+      "type": "numeric",
+      "difficulty": "hard",
+      "questionBn": "সরল করো: $\\frac{x-y}{xy} + \\frac{y-z}{yz} + \\frac{z-x}{zx}$",
+      "correctAnswer": "0",
+      "acceptedAnswers": [
+        "0",
+        "০"
+      ],
+      "hintBn": "ল.সা.গু. $xyz$ নিয়ে সবগুলো পদ বিস্তার করে দেখো কী ঘটে!",
+      "steps": [
+        "$\\frac{z(x-y) + x(y-z) + y(z-x)}{xyz}$",
+        "$= \\frac{zx - yz + xy - zx + yz - xy}{xyz} = \\frac{0}{xyz} = 0$।"
+      ],
+      "answerDisplayBn": "$0$"
+    },
+    {
+      "id": "ch6-2-q25",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২৫",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "questionBn": "তিনটি বীজগণিতীয় ভগ্নাংশ: $\\frac{x}{x+y},\\ \\frac{x}{x-4y},\\ \\frac{y}{x^2-3xy-4y^2}$। (ক) উৎপাদকে বিশ্লেষণ করো: $a^2 - 3a + 2$ (দ্রষ্টব্য: মূল পাঠ্যবইয়ের উত্তরমালায় ৩য় হর $x^2-3xy-4y^2$ এর উৎপাদক দেওয়া আছে)। (খ) ১ম ও ২য় ভগ্নাংশকে সমহরবিশিষ্ট ভগ্নাংশে প্রকাশ করো। (গ) ভগ্নাংশ তিনটির যোগফল নির্ণয় করো।",
+      "hintBn": "$x^2-3xy-4y^2 = x^2-4xy+xy-4y^2 = (x+y)(x-4y)$ ব্যবহার করে (খ) ও (গ) সমাধান করো।",
+      "steps": [
+        "(ক) পাঠ্যবইয়ের প্রশ্ন অনুযায়ী: $a^2 - 3a + 2 = a^2 - 2a - a + 2 = a(a-2) - 1(a-2) = (a-1)(a-2)$। (দ্রষ্টব্য: পাঠ্যবইয়ের উত্তরমালায় পৃষ্ঠা ১৭৪-এ ৩য় ভগ্নাংশের হরের উৎপাদক $x^2-3xy-4y^2 = (x+y)(x-4y)$ ছাপা হয়েছে।)",
+        "(খ) ১ম ও ২য় ভগ্নাংশের হরের ল.সা.গু. $= (x+y)(x-4y)$। তাই ১ম ভগ্নাংশ $= \\frac{x(x-4y)}{(x+y)(x-4y)}$ এবং ২য় ভগ্নাংশ $= \\frac{x(x+y)}{(x+y)(x-4y)}$।",
+        "(গ) ৩য় ভগ্নাংশের হর $= x^2-3xy-4y^2 = (x+y)(x-4y)$, যা তিনটি হরেরই ল.সা.গু.।",
+        "মোট যোগফল $= \\frac{x(x-4y) + x(x+y) + y}{(x+y)(x-4y)} = \\frac{x^2 - 4xy + x^2 + xy + y}{(x+y)(x-4y)} = \\frac{2x^2 - 3xy + y}{(x+y)(x-4y)}$।"
+      ],
+      "answerDisplayBn": "(ক) $(a-1)(a-2)$ [উত্তরমালায়: $(x+y)(x-4y)$]; (খ) $\\frac{x(x-4y)}{(x+y)(x-4y)},\\ \\frac{x(x+y)}{(x+y)(x-4y)}$; (গ) $\\frac{2x^2-3xy+y}{(x+y)(x-4y)}$"
+    },
+    {
+      "id": "ch6-2-q26",
+      "exerciseSet": "অনুশীলনী ৬.২",
+      "numberBn": "২৬",
+      "type": "descriptive",
+      "difficulty": "hard",
+      "questionBn": "তিনটি বীজগণিতীয় ভগ্নাংশ: $\\frac{1}{a^2+3a},\\ \\frac{1}{a^2+5a+6},\\ \\frac{1}{a^2-a-12}$। (ক) ৩য় ভগ্নাংশের হরকে উৎপাদকে বিশ্লেষণ করো। (খ) ১ম ও ২য় ভগ্নাংশকে সমহরবিশিষ্ট ভগ্নাংশে রূপান্তর করো। (গ) ১ম, ২য় ও ৩য় ভগ্নাংশের যোগফল নির্ণয় করো।",
+      "hintBn": "তিনটি হরকে উৎপাদকে ভাঙো: $a(a+3)$, $(a+2)(a+3)$, এবং $(a-4)(a+3)$।",
+      "steps": [
+        "(ক) ৩য় ভগ্নাংশের হর $= a^2 - a - 12 = a^2 - 4a + 3a - 12 = a(a-4) + 3(a-4) = (a-4)(a+3)$।",
+        "(খ) ১ম হর $= a(a+3)$, ২য় হর $= a^2+5a+6 = (a+2)(a+3)$। এদের ল.সা.গু. $= a(a+2)(a+3)$। তাই ১ম ভগ্নাংশ $= \\frac{a+2}{a(a+2)(a+3)}$ এবং ২য় ভগ্নাংশ $= \\frac{a}{a(a+2)(a+3)}$।",
+        "(গ) তিনটি হরের ল.সা.গু. $= a(a+2)(a+3)(a-4)$।",
+        "যোগফল $= \\frac{(a+2)(a-4) + a(a-4) + a(a+2)}{a(a+2)(a+3)(a-4)}$",
+        "$= \\frac{(a^2 - 2a - 8) + (a^2 - 4a) + (a^2 + 2a)}{a(a+2)(a+3)(a-4)} = \\frac{3a^2 - 4a - 8}{a(a+2)(a+3)(a-4)}$।"
+      ],
+      "answerDisplayBn": "(ক) $(a-4)(a+3)$; (খ) $\\frac{a+2}{a(a+2)(a+3)},\\ \\frac{a}{a(a+2)(a+3)}$; (গ) $\\frac{3a^2-4a-8}{a(a+2)(a+3)(a-4)}$"
+    }
+  ],
+  "exerciseSets": [
+    "অনুশীলনী ৬.১",
+    "অনুশীলনী ৬.২"
+  ]
+}
