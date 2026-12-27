@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Home,
   FlaskConical,
@@ -49,9 +49,11 @@ import { PdfViewer } from './components/PdfViewer';
 import { getLevelInfo, playRewardChime } from './utils/rewards';
 import { toBnDigits } from './utils/bn';
 
+type ChapterTab = 'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' | 'pdf';
+
 type ViewMode =
   | { page: 'home' }
-  | { page: 'chapter'; chapterId: number; tab?: 'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' | 'pdf' }
+  | { page: 'chapter'; chapterId: number; tab?: ChapterTab }
   | { page: 'labs' }
   | { page: 'reallife' }
   | { page: 'quiz' }
@@ -60,6 +62,49 @@ type ViewMode =
   | { page: 'formulas' }
   | { page: 'answerkey' }
   | { page: 'bookmarks' };
+
+const VALID_TABS: ChapterTab[] = ['lessons', 'lab', 'reallife', 'exercises', 'formulas', 'pdf'];
+const SCROLL_STORAGE_KEY = 'gonit7_scroll_positions_v1';
+
+function getViewKey(v: ViewMode): string {
+  if (v.page === 'chapter') return `chapter:${v.chapterId}:${v.tab ?? 'lessons'}`;
+  return v.page;
+}
+
+function viewToHash(v: ViewMode): string {
+  if (v.page === 'home') return '#/';
+  if (v.page === 'chapter') return `#/chapter/${v.chapterId}/${v.tab ?? 'lessons'}`;
+  return `#/${v.page}`;
+}
+
+function hashToView(rawHash: string): ViewMode {
+  const clean = rawHash.replace(/^#\/?/, '').trim();
+  if (!clean) return { page: 'home' };
+  const parts = clean.split('/');
+  if (parts[0] === 'chapter') {
+    const chId = Number(parts[1]);
+    if (chId >= 1 && chId <= 11) {
+      const t = parts[2] as ChapterTab | undefined;
+      return { page: 'chapter', chapterId: chId, tab: t && VALID_TABS.includes(t) ? t : 'lessons' };
+    }
+  }
+  const simplePages: Array<Exclude<ViewMode['page'], 'chapter'>> = [
+    'home', 'labs', 'reallife', 'quiz', 'rewards', 'pdf', 'formulas', 'answerkey', 'bookmarks',
+  ];
+  if (simplePages.includes(parts[0] as Exclude<ViewMode['page'], 'chapter'>)) {
+    return { page: parts[0] } as ViewMode;
+  }
+  return { page: 'home' };
+}
+
+function loadScrollMap(): Record<string, number> {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
 
 type FontPreset = 'hind' | 'noto' | 'serif' | 'baloo';
 
@@ -157,7 +202,10 @@ const GeometricMandala: React.FC = () => (
 );
 
 export function App() {
-  const [view, setView] = useState<ViewMode>({ page: 'home' });
+  const [view, setView] = useState<ViewMode>(() => hashToView(window.location.hash));
+  const scrollMapRef = useRef<Record<string, number>>(loadScrollMap());
+  const viewKeyRef = useRef<string>(getViewKey(view));
+  const pendingScrollYRef = useRef<number | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarHidden, setSidebarHidden] = useState(() => {
     try {
@@ -246,6 +294,66 @@ export function App() {
       // ignore
     }
   }, [sidebarHidden]);
+
+  // Persist scroll positions per view & wire native browser Back/Forward history
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    const initView = hashToView(window.location.hash);
+    window.history.replaceState({ view: initView }, '', viewToHash(initView));
+    const savedInit = scrollMapRef.current[getViewKey(initView)];
+    if (typeof savedInit === 'number' && savedInit > 0) {
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => window.scrollTo({ top: savedInit, behavior: 'auto' }));
+      });
+    }
+  }, []);
+
+  useEffect(() => {
+    viewKeyRef.current = getViewKey(view);
+    if (pendingScrollYRef.current !== null) {
+      const targetY = pendingScrollYRef.current;
+      pendingScrollYRef.current = null;
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: targetY, behavior: 'auto' });
+        });
+      });
+    }
+  }, [view]);
+
+  useEffect(() => {
+    let saveTimer: number | null = null;
+    const onScrollSave = () => {
+      scrollMapRef.current[viewKeyRef.current] = window.scrollY;
+      if (saveTimer === null) {
+        saveTimer = window.setTimeout(() => {
+          saveTimer = null;
+          try {
+            sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(scrollMapRef.current));
+          } catch {
+            // ignore
+          }
+        }, 250);
+      }
+    };
+    const onPopState = (e: PopStateEvent) => {
+      scrollMapRef.current[viewKeyRef.current] = window.scrollY;
+      const nextView: ViewMode = (e.state && e.state.view) ? e.state.view : hashToView(window.location.hash);
+      const nextKey = getViewKey(nextView);
+      pendingScrollYRef.current = scrollMapRef.current[nextKey] ?? 0;
+      setSidebarOpen(false);
+      setView(nextView);
+    };
+    window.addEventListener('scroll', onScrollSave, { passive: true });
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      window.removeEventListener('scroll', onScrollSave);
+      window.removeEventListener('popstate', onPopState);
+      if (saveTimer !== null) window.clearTimeout(saveTimer);
+    };
+  }, []);
 
   // Auto-hide mobile top/bottom bars while scrolling down for maximum reading space
   useEffect(() => {
@@ -405,16 +513,30 @@ export function App() {
     setState((prev) => ({ ...prev, notes: { ...prev.notes, [chapterId]: note } }));
   };
 
-  const goChapter = (chapterId: number, tab: 'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' = 'lessons') => {
-    setView({ page: 'chapter', chapterId, tab });
+  const navigateTo = useCallback((nextView: ViewMode, restoreSaved = true) => {
+    const currentKey = viewKeyRef.current;
+    scrollMapRef.current[currentKey] = window.scrollY;
+    try {
+      sessionStorage.setItem(SCROLL_STORAGE_KEY, JSON.stringify(scrollMapRef.current));
+    } catch {
+      // ignore
+    }
+    const nextKey = getViewKey(nextView);
+    const savedY = restoreSaved ? (scrollMapRef.current[nextKey] ?? 0) : 0;
+    pendingScrollYRef.current = savedY;
+    if (nextKey !== currentKey) {
+      window.history.pushState({ view: nextView }, '', viewToHash(nextView));
+    }
+    setView(nextView);
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const goChapter = (chapterId: number, tab: ChapterTab = 'lessons') => {
+    navigateTo({ page: 'chapter', chapterId, tab }, true);
   };
 
   const goPage = (page: ViewMode['page']) => {
-    setView({ page } as ViewMode);
-    setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateTo({ page } as ViewMode, true);
   };
 
   const exportProgress = () => {
@@ -447,21 +569,21 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip atelier-bg text-ink">
-      {/* Top Navbar — permanently fixed on desktop, auto-hides on mobile scroll-down for pure reading space */}
+      {/* Top Navbar — ultra-minimal h-11 on mobile for maximum reading space, auto-hides on scroll-down */}
       <header
-        className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md transition-transform duration-200 no-print lg:translate-y-0 ${
+        className={`fixed top-0 inset-x-0 z-40 h-11 sm:h-16 border-b sm:border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md transition-transform duration-200 no-print lg:translate-y-0 ${
           mobileChromeHidden && !sidebarOpen ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="h-1 w-full rainbow-stripe" aria-hidden="true" />
-        <div className="flex h-[calc(3.5rem-4px)] sm:h-[calc(4rem-4px)] items-center justify-between gap-2 sm:gap-2.5 px-3 sm:px-5 lg:px-6">
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="h-[3px] sm:h-1 w-full rainbow-stripe" aria-hidden="true" />
+        <div className="flex h-[calc(2.75rem-3px)] sm:h-[calc(4rem-4px)] items-center justify-between gap-1.5 sm:gap-2.5 px-2 sm:px-5 lg:px-6">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               onClick={() => setSidebarOpen((v) => !v)}
-              className="rounded-xl border border-[var(--paper-border)] p-1.5 sm:p-2 text-ink hover:bg-[var(--paper-subtle)] lg:hidden cursor-pointer"
+              className="rounded-lg border border-[var(--paper-border)] p-1 sm:p-2 text-ink hover:bg-[var(--paper-subtle)] lg:hidden cursor-pointer"
               aria-label="মেনু"
             >
-              {sidebarOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+              {sidebarOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
             <button
               onClick={() => setSidebarHidden((v) => !v)}
@@ -473,7 +595,7 @@ export function App() {
             </button>
             <button onClick={() => goPage('home')} className="flex items-center gap-2 text-left cursor-pointer">
               <div
-                className="flex h-8.5 w-8.5 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#141e30] serif-numeral text-lg sm:text-xl font-bold text-white shadow-[2px_2px_0px_#141e30] dark:border-amber-300 dark:shadow-[2px_2px_0px_#fbbf24]"
+                className="flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center rounded-lg sm:rounded-2xl border-[1.5px] sm:border-2 border-[#141e30] serif-numeral text-sm sm:text-xl font-bold text-white shadow-[1px_1px_0px_#141e30] sm:shadow-[2px_2px_0px_#141e30] dark:border-amber-300"
                 style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #ec4899 55%, #f59e0b 100%)' }}
               >
                 ৭
@@ -489,9 +611,9 @@ export function App() {
 
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex min-w-0 flex-1 max-w-sm items-center gap-2 rounded-full sm:rounded-xl border-[1.5px] border-[var(--paper-border)] bg-[var(--paper-subtle)] px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-ink-2 hover:border-ink cursor-pointer"
+            className="flex min-w-0 flex-1 max-w-sm items-center gap-1.5 sm:gap-2 rounded-full sm:rounded-xl border sm:border-[1.5px] border-[var(--paper-border)] bg-[var(--paper-subtle)] px-2.5 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm font-medium text-ink-2 hover:border-ink cursor-pointer"
           >
-            <Search className="h-4 w-4 shrink-0 text-[#0a685e] dark:text-teal-300" />
+            <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#0a685e] dark:text-teal-300" />
             <span className="truncate">খুঁজো...</span>
             <kbd className="ml-auto hidden md:inline rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-1.5 py-0.5 text-[10px] font-bold text-ink">
               Ctrl K
@@ -666,11 +788,11 @@ export function App() {
         </div>
       </header>
 
-      <div className="pt-14 sm:pt-16 flex min-h-screen">
+      <div className="pt-11 sm:pt-16 flex min-h-screen">
         {/* Mobile/Tablet Backdrop Overlay */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 top-14 sm:top-16 z-30 bg-slate-950/50 backdrop-blur-[1px] lg:hidden no-print"
+            className="fixed inset-0 top-11 sm:top-16 z-30 bg-slate-950/50 backdrop-blur-[1px] lg:hidden no-print"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
@@ -678,7 +800,7 @@ export function App() {
 
         {/* Sidebar — independently scrollable & collapsible on all screen sizes */}
         <aside
-          className={`fixed bottom-0 left-0 top-14 sm:top-16 z-40 w-[min(82vw,288px)] sm:w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 pb-20 lg:pb-6 transition-transform duration-200 no-print ${
+          className={`fixed bottom-0 left-0 top-11 sm:top-16 z-40 w-[min(82vw,288px)] sm:w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 pb-20 lg:pb-6 transition-transform duration-200 no-print ${
             sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
           } ${sidebarHidden ? 'lg:-translate-x-full' : 'lg:translate-x-0'}`}
         >
@@ -988,9 +1110,10 @@ export function App() {
           {/* CHAPTER READER */}
           {view.page === 'chapter' && activeChapter && (
             <ChapterReader
-              key={`${activeChapter.id}-${view.tab ?? 'lessons'}`}
+              key={activeChapter.id}
               chapter={activeChapter}
               initialTab={view.tab ?? 'lessons'}
+              onTabChange={(nextTab) => navigateTo({ page: 'chapter', chapterId: activeChapter.id, tab: nextTab }, true)}
               solvedIds={solvedSet}
               readLessonIds={readLessonSet}
               doneExampleIds={doneExampleSet}
@@ -1320,14 +1443,14 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Thumb-Friendly Bottom App Bar — auto-hides on scroll-down for full-screen reading */}
+      {/* Mobile Icon-Only Minimal Bottom Bar — auto-hides on scroll-down */}
       <nav
         aria-label="মোবাইল নেভিগেশন"
-        className={`fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md transition-transform duration-200 lg:hidden no-print pb-[env(safe-area-inset-bottom)] ${
+        className={`fixed bottom-0 inset-x-0 z-30 border-t border-[var(--paper-border)] bg-[var(--paper-surface)]/98 shadow-[0_-2px_12px_rgba(15,23,42,0.08)] backdrop-blur-md transition-transform duration-200 lg:hidden no-print pb-[env(safe-area-inset-bottom)] ${
           mobileChromeHidden && !sidebarOpen ? 'translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="grid grid-cols-5 h-14 px-1">
+        <div className="grid grid-cols-5 h-11 px-1">
           {[
             {
               id: 'home',
@@ -1370,20 +1493,21 @@ export function App() {
               <button
                 key={item.id}
                 onClick={item.onClick}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition cursor-pointer ${
+                aria-label={item.label}
+                title={item.label}
+                className={`flex items-center justify-center transition cursor-pointer ${
                   item.active
                     ? 'text-[#0a685e] dark:text-teal-300'
                     : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <span
-                  className={`flex items-center justify-center rounded-full px-3 py-0.5 transition ${
+                  className={`flex items-center justify-center rounded-full px-3.5 py-1.5 transition ${
                     item.active ? 'bg-teal-100 dark:bg-teal-900/60' : ''
                   }`}
                 >
-                  <Icon className="h-4.5 w-4.5" />
+                  <Icon className="h-5 w-5" />
                 </span>
-                <span>{item.label}</span>
               </button>
             );
           })}

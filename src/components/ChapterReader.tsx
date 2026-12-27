@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BookOpen,
   FlaskConical,
@@ -16,6 +17,7 @@ import {
   ArrowRight,
   ArrowLeft,
   List,
+  X,
 } from 'lucide-react';
 import type { ChapterData, ContentBlock, WorkedExample } from '../data/types';
 import { MathBlock, MathText } from './MathText';
@@ -30,6 +32,7 @@ import { speakBengali, stopSpeaking, toBnDigits } from '../utils/bn';
 interface ChapterReaderProps {
   chapter: ChapterData;
   initialTab?: 'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' | 'pdf';
+  onTabChange?: (tab: 'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' | 'pdf') => void;
   solvedIds: Set<string>;
   readLessonIds: Set<string>;
   doneExampleIds: Set<string>;
@@ -283,6 +286,7 @@ const BlockRenderer: React.FC<{ block: ContentBlock; accentColor: string }> = ({
 export const ChapterReader: React.FC<ChapterReaderProps> = ({
   chapter,
   initialTab = 'lessons',
+  onTabChange,
   solvedIds,
   readLessonIds,
   doneExampleIds,
@@ -310,7 +314,18 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
   const [practiceExamples, setPracticeExamples] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const tocRef = useRef<HTMLDivElement>(null);
+  const tocPanelRef = useRef<HTMLDivElement>(null);
   const pendingScrollId = useRef<string | null>(null);
+
+  // Sync internal tab when parent changes via browser Back/Forward
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
+
+  const switchTab = (nextTab: typeof tab) => {
+    setTab(nextTab);
+    onTabChange?.(nextTab);
+  };
 
   const exerciseMap = EXERCISE_AFTER_LESSON[chapter.id] || {};
   const inlineFlowSets = new Set<string>();
@@ -339,7 +354,12 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
   useEffect(() => {
     if (!tocOpen) return;
     const onDown = (e: MouseEvent) => {
-      if (tocRef.current && !tocRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (
+        tocRef.current &&
+        !tocRef.current.contains(target) &&
+        (!tocPanelRef.current || !tocPanelRef.current.contains(target))
+      ) {
         setTocOpen(false);
       }
     };
@@ -378,7 +398,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
     }
     if (tab !== 'lessons') {
       pendingScrollId.current = targetId;
-      setTab('lessons');
+      switchTab('lessons');
       return;
     }
     if (targetId === '__TOP__') {
@@ -405,19 +425,19 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
       {/* Pinned Minimal Chapter Navigation Ribbon — glides to top-0 on mobile scroll-down for pure reading space */}
       <div
         className={`sticky z-30 sm:-mx-6 lg:-mx-8 transition-[top] duration-200 no-print lg:top-16 ${
-          mobileHeaderHidden ? 'top-0' : 'top-14 sm:top-16'
+          mobileHeaderHidden ? 'top-0' : 'top-11 sm:top-16'
         }`}
         ref={tocRef}
       >
         <nav
           aria-label="অধ্যায়ের বিভাগ"
-          className="px-3 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/96 py-2 backdrop-blur-md"
+          className="px-2.5 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-1.5 sm:gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/96 py-1.5 sm:py-2 backdrop-blur-md"
         >
           {/* পাঠ ও উদাহরণ button WITH always-accessible Table of Contents sheet/dropdown */}
           <button
             onClick={() => {
               if (tab !== 'lessons') {
-                setTab('lessons');
+                switchTab('lessons');
                 setTocOpen(true);
               } else {
                 setTocOpen((v) => !v);
@@ -459,7 +479,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                 key={t.id}
                 onClick={() => {
                   setTocOpen(false);
-                  setTab(t.id as typeof tab);
+                  switchTab(t.id as typeof tab);
                 }}
                 className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
                   active
@@ -484,32 +504,43 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
           })}
         </nav>
 
-        {/* TOC Popover (Desktop) & Native-feeling Bottom Sheet (Mobile) — rendered OUTSIDE overflow-x-auto nav so it NEVER clips! */}
-        {tocOpen && (
-          <>
-            <div
-              className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[1px] sm:hidden"
-              onClick={() => setTocOpen(false)}
-              aria-hidden="true"
-            />
-            <div
-              role="menu"
-              className="fixed inset-x-0 bottom-0 z-50 max-h-[76vh] rounded-t-3xl border-t-2 border-x-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl overflow-y-auto overscroll-contain sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-6 lg:left-8 sm:top-full sm:mt-2 sm:w-[350px] sm:max-h-[68vh] sm:rounded-2xl sm:border-2"
-            >
-              {/* Mobile drag handle */}
-              <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
-                <span className="h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-600" />
-              </div>
-
-              <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2.5">
-                <div className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
-                  <List className="h-3.5 w-3.5" style={{ color: chapter.color }} />
-                  পাঠ্যসূচি — {chapter.chapterLabelBn}
+        {/* Portal-based TOC Bottom Sheet (Mobile) & Modal/Popover (Desktop) — guaranteed above all sticky/overflow contexts! */}
+        {tocOpen &&
+          createPortal(
+            <div className="fixed inset-0 z-[100] flex items-end sm:items-start sm:justify-center sm:pt-28 no-print">
+              <div
+                className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+                onClick={() => setTocOpen(false)}
+                aria-hidden="true"
+              />
+              <div
+                ref={tocPanelRef}
+                role="menu"
+                className="relative z-10 w-full sm:max-w-[420px] max-h-[78vh] rounded-t-3xl sm:rounded-2xl border-t-2 border-x-2 sm:border-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl overflow-y-auto overscroll-contain"
+              >
+                {/* Mobile drag handle */}
+                <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
+                  <span className="h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-600" />
                 </div>
-                <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] font-extrabold text-ink-muted">
-                  {toBnDigits(pct)}%
-                </span>
-              </div>
+
+                <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2.5">
+                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
+                    <List className="h-3.5 w-3.5" style={{ color: chapter.color }} />
+                    পাঠ্যসূচি — {chapter.chapterLabelBn}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] font-extrabold text-ink-muted">
+                      {toBnDigits(pct)}%
+                    </span>
+                    <button
+                      onClick={() => setTocOpen(false)}
+                      aria-label="বন্ধ করো"
+                      className="rounded-lg p-1 text-ink-muted hover:bg-[var(--paper-subtle)] hover:text-ink cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
 
               <div className="p-2.5 space-y-1">
                 <button
@@ -608,9 +639,10 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                   {showAllLessons ? 'একটি করে পাঠ' : 'সম্পূর্ণ অধ্যায়'}
                 </button>
               </div>
-            </div>
-          </>
-        )}
+              </div>
+            </div>,
+            document.body
+          )}
       </div>
 
       {/* ===================================================================== */}

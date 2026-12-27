@@ -76,7 +76,7 @@ export const FloatingTools: React.FC<{ compactHidden?: boolean }> = ({ compactHi
 
   return (
     <div
-      className={`fixed bottom-[4.25rem] right-3 lg:bottom-5 lg:right-5 z-40 transition-all duration-200 no-print lg:opacity-100 lg:pointer-events-auto lg:translate-y-0 ${
+      className={`fixed bottom-[3.4rem] right-2.5 lg:bottom-5 lg:right-5 z-40 transition-all duration-200 no-print lg:opacity-100 lg:pointer-events-auto lg:translate-y-0 ${
         compactHidden && !open ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100 translate-y-0'
       }`}
     >
