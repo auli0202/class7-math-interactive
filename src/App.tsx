@@ -24,6 +24,7 @@ import {
   Contrast,
   Award,
   FileText,
+  BookOpen,
 } from 'lucide-react';
 import {
   CHAPTERS,
@@ -422,8 +423,8 @@ export function App() {
       {/* Top Navbar — permanently fixed with playful rainbow top ribbon */}
       <header className="fixed top-0 inset-x-0 z-40 h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md no-print">
         <div className="h-1 w-full rainbow-stripe" aria-hidden="true" />
-        <div className="flex h-[calc(4rem-4px)] items-center justify-between gap-2.5 px-3 sm:px-5 lg:px-6">
-          <div className="flex items-center gap-2.5">
+        <div className="flex h-[calc(4rem-4px)] items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-5 lg:px-6">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               onClick={() => setSidebarOpen((v) => !v)}
               className="rounded-xl border border-[var(--paper-border)] p-2 text-ink hover:bg-[var(--paper-subtle)] lg:hidden cursor-pointer"
@@ -612,7 +613,7 @@ export function App() {
 
             <button
               onClick={() => setShowEnglish((v) => !v)}
-              className={`rounded-xl border-[1.5px] px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
+              className={`hidden sm:inline-flex rounded-xl border-[1.5px] px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
                 showEnglish
                   ? 'border-[#1e3a6e] bg-[#1e3a6e] text-white dark:border-sky-300 dark:bg-sky-300 dark:text-slate-950'
                   : 'border-[var(--paper-border)] bg-[var(--paper-subtle)] text-ink'
@@ -767,13 +768,13 @@ export function App() {
 
         {/* Main Content */}
         <main className={`flex-1 min-w-0 w-full transition-[padding] duration-200 ${sidebarHidden ? 'lg:pl-0' : 'lg:pl-72'}`}>
-          <div className="p-3.5 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-24">
+          <div className="p-2.5 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-28 lg:pb-24">
           {/* HOME DASHBOARD */}
           {view.page === 'home' && (
-            <div className="space-y-8 pb-16">
+            <div className="space-y-6 sm:space-y-8 pb-10">
               {/* Vibrant Class 7 Hero Banner */}
               <section
-                className="relative overflow-hidden rounded-3xl border-2 border-[#1e1b4b] bg-[#312e81] p-6 sm:p-10 text-white shadow-[6px_6px_0px_#1e1b4b] dark:border-sky-400 dark:shadow-[6px_6px_0px_#0284c7]"
+                className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-[#1e1b4b] bg-[#312e81] p-5 sm:p-10 text-white shadow-[4px_4px_0px_#1e1b4b] sm:shadow-[6px_6px_0px_#1e1b4b] dark:border-sky-400 dark:shadow-[4px_4px_0px_#0284c7]"
                 style={{
                   backgroundColor: '#312e81',
                   backgroundImage: 'linear-gradient(125deg, #3730a3 0%, #0284c7 48%, #059669 100%)',
@@ -792,22 +793,22 @@ export function App() {
                   <p className="text-sm sm:text-base font-medium text-sky-50 max-w-2xl leading-relaxed">
                     ১১টি রঙিন অধ্যায়, ১১টি লাইভ ভিজ্যুয়াল ম্যাথ ল্যাব, বাস্তব জীবনের ৫৫টি মজার উদাহরণ, পুরস্কার ও ব্যাজ, এবং মূল ১৮১ পৃষ্ঠার PDF — সব এক জায়গায়!
                   </p>
-                  <div className="flex flex-wrap gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 pt-2">
                     <button
                       onClick={() => goChapter(1, 'lessons')}
-                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#141e30] bg-white px-5 py-3 text-sm font-extrabold text-[#141e30] shadow-[3px_3px_0px_#fbbf24] hover:-translate-y-0.5 transition cursor-pointer"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border-2 border-[#141e30] bg-white px-5 py-3 text-sm font-extrabold text-[#141e30] shadow-[3px_3px_0px_#fbbf24] hover:-translate-y-0.5 transition cursor-pointer"
                     >
                       পড়া শুরু করো <ArrowRight className="h-4 w-4" />
                     </button>
                     <button
                       onClick={() => goPage('labs')}
-                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-white/70 bg-[#14233d]/60 px-5 py-3 text-sm font-extrabold text-white hover:bg-[#14233d]/90 transition cursor-pointer"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border-2 border-white/70 bg-[#14233d]/60 px-5 py-3 text-sm font-extrabold text-white hover:bg-[#14233d]/90 transition cursor-pointer"
                     >
                       <FlaskConical className="h-4 w-4 text-amber-300" /> ইন্টারঅ্যাক্টিভ ল্যাব
                     </button>
                     <button
                       onClick={() => goPage('reallife')}
-                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-[#141e30] bg-amber-400 px-5 py-3 text-sm font-extrabold text-[#141e30] shadow-[3px_3px_0px_#141e30] hover:bg-amber-300 transition cursor-pointer"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl border-2 border-[#141e30] bg-amber-400 px-5 py-3 text-sm font-extrabold text-[#141e30] shadow-[3px_3px_0px_#141e30] hover:bg-amber-300 transition cursor-pointer"
                     >
                       <Globe2 className="h-4 w-4" /> বাস্তব জীবনে গণিত
                     </button>
@@ -1280,6 +1281,68 @@ export function App() {
           </div>
         </main>
       </div>
+
+      {/* Mobile Thumb-Friendly Bottom App Bar */}
+      <nav
+        aria-label="মোবাইল নেভিগেশন"
+        className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md lg:hidden no-print pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5 h-15">
+          {[
+            {
+              id: 'home',
+              label: 'হোম',
+              icon: Home,
+              active: view.page === 'home',
+              onClick: () => goPage('home'),
+            },
+            {
+              id: 'chapter',
+              label: 'পাঠ্যবই',
+              icon: BookOpen,
+              active: view.page === 'chapter',
+              onClick: () => goChapter(activeChapter ? activeChapter.id : 1, 'lessons'),
+            },
+            {
+              id: 'labs',
+              label: 'ল্যাব',
+              icon: FlaskConical,
+              active: view.page === 'labs',
+              onClick: () => goPage('labs'),
+            },
+            {
+              id: 'quiz',
+              label: 'কুইজ',
+              icon: Trophy,
+              active: view.page === 'quiz',
+              onClick: () => goPage('quiz'),
+            },
+            {
+              id: 'menu',
+              label: 'মেনু',
+              icon: Menu,
+              active: sidebarOpen,
+              onClick: () => setSidebarOpen((v) => !v),
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                onClick={item.onClick}
+                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold transition cursor-pointer ${
+                  item.active
+                    ? 'text-[#0a685e] dark:text-teal-300'
+                    : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                <Icon className={`h-5 w-5 ${item.active ? 'scale-110' : ''} transition-transform`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
       {/* Global Search & Floating Tools */}
       <CommandSearch

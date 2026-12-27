@@ -170,18 +170,18 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
 
       {/* Numeric / Short answer checker */}
       {(problem.type === 'numeric' || (problem.type === 'short' && (problem.correctAnswer || problem.acceptedAnswers?.length))) && (
-        <div className="mb-4 flex flex-wrap gap-2">
+        <div className="mb-4 flex flex-col sm:flex-row gap-2">
           <input
             type="text"
             value={userInput}
             onChange={(e) => setUserInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleCheckNumeric()}
             placeholder="তোমার উত্তর লিখো (বাংলা বা ইংরেজি অঙ্কে)..."
-            className="flex-1 min-w-[200px] rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:focus:bg-slate-900"
+            className="w-full sm:flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-teal-500 focus:bg-white focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800 dark:focus:bg-slate-900"
           />
           <button
             onClick={handleCheckNumeric}
-            className="rounded-xl bg-teal-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-teal-700 transition cursor-pointer"
+            className="w-full sm:w-auto rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-700 transition cursor-pointer"
           >
             যাচাই করো
           </button>

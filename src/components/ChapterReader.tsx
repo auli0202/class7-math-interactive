@@ -399,13 +399,13 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
 
   return (
     <div className="space-y-4 pb-24">
-      {/* Pinned Minimal Chapter Navigation Ribbon — sits ABOVE the book page */}
+      {/* Pinned Minimal Chapter Navigation Ribbon — single-row horizontal swipe on mobile */}
       <nav
         aria-label="অধ্যায়ের বিভাগ"
-        className="sticky top-16 z-30 -mx-3.5 sm:-mx-6 lg:-mx-8 px-3.5 sm:px-6 lg:px-8 flex flex-wrap items-center gap-1.5 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/95 py-2 backdrop-blur-md no-print"
+        className="sticky top-16 z-30 -mx-2.5 sm:-mx-6 lg:-mx-8 px-2.5 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-1.5 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/95 py-2 backdrop-blur-md no-print"
       >
         {/* পাঠ ও উদাহরণ button WITH always-accessible Table of Contents dropdown */}
-        <div className="relative" ref={tocRef}>
+        <div className="relative shrink-0" ref={tocRef}>
           <button
             onClick={() => {
               if (tab !== 'lessons') {
@@ -417,7 +417,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
             }}
             aria-expanded={tocOpen}
             aria-haspopup="menu"
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
               tab === 'lessons'
                 ? 'text-white shadow-sm'
                 : 'text-ink-2 hover:bg-[var(--paper-subtle)] hover:text-ink'
@@ -439,7 +439,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
           {tocOpen && (
             <div
               role="menu"
-              className="absolute left-0 top-full mt-2 w-[min(92vw,340px)] max-h-[70vh] overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl z-50"
+              className="fixed left-3 right-3 top-[7.15rem] sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-2 sm:w-[340px] max-h-[68vh] overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl z-50"
             >
               <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
@@ -560,7 +560,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                 setTocOpen(false);
                 setTab(t.id as typeof tab);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
+              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
                 active
                   ? 'text-white shadow-sm'
                   : 'text-ink-2 hover:bg-[var(--paper-subtle)] hover:text-ink'
@@ -587,7 +587,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
       {/* TAB 1: AUTHENTIC NCTB PDF-STYLE CONTINUOUS TEXTBOOK SHEET             */}
       {/* ===================================================================== */}
       {tab === 'lessons' && (
-        <article className="atelier-card mx-auto max-w-[920px] rounded-2xl border-2 border-[var(--paper-border)] px-5 sm:px-10 md:px-12 py-6 sm:py-9">
+        <article className="atelier-card -mx-2.5 sm:mx-auto max-w-[920px] rounded-none sm:rounded-2xl border-x-0 sm:border-x-2 border-y-2 border-[var(--paper-border)] px-4 sm:px-10 md:px-12 py-5 sm:py-9">
           {/* Minimal Top Progress Strip (percentage & bar only) + subtle utility icons */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-[var(--paper-border)] no-print">
             <div className="flex items-center gap-2.5 flex-1 min-w-[140px]">
@@ -1221,11 +1221,11 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
       )}
 
       {/* Prev / Next Chapter Nav */}
-      <div className="mx-auto max-w-[920px] flex items-center justify-between gap-4 pt-4 no-print">
+      <div className="mx-auto max-w-[920px] grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-between sm:gap-4 pt-4 no-print">
         {onPrevChapter ? (
           <button
             onClick={onPrevChapter}
-            className="rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-800 shadow-sm hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 cursor-pointer"
+            className="rounded-2xl border border-slate-200 bg-white px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-bold text-slate-800 shadow-sm hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 cursor-pointer text-center"
           >
             ← আগের অধ্যায়
           </button>
@@ -1235,7 +1235,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
         {onNextChapter && (
           <button
             onClick={onNextChapter}
-            className="rounded-2xl bg-teal-600 px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-teal-700 cursor-pointer"
+            className="rounded-2xl bg-teal-600 px-3.5 sm:px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-teal-700 cursor-pointer text-center"
           >
             পরের অধ্যায় →
           </button>

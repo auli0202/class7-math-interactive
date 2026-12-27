@@ -152,6 +152,25 @@ html.dark[data-contrast="high"] {
     font-weight: 800;
     letter-spacing: 0.005em;
   }
+
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+/* Mobile-first refinements */
+@media (max-width: 640px) {
+  .katex {
+    font-size: 1.04em !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Upgrade slightly soft slate utility shades for sharper PC monitor legibility */
