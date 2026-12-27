@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FileText, ExternalLink, Download, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FileText, ExternalLink, Download, ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { toBnDigits } from '../utils/bn';
 
 const CHAPTER_PDF_PAGES: Array<{ id: number; label: string; startPage: number; endPage: number }> = [
@@ -34,7 +34,25 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
   compact = false,
 }) => {
   const [page, setPage] = useState(initialPage);
-  const srcUrl = `/textbook.pdf#page=${page}&view=FitH`;
+  const [pdfAvailable, setPdfAvailable] = useState<boolean | null>(null);
+  const baseUrl = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || '/';
+  const pdfBase = `${baseUrl}textbook.pdf`;
+  const srcUrl = `${pdfBase}#page=${page}&view=FitH`;
+
+  useEffect(() => {
+    let active = true;
+    fetch(pdfBase, { method: 'HEAD' })
+      .then((res) => {
+        const ct = res.headers.get('content-type') || '';
+        if (active) setPdfAvailable(res.ok && !ct.includes('text/html'));
+      })
+      .catch(() => {
+        if (active) setPdfAvailable(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pdfBase]);
 
   return (
     <div className="space-y-4">
@@ -53,7 +71,7 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
           <div className="flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] p-1">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="rounded-lg p-1 text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
+              className="rounded-lg p-1.5 text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
               title="আগের পৃষ্ঠা"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -68,37 +86,41 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
             />
             <button
               onClick={() => setPage((p) => Math.min(181, p + 1))}
-              className="rounded-lg p-1 text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
+              className="rounded-lg p-1.5 text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
               title="পরের পৃষ্ঠা"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <a
-            href={`/textbook.pdf#page=${page}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-1.5 text-xs font-bold text-ink hover:border-ink"
-          >
-            <ExternalLink className="h-3.5 w-3.5" /> নতুন ট্যাবে
-          </a>
-          <a
-            href="/textbook.pdf"
-            download="Class7-Math-NCTB-2026.pdf"
-            className="inline-flex items-center gap-1 rounded-xl bg-[#0a685e] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
-          >
-            <Download className="h-3.5 w-3.5" /> ডাউনলোড
-          </a>
+          {pdfAvailable !== false && (
+            <>
+              <a
+                href={`${pdfBase}#page=${page}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-1.5 text-xs font-bold text-ink hover:border-ink"
+              >
+                <ExternalLink className="h-3.5 w-3.5" /> নতুন ট্যাবে
+              </a>
+              <a
+                href={pdfBase}
+                download="Class7-Math-NCTB-2026.pdf"
+                className="inline-flex items-center gap-1 rounded-xl bg-[#0a685e] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
+              >
+                <Download className="h-3.5 w-3.5" /> ডাউনলোড
+              </a>
+            </>
+          )}
         </div>
       </div>
 
       {!compact && (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar pb-1 sm:flex-wrap gap-1.5">
           {CHAPTER_PDF_PAGES.map((c) => (
             <button
               key={c.id}
               onClick={() => setPage(c.startPage)}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-full sm:rounded-lg px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs sm:text-[11px] font-bold transition cursor-pointer ${
                 page >= c.startPage && page <= c.endPage
                   ? 'bg-[#141e30] text-white dark:bg-teal-400 dark:text-slate-950'
                   : 'border border-[var(--paper-border)] bg-[var(--paper-surface)] text-ink-2 hover:text-ink'
@@ -110,14 +132,28 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border-2 border-[var(--paper-border)] bg-white shadow-sm">
-        <iframe
-          key={page}
-          src={srcUrl}
-          title={title}
-          className="h-[78vh] min-h-[540px] w-full"
-        />
-      </div>
+      {pdfAvailable === false ? (
+        <div className="rounded-2xl border-2 border-amber-400 bg-amber-50/75 p-5 sm:p-6 text-ink dark:border-amber-600 dark:bg-amber-950/35 space-y-2">
+          <div className="flex items-center gap-2 text-base font-extrabold text-amber-900 dark:text-amber-200">
+            <Info className="h-5 w-5 shrink-0" /> মূল ৪৬ মেগাবাইট PDF ফাইলটি অনলাইন ভার্সনে সংযুক্ত নেই
+          </div>
+          <p className="text-sm sm:text-base font-medium leading-relaxed text-ink-2">
+            ফাইলটি বড় (৪৬ MB) হওয়ায় GitHub Pages-এ শুধু হালকা ও দ্রুত ইন্টারঅ্যাক্টিভ পাঠ্যবইটি হোস্ট করা হয়েছে। সব ১১টি অধ্যায়ের **পাঠ ও উদাহরণ, চিত্র, ল্যাব, বাস্তব প্রয়োগ, অনুশীলনী ও উত্তরমালা** এখানে সরাসরি পড়তে ও অনুশীলন করতে পারবেন!
+          </p>
+          <p className="text-xs font-bold text-ink-muted">
+            অফলাইন লোকাল ভার্সনে (`public/textbook.pdf`) সম্পূর্ণ ১৮১ পৃষ্ঠার মূল PDF সরাসরি এখানে দেখা যায়।
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border-2 border-[var(--paper-border)] bg-white shadow-sm">
+          <iframe
+            key={page}
+            src={srcUrl}
+            title={title}
+            className="h-[72vh] sm:h-[78vh] min-h-[440px] sm:min-h-[540px] w-full"
+          />
+        </div>
+      )}
     </div>
   );
 };

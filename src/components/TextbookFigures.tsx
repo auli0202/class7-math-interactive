@@ -571,9 +571,38 @@ export const LESSON_FIGURES: Record<string, React.ReactNode> = {
 
 // Contextual inline figures — placed RIGHT BELOW the exact content block that discusses each concept (never stacked together at the top!)
 export const BLOCK_FIGURES: Record<string, React.ReactNode> = {
-  // Ch 1: placed right under "মার্বেল সাজানোর উদাহরণ" & "মৌলিক গুণনীয়কের ধাপ"
+  // Ch 1: placed right under "মার্বেল সাজানোর উদাহরণ", "মৌলিক গুণনীয়কের ধাপ", and "সংখ্যারেখায় মূলদ ও অমূলদ সংখ্যা"
   'l1-1:1': LESSON_FIGURES['l1-1'],
   'l1-2:4': LESSON_FIGURES['l1-2'],
+  'l1-8:0': (
+    <FigBox caption="সংখ্যারেখায় মূলদ সংখ্যা (২, ১¾) ও অমূলদ সংখ্যা (√৩ ≈ ১.৭৩) এর অবস্থান (পৃ. ১২)">
+      <svg viewBox="0 0 380 86" className="w-full max-w-md h-auto">
+        <line x1="20" y1="46" x2="360" y2="46" className="svg-stroke-ink" strokeWidth="2.2" />
+        <polygon points="360,46 352,42 352,50" className="svg-ink" fill="currentColor" />
+        {[0, 1, 2, 3].map((n) => {
+          const x = 44 + n * 96;
+          return (
+            <g key={n}>
+              <line x1={x} y1="38" x2={x} y2="54" className="svg-stroke-ink" strokeWidth="2" />
+              <text x={x} y="72" textAnchor="middle" fontSize="11" fontWeight="800" className="svg-ink">
+                {['০', '১', '২', '৩'][n]}
+              </text>
+            </g>
+          );
+        })}
+        {/* 10 subdivisions between 1 and 2 */}
+        {Array.from({ length: 9 }).map((_, i) => {
+          const x = 140 + (i + 1) * 9.6;
+          return <line key={i} x1={x} y1="42" x2={x} y2="50" className="svg-stroke-ink" strokeWidth="1" opacity="0.65" />;
+        })}
+        <circle cx={140 + 7.3 * 9.6} cy="46" r="5" fill="#e11d48" />
+        <text x={140 + 7.3 * 9.6} y="24" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#e11d48">√৩ ≈ ১.৭৩</text>
+        <line x1={140 + 7.3 * 9.6} y1="28" x2={140 + 7.3 * 9.6} y2="40" stroke="#e11d48" strokeWidth="1.5" />
+        <circle cx={236} cy="46" r="4.5" fill="#0d9488" />
+        <text x={236} y="24" textAnchor="middle" fontSize="10" fontWeight="800" fill="#0d9488">২</text>
+      </svg>
+    </FigBox>
+  ),
   // Ch 3: placed right under area formula table
   'ch3-l2:3': LESSON_FIGURES['ch3-l2'],
   // Ch 8: placed right under matching theorems
