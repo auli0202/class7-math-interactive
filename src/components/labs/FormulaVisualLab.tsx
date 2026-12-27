@@ -27,7 +27,7 @@ export const FormulaVisualLab: React.FC = () => {
       : (a + safeB) * (a - safeB);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'plus', label: '$(a+b)^2$' },
@@ -37,10 +37,10 @@ export const FormulaVisualLab: React.FC = () => {
           <button
             key={t.id}
             onClick={() => setMode(t.id as typeof mode)}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+            className={`min-h-[40px] rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
               mode === t.id
                 ? 'bg-violet-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
             }`}
           >
             {t.label.replace(/\$/g, '')}
@@ -48,17 +48,17 @@ export const FormulaVisualLab: React.FC = () => {
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2 items-center">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/60">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-2 items-center">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-5 dark:border-slate-700 dark:bg-slate-900/60">
           <div>
-            <div className="flex justify-between text-sm font-semibold">
+            <div className="flex justify-between text-xs sm:text-sm font-semibold">
               <span>a এর মান</span>
               <span className="text-violet-700 dark:text-violet-300">{toBnDigits(a)}</span>
             </div>
-            <input type="range" min={3} max={12} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full accent-violet-600" />
+            <input type="range" min={3} max={12} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-violet-600" />
           </div>
           <div>
-            <div className="flex justify-between text-sm font-semibold">
+            <div className="flex justify-between text-xs sm:text-sm font-semibold">
               <span>b এর মান</span>
               <span className="text-amber-700 dark:text-amber-300">{toBnDigits(mode === 'plus' ? b : safeB)}</span>
             </div>
@@ -68,16 +68,16 @@ export const FormulaVisualLab: React.FC = () => {
               max={mode === 'plus' ? 10 : a - 1}
               value={mode === 'plus' ? b : safeB}
               onChange={(e) => setB(Number(e.target.value))}
-              className="mt-1 w-full accent-amber-500"
+              className="mt-2 h-2.5 w-full cursor-pointer accent-amber-500"
             />
           </div>
 
-          <div className="rounded-xl bg-white p-4 border border-violet-200 dark:bg-slate-800 dark:border-violet-800">
+          <div className="overflow-x-auto rounded-xl bg-white p-3.5 sm:p-4 border border-violet-200 dark:bg-slate-800 dark:border-violet-800">
             {mode === 'plus' && <MathBlock latex={`(a + b)^2 = a^2 + 2ab + b^2`} />}
             {mode === 'minus' && <MathBlock latex={`(a - b)^2 = a^2 - 2ab + b^2`} />}
             {mode === 'diff' && <MathBlock latex={`a^2 - b^2 = (a + b)(a - b)`} />}
 
-            <div className="mt-3 grid grid-cols-2 gap-3 text-center text-sm">
+            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 text-center text-sm">
               <div className="rounded-lg bg-violet-50 p-2.5 dark:bg-violet-900/30">
                 <div className="text-xs text-slate-500 dark:text-slate-400">বামপক্ষ (LHS)</div>
                 <div className="text-xl font-extrabold text-violet-700 dark:text-violet-300">{toBnDigits(lhs)}</div>
@@ -89,16 +89,16 @@ export const FormulaVisualLab: React.FC = () => {
             </div>
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-300">
+          <p className="rounded-xl bg-white/80 p-3 text-xs sm:text-sm leading-relaxed text-slate-600 break-words dark:bg-slate-800/60 dark:text-slate-300">
             {mode === 'plus' && `(${toBnDigits(a)}+${toBnDigits(b)})² = ${toBnDigits(a * a)} + ২(${toBnDigits(a * b)}) + ${toBnDigits(b * b)} = ${toBnDigits(rhs)}`}
             {mode === 'minus' && `(${toBnDigits(a)}−${toBnDigits(safeB)})² = ${toBnDigits(a * a)} − ২(${toBnDigits(a * safeB)}) + ${toBnDigits(safeB * safeB)} = ${toBnDigits(rhs)}`}
             {mode === 'diff' && `${toBnDigits(a)}² − ${toBnDigits(safeB)}² = (${toBnDigits(a)}+${toBnDigits(safeB)})(${toBnDigits(a)}−${toBnDigits(safeB)}) = ${toBnDigits(a + safeB)} × ${toBnDigits(a - safeB)} = ${toBnDigits(rhs)}`}
           </p>
         </div>
 
-        <div className="flex justify-center rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex justify-center rounded-2xl border border-violet-200/80 bg-gradient-to-br from-violet-50/40 to-white p-3.5 sm:p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-900">
           {mode === 'plus' && (
-            <svg viewBox="0 0 280 280" className="w-64 h-64">
+            <svg viewBox="0 0 280 280" className="w-full max-w-[280px] h-auto">
               {(() => {
                 const pa = a * scalePlus;
                 const pb = b * scalePlus;
@@ -124,7 +124,7 @@ export const FormulaVisualLab: React.FC = () => {
             </svg>
           )}
           {mode === 'minus' && (
-            <svg viewBox="0 0 280 280" className="w-64 h-64">
+            <svg viewBox="0 0 280 280" className="w-full max-w-[280px] h-auto">
               {(() => {
                 const pDiff = (a - safeB) * scaleA;
                 const pb = safeB * scaleA;
@@ -144,7 +144,7 @@ export const FormulaVisualLab: React.FC = () => {
             </svg>
           )}
           {mode === 'diff' && (
-            <svg viewBox="0 0 280 280" className="w-64 h-64">
+            <svg viewBox="0 0 280 280" className="w-full max-w-[280px] h-auto">
               {(() => {
                 const pDiff = (a - safeB) * scaleA;
                 const pb = safeB * scaleA;

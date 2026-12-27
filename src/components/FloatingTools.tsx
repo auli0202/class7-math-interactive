@@ -75,7 +75,7 @@ export const FloatingTools: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-20 right-3.5 lg:bottom-5 lg:right-5 z-40 no-print">
+    <div className="fixed bottom-[4.25rem] right-3 lg:bottom-5 lg:right-5 z-40 no-print">
       {open && (
         <div className="mb-3 w-[calc(100vw-2rem)] max-w-[360px] rounded-3xl border-2 border-[var(--ink-primary)] bg-[var(--paper-surface)] shadow-[5px_5px_0px_var(--ink-primary)] overflow-hidden dark:border-teal-400">
           <div className="flex items-center justify-between bg-slate-900 px-4 py-3 text-white dark:bg-teal-700">

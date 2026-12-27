@@ -11,12 +11,12 @@ export const ParallelLinesLab: React.FC = () => {
   const dy = Math.sin(rad) * 115;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2 items-center">
-      <div className="space-y-4 rounded-2xl border border-slate-300 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5 items-center">
+      <div className="space-y-4 rounded-2xl border-2 border-orange-200/80 bg-gradient-to-br from-orange-50/60 to-slate-50 p-3.5 sm:p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-900">
         <div>
-          <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-slate-900 dark:text-white">
             <span>ছেদকের কোণ পরিবর্তন করো (θ)</span>
-            <span className="text-[#b83a14] dark:text-amber-300">{toBnDigits(angle)}°</span>
+            <span className="rounded-lg bg-orange-100 px-2.5 py-0.5 text-[#b83a14] dark:bg-orange-900/40 dark:text-amber-300">{toBnDigits(angle)}°</span>
           </div>
           <input
             type="range"
@@ -24,7 +24,7 @@ export const ParallelLinesLab: React.FC = () => {
             max={150}
             value={angle}
             onChange={(e) => setAngle(Number(e.target.value))}
-            className="mt-2 w-full accent-[#b83a14]"
+            className="mt-2.5 h-2.5 w-full cursor-pointer accent-[#b83a14]"
           />
         </div>
 
@@ -37,9 +37,9 @@ export const ParallelLinesLab: React.FC = () => {
             <button
               key={h.id}
               onClick={() => setHighlight(h.id as typeof highlight)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer ${
+              className={`min-h-[40px] flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition active:scale-[0.98] cursor-pointer ${
                 highlight === h.id
-                  ? 'bg-[#b83a14] text-white'
+                  ? 'bg-[#b83a14] text-white shadow-sm'
                   : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
               }`}
             >
@@ -48,7 +48,7 @@ export const ParallelLinesLab: React.FC = () => {
           ))}
         </div>
 
-        <div className="rounded-xl border-2 border-slate-300 bg-white p-4 dark:border-slate-600 dark:bg-slate-800 space-y-1.5 text-sm text-slate-900 dark:text-slate-100">
+        <div className="rounded-xl border-2 border-slate-300 bg-white p-3.5 sm:p-4 dark:border-slate-600 dark:bg-slate-800 space-y-1.5 text-sm text-slate-900 dark:text-slate-100">
           {highlight === 'corresponding' && (
             <>
               <div className="font-extrabold text-[#b83a14] dark:text-orange-300">অনুরূপ কোণসমূহ পরস্পর সমান!</div>
@@ -70,8 +70,8 @@ export const ParallelLinesLab: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex justify-center rounded-2xl border border-slate-300 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-        <svg viewBox="0 0 360 240" className="w-full max-w-md" role="img" aria-label="সমান্তরাল রেখা ও ছেদক">
+      <div className="flex justify-center rounded-2xl border-2 border-indigo-200/70 bg-gradient-to-b from-white to-indigo-50/30 p-3.5 sm:p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-900">
+        <svg viewBox="0 0 360 240" className="w-full max-w-full h-auto" role="img" aria-label="সমান্তরাল রেখা ও ছেদক">
           {/* Parallel lines AB and CD */}
           <line x1="28" y1="80" x2="332" y2="80" className="svg-stroke-ink" strokeWidth="3" />
           <line x1="28" y1="160" x2="332" y2="160" className="svg-stroke-ink" strokeWidth="3" />

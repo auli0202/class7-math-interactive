@@ -102,15 +102,16 @@ const ExampleCard: React.FC<{
           )}
           <button
             onClick={onToggleDone}
-            className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-bold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1 rounded-full sm:rounded-lg p-1.5 sm:px-2.5 sm:py-1 text-xs font-bold transition cursor-pointer ${
               done
                 ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                 : 'border border-emerald-600/60 text-emerald-800 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/50'
             }`}
+            aria-label={done ? 'দেখা শেষ হিসেবে মার্ক করা' : 'দেখা শেষ হলে মার্ক করো'}
             title={done ? 'দেখা শেষ হিসেবে মার্ক করা' : 'দেখা শেষ হলে মার্ক করো'}
           >
-            <CheckCircle2 className="h-3 w-3" />
-            {done ? 'মার্ক করা' : 'মার্ক'}
+            <CheckCircle2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+            <span className="hidden sm:inline">{done ? 'মার্ক করা' : 'মার্ক'}</span>
           </button>
         </div>
       </div>
@@ -399,13 +400,13 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
 
   return (
     <div className="space-y-4 pb-24">
-      {/* Pinned Minimal Chapter Navigation Ribbon — single-row horizontal swipe on mobile */}
-      <nav
-        aria-label="অধ্যায়ের বিভাগ"
-        className="sticky top-16 z-30 -mx-2.5 sm:-mx-6 lg:-mx-8 px-2.5 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-1.5 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/95 py-2 backdrop-blur-md no-print"
-      >
-        {/* পাঠ ও উদাহরণ button WITH always-accessible Table of Contents dropdown */}
-        <div className="relative shrink-0" ref={tocRef}>
+      {/* Pinned Minimal Chapter Navigation Ribbon — sleek 1-line horizontal swipe on mobile */}
+      <div className="sticky top-14 sm:top-16 z-30 -mx-2.5 sm:-mx-6 lg:-mx-8 no-print" ref={tocRef}>
+        <nav
+          aria-label="অধ্যায়ের বিভাগ"
+          className="px-3 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/96 py-2 backdrop-blur-md"
+        >
+          {/* পাঠ ও উদাহরণ button WITH always-accessible Table of Contents sheet/dropdown */}
           <button
             onClick={() => {
               if (tab !== 'lessons') {
@@ -417,7 +418,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
             }}
             aria-expanded={tocOpen}
             aria-haspopup="menu"
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
               tab === 'lessons'
                 ? 'text-white shadow-sm'
                 : 'text-ink-2 hover:bg-[var(--paper-subtle)] hover:text-ink'
@@ -436,23 +437,77 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
             <ChevronDown className={`h-3.5 w-3.5 transition-transform ${tocOpen ? 'rotate-180' : ''}`} />
           </button>
 
-          {tocOpen && (
+          {/* Remaining Chapter Tabs */}
+          {[
+            { id: 'lab', label: 'ইন্টারঅ্যাক্টিভ ল্যাব', icon: FlaskConical },
+            { id: 'reallife', label: 'বাস্তব প্রয়োগ', icon: Globe2, count: chapter.realLifeApplications.length },
+            { id: 'exercises', label: 'অনুশীলনী', icon: ClipboardCheck, count: chapter.exercises.length },
+            { id: 'formulas', label: 'সূত্রাবলি', icon: Sigma, count: chapter.formulas.length },
+            { id: 'pdf', label: 'মূল PDF পৃষ্ঠা', icon: FileText },
+          ].map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => {
+                  setTocOpen(false);
+                  setTab(t.id as typeof tab);
+                }}
+                className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
+                  active
+                    ? 'text-white shadow-sm'
+                    : 'text-ink-2 hover:bg-[var(--paper-subtle)] hover:text-ink'
+                }`}
+                style={active ? { backgroundColor: chapter.color } : undefined}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{t.label}</span>
+                {t.count !== undefined && (
+                  <span
+                    className={`rounded-full px-1.5 text-[11px] font-extrabold ${
+                      active ? 'bg-white/25 text-white' : 'text-ink-muted'
+                    }`}
+                  >
+                    {toBnDigits(t.count)}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* TOC Popover (Desktop) & Native-feeling Bottom Sheet (Mobile) — rendered OUTSIDE overflow-x-auto nav so it NEVER clips! */}
+        {tocOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-[1px] sm:hidden"
+              onClick={() => setTocOpen(false)}
+              aria-hidden="true"
+            />
             <div
               role="menu"
-              className="fixed left-3 right-3 top-[7.15rem] sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-2 sm:w-[340px] max-h-[68vh] overflow-y-auto overscroll-contain rounded-2xl border-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl z-50"
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[76vh] rounded-t-3xl border-t-2 border-x-2 border-[var(--paper-border)] bg-[var(--paper-surface)] shadow-2xl overflow-y-auto overscroll-contain sm:absolute sm:inset-x-auto sm:bottom-auto sm:left-6 lg:left-8 sm:top-full sm:mt-2 sm:w-[350px] sm:max-h-[68vh] sm:rounded-2xl sm:border-2"
             >
+              {/* Mobile drag handle */}
+              <div className="flex justify-center pt-2.5 pb-1 sm:hidden">
+                <span className="h-1.5 w-12 rounded-full bg-slate-300 dark:bg-slate-600" />
+              </div>
+
               <div className="sticky top-0 flex items-center justify-between gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-surface)] px-4 py-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold text-ink">
                   <List className="h-3.5 w-3.5" style={{ color: chapter.color }} />
                   পাঠ্যসূচি — {chapter.chapterLabelBn}
                 </div>
-                <span className="text-[11px] font-extrabold text-ink-muted">{toBnDigits(pct)}%</span>
+                <span className="rounded-full bg-[var(--paper-subtle)] px-2 py-0.5 text-[11px] font-extrabold text-ink-muted">
+                  {toBnDigits(pct)}%
+                </span>
               </div>
 
-              <div className="p-2 space-y-0.5">
+              <div className="p-2.5 space-y-1">
                 <button
                   onClick={() => jumpToTextbookSection('__TOP__')}
-                  className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-[13px] font-bold text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
+                  className="w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-left text-[13.5px] font-bold text-ink hover:bg-[var(--paper-subtle)] cursor-pointer"
                 >
                   <span>অধ্যায়ের শুরু ও শিখনফল</span>
                   <span className="text-[11px] font-bold text-ink-muted">পৃষ্ঠা {chapter.pageRangeBn}</span>
@@ -463,20 +518,27 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                 {chapter.lessons.map((l, idx) => {
                   const done = readLessonIds.has(l.id);
                   const setsAfter = exerciseMap[l.id] || [];
+                  const inlineSetsInLesson = (l.flow || [])
+                    .filter((it): it is { kind: 'exercises'; exerciseSet: string } => it.kind === 'exercises')
+                    .map((it) => it.exerciseSet);
+                  const allLessonSets = [
+                    ...inlineSetsInLesson,
+                    ...setsAfter.filter((s) => !inlineFlowSets.has(s)),
+                  ];
                   return (
                     <React.Fragment key={l.id}>
                       <button
                         onClick={() => jumpToTextbookSection(l.id, idx)}
-                        className="w-full flex items-start gap-2 rounded-xl px-3 py-2 text-left hover:bg-[var(--paper-subtle)] cursor-pointer"
+                        className="w-full flex items-start gap-2.5 rounded-xl px-3 py-2.5 text-left hover:bg-[var(--paper-subtle)] cursor-pointer"
                       >
                         <span
-                          className="mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[11px] font-extrabold text-white"
+                          className="mt-0.5 shrink-0 rounded-lg px-2 py-0.5 text-[11px] font-extrabold text-white"
                           style={{ backgroundColor: done ? '#059669' : chapter.color }}
                         >
                           {l.numberBn}
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block text-[13px] font-bold text-ink leading-snug">
+                          <span className="block text-[13.5px] font-bold text-ink leading-snug">
                             <MathText text={l.titleBn} />
                           </span>
                           <span className="text-[11px] font-semibold text-ink-muted">
@@ -489,7 +551,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                         {done && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />}
                       </button>
 
-                      {setsAfter.map((setName) => {
+                      {allLessonSets.map((setName) => {
                         const setCount = chapter.exercises.filter((e) => e.exerciseSet === setName).length;
                         const setSolved = chapter.exercises.filter(
                           (e) => e.exerciseSet === setName && solvedIds.has(e.id)
@@ -498,7 +560,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                           <button
                             key={setName}
                             onClick={() => jumpToTextbookSection(toSafeId(setName))}
-                            className="w-full flex items-center justify-between gap-2 rounded-xl pl-5 pr-3 py-1.5 text-left text-[12.5px] font-bold text-ink-2 hover:bg-[var(--paper-subtle)] cursor-pointer"
+                            className="w-full flex items-center justify-between gap-2 rounded-xl pl-5 pr-3 py-2 text-left text-[13px] font-bold text-ink-2 hover:bg-[var(--paper-subtle)] cursor-pointer"
                           >
                             <span className="flex items-center gap-1.5">
                               <ClipboardCheck className="h-3.5 w-3.5 shrink-0" style={{ color: chapter.color }} />
@@ -515,13 +577,13 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                 })}
               </div>
 
-              <div className="sticky bottom-0 flex flex-wrap gap-1.5 border-t border-[var(--paper-border)] bg-[var(--paper-subtle)] p-2.5">
+              <div className="sticky bottom-0 flex flex-wrap gap-2 border-t border-[var(--paper-border)] bg-[var(--paper-subtle)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:pb-2.5">
                 <button
                   onClick={() => {
                     setPracticeExamples((v) => !v);
                     setTocOpen(false);
                   }}
-                  className={`flex-1 rounded-lg border px-2 py-1.5 text-[11px] font-extrabold cursor-pointer ${
+                  className={`flex-1 rounded-xl border px-3 py-2 text-xs font-extrabold cursor-pointer ${
                     practiceExamples
                       ? 'border-indigo-600 bg-indigo-600 text-white'
                       : 'border-[var(--paper-border)] bg-[var(--paper-surface)] text-ink'
@@ -534,87 +596,51 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                     setShowAllLessons((v) => !v);
                     setTocOpen(false);
                   }}
-                  className="flex-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2 py-1.5 text-[11px] font-extrabold text-ink cursor-pointer"
+                  className="flex-1 rounded-xl border border-[var(--paper-border)] bg-[var(--paper-surface)] px-3 py-2 text-xs font-extrabold text-ink cursor-pointer"
                 >
                   {showAllLessons ? 'একটি করে পাঠ' : 'সম্পূর্ণ অধ্যায়'}
                 </button>
               </div>
             </div>
-          )}
-        </div>
-
-        {/* Remaining Chapter Tabs */}
-        {[
-          { id: 'lab', label: 'ইন্টারঅ্যাক্টিভ ল্যাব', icon: FlaskConical },
-          { id: 'reallife', label: 'বাস্তব প্রয়োগ', icon: Globe2, count: chapter.realLifeApplications.length },
-          { id: 'exercises', label: 'অনুশীলনী', icon: ClipboardCheck, count: chapter.exercises.length },
-          { id: 'formulas', label: 'সূত্রাবলি', icon: Sigma, count: chapter.formulas.length },
-          { id: 'pdf', label: 'মূল PDF পৃষ্ঠা', icon: FileText },
-        ].map((t) => {
-          const Icon = t.icon;
-          const active = tab === t.id;
-          return (
-            <button
-              key={t.id}
-              onClick={() => {
-                setTocOpen(false);
-                setTab(t.id as typeof tab);
-              }}
-              className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-bold transition cursor-pointer ${
-                active
-                  ? 'text-white shadow-sm'
-                  : 'text-ink-2 hover:bg-[var(--paper-subtle)] hover:text-ink'
-              }`}
-              style={active ? { backgroundColor: chapter.color } : undefined}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              <span>{t.label}</span>
-              {t.count !== undefined && (
-                <span
-                  className={`rounded-full px-1.5 text-[11px] font-extrabold ${
-                    active ? 'bg-white/25 text-white' : 'text-ink-muted'
-                  }`}
-                >
-                  {toBnDigits(t.count)}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </nav>
+          </>
+        )}
+      </div>
 
       {/* ===================================================================== */}
       {/* TAB 1: AUTHENTIC NCTB PDF-STYLE CONTINUOUS TEXTBOOK SHEET             */}
       {/* ===================================================================== */}
       {tab === 'lessons' && (
-        <article className="atelier-card -mx-2.5 sm:mx-auto max-w-[920px] rounded-none sm:rounded-2xl border-x-0 sm:border-x-2 border-y-2 border-[var(--paper-border)] px-4 sm:px-10 md:px-12 py-5 sm:py-9">
-          {/* Minimal Top Progress Strip (percentage & bar only) + subtle utility icons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-[var(--paper-border)] no-print">
-            <div className="flex items-center gap-2.5 flex-1 min-w-[140px]">
-              <div className="h-2.5 flex-1 max-w-[260px] overflow-hidden rounded-full bg-slate-300 dark:bg-slate-700">
+        <article
+          className="atelier-card mx-0 sm:mx-auto max-w-[920px] rounded-2xl border-2 border-[var(--paper-border)] px-4 sm:px-10 md:px-12 py-6 sm:py-9 shadow-sm"
+          style={{ borderTopWidth: '5px', borderTopColor: chapter.color }}
+        >
+          {/* Minimal Top Progress Strip — airy 1-row bar on mobile */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-6 border-b border-[var(--paper-border)] no-print">
+            <div className="flex items-center gap-2.5 flex-1 min-w-[120px]">
+              <div className="h-2.5 flex-1 max-w-[240px] overflow-hidden rounded-full bg-slate-300 dark:bg-slate-700">
                 <div
                   className="h-full rounded-full transition-all"
                   style={{ width: `${pct}%`, backgroundColor: chapter.color }}
                 />
               </div>
-              <span className="serif-numeral text-lg font-extrabold text-[#064e3b] dark:text-teal-300 leading-none shrink-0">
+              <span className="serif-numeral text-base sm:text-lg font-extrabold text-[#064e3b] dark:text-teal-300 leading-none shrink-0">
                 {toBnDigits(pct)}%
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 onClick={() => setPracticeExamples((v) => !v)}
-                className={`rounded-lg border px-2.5 py-1 text-xs font-bold cursor-pointer ${
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold cursor-pointer ${
                   practiceExamples
                     ? 'border-indigo-600 bg-indigo-600 text-white'
                     : 'border-[var(--paper-border)] bg-[var(--paper-subtle)] text-ink hover:border-ink'
                 }`}
               >
-                {practiceExamples ? 'সমাধান দেখাও' : 'সমাধান লুকিয়ে অনুশীলন'}
+                {practiceExamples ? 'সমাধান দেখাও' : 'সমাধান লুকাও'}
               </button>
               <button
                 onClick={() => setShowInlinePdf((v) => !v)}
-                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold cursor-pointer ${
+                className={`hidden sm:inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-bold cursor-pointer ${
                   showInlinePdf
                     ? 'border-teal-600 bg-teal-600 text-white'
                     : 'border-[var(--paper-border)] bg-[var(--paper-surface)] text-ink hover:border-ink'
@@ -625,14 +651,14 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
               </button>
               <button
                 onClick={() => setShowNote((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-xs font-bold text-ink hover:border-ink cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink cursor-pointer"
                 title="আমার নোট"
               >
                 <StickyNote className="h-3.5 w-3.5" /> নোট
               </button>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1 text-xs font-bold text-ink hover:border-ink cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[var(--paper-border)] bg-[var(--paper-surface)] px-2.5 py-1.5 text-xs font-bold text-ink hover:border-ink cursor-pointer"
                 title="প্রিন্ট"
               >
                 <Printer className="h-3.5 w-3.5" /> প্রিন্ট
@@ -684,7 +710,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
           </header>
 
           {/* Opening Overview Paragraph (plain full-width textbook prose) */}
-          <p className="text-[17px] font-medium text-ink leading-[1.85] text-justify sm:text-left mb-5">
+          <p className="text-[16px] sm:text-[17px] font-medium text-ink leading-[1.88] mb-6">
             <MathText text={chapter.overviewBn} />
           </p>
 
@@ -738,14 +764,16 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                       <div className="flex items-center gap-1.5 shrink-0 no-print">
                         <button
                           onClick={() => onToggleLessonRead(lesson.id)}
-                          className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-extrabold transition cursor-pointer ${
+                          aria-label={isRead ? 'পড়া শেষ' : 'পড়া শেষ হলে মার্ক করো'}
+                          title={isRead ? 'পড়া শেষ' : 'পড়া শেষ হলে মার্ক করো'}
+                          className={`inline-flex items-center justify-center gap-1 rounded-full sm:rounded-lg p-2 sm:px-2.5 sm:py-1 text-xs font-extrabold transition cursor-pointer ${
                             isRead
                               ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                               : 'border border-emerald-600/70 text-emerald-800 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950/50'
                           }`}
                         >
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          {isRead ? 'পড়া শেষ' : 'মার্ক করো'}
+                          <CheckCircle2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                          <span className="hidden sm:inline">{isRead ? 'পড়া শেষ' : 'মার্ক করো'}</span>
                         </button>
                         <button
                           onClick={() =>

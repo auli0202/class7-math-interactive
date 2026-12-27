@@ -137,7 +137,7 @@ function loadState(): ProgressState {
 const GeometricMandala: React.FC = () => (
   <svg
     viewBox="0 0 260 260"
-    className="pointer-events-none select-none absolute -right-12 -top-10 h-72 w-72 sm:h-80 sm:w-80 opacity-20"
+    className="pointer-events-none select-none hidden sm:block absolute -right-12 -top-10 h-72 w-72 sm:h-80 sm:w-80 opacity-20"
     aria-hidden="true"
   >
     <g stroke="#fde68a" strokeWidth="1.4" fill="none" transform="translate(130,130)">
@@ -420,17 +420,17 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip atelier-bg text-ink">
-      {/* Top Navbar — permanently fixed with playful rainbow top ribbon */}
-      <header className="fixed top-0 inset-x-0 z-40 h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md no-print">
+      {/* Top Navbar — permanently fixed, slimmer on mobile for maximum reading space */}
+      <header className="fixed top-0 inset-x-0 z-40 h-14 sm:h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md no-print">
         <div className="h-1 w-full rainbow-stripe" aria-hidden="true" />
-        <div className="flex h-[calc(4rem-4px)] items-center justify-between gap-1.5 sm:gap-2.5 px-2.5 sm:px-5 lg:px-6">
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex h-[calc(3.5rem-4px)] sm:h-[calc(4rem-4px)] items-center justify-between gap-2 sm:gap-2.5 px-3 sm:px-5 lg:px-6">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               onClick={() => setSidebarOpen((v) => !v)}
-              className="rounded-xl border border-[var(--paper-border)] p-2 text-ink hover:bg-[var(--paper-subtle)] lg:hidden cursor-pointer"
+              className="rounded-xl border border-[var(--paper-border)] p-1.5 sm:p-2 text-ink hover:bg-[var(--paper-subtle)] lg:hidden cursor-pointer"
               aria-label="মেনু"
             >
-              {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {sidebarOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
             </button>
             <button
               onClick={() => setSidebarHidden((v) => !v)}
@@ -440,9 +440,9 @@ export function App() {
             >
               {sidebarHidden ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
             </button>
-            <button onClick={() => goPage('home')} className="flex items-center gap-2.5 text-left cursor-pointer">
+            <button onClick={() => goPage('home')} className="flex items-center gap-2 text-left cursor-pointer">
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-[#141e30] serif-numeral text-xl font-bold text-white shadow-[2px_2px_0px_#141e30] dark:border-amber-300 dark:shadow-[2px_2px_0px_#fbbf24]"
+                className="flex h-8.5 w-8.5 sm:h-10 sm:w-10 items-center justify-center rounded-xl sm:rounded-2xl border-2 border-[#141e30] serif-numeral text-lg sm:text-xl font-bold text-white shadow-[2px_2px_0px_#141e30] dark:border-amber-300 dark:shadow-[2px_2px_0px_#fbbf24]"
                 style={{ background: 'linear-gradient(135deg, #4f46e5 0%, #ec4899 55%, #f59e0b 100%)' }}
               >
                 ৭
@@ -458,10 +458,10 @@ export function App() {
 
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex min-w-0 flex-1 max-w-sm items-center gap-2 rounded-xl border-[1.5px] border-[var(--paper-border)] bg-[var(--paper-subtle)] px-2.5 sm:px-3 py-2 text-sm font-medium text-ink-2 hover:border-ink cursor-pointer"
+            className="flex min-w-0 flex-1 max-w-sm items-center gap-2 rounded-full sm:rounded-xl border-[1.5px] border-[var(--paper-border)] bg-[var(--paper-subtle)] px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-ink-2 hover:border-ink cursor-pointer"
           >
             <Search className="h-4 w-4 shrink-0 text-[#0a685e] dark:text-teal-300" />
-            <span className="truncate">সূত্র, অধ্যায়, ল্যাব খুঁজো...</span>
+            <span className="truncate">খুঁজো...</span>
             <kbd className="ml-auto hidden md:inline rounded-md border border-[var(--paper-border)] bg-[var(--paper-surface)] px-1.5 py-0.5 text-[10px] font-bold text-ink">
               Ctrl K
             </kbd>
@@ -635,11 +635,11 @@ export function App() {
         </div>
       </header>
 
-      <div className="pt-16 flex min-h-screen">
+      <div className="pt-14 sm:pt-16 flex min-h-screen">
         {/* Mobile/Tablet Backdrop Overlay */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 top-16 z-30 bg-slate-950/50 backdrop-blur-[1px] lg:hidden no-print"
+            className="fixed inset-0 top-14 sm:top-16 z-30 bg-slate-950/50 backdrop-blur-[1px] lg:hidden no-print"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
@@ -647,7 +647,7 @@ export function App() {
 
         {/* Sidebar — independently scrollable & collapsible on all screen sizes */}
         <aside
-          className={`fixed bottom-0 left-0 top-16 z-40 w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 transition-transform duration-200 no-print ${
+          className={`fixed bottom-0 left-0 top-14 sm:top-16 z-40 w-[min(82vw,288px)] sm:w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 pb-20 lg:pb-6 transition-transform duration-200 no-print ${
             sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
           } ${sidebarHidden ? 'lg:-translate-x-full' : 'lg:translate-x-0'}`}
         >
@@ -816,24 +816,24 @@ export function App() {
                 </div>
               </section>
 
-              {/* Colorful Rainbow Stats Strip */}
-              <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              {/* Colorful Rainbow Stats Strip — compact 3x2 grid on phones */}
+              <section className="grid grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
                 {[
                   { label: 'অধ্যায়', val: toBnDigits(11), accent: '#0d9488', bg: 'bg-teal-50 dark:bg-teal-950/50', bd: 'border-teal-400' },
                   { label: 'মোট পাঠ', val: toBnDigits(TOTAL_LESSONS), accent: '#4f46e5', bg: 'bg-indigo-50 dark:bg-indigo-950/50', bd: 'border-indigo-400' },
-                  { label: 'অনুশীলনী প্রশ্ন', val: toBnDigits(TOTAL_EXERCISES), accent: '#059669', bg: 'bg-emerald-50 dark:bg-emerald-950/50', bd: 'border-emerald-400' },
-                  { label: 'কুইজ MCQ', val: toBnDigits(TOTAL_MCQ), accent: '#9333ea', bg: 'bg-purple-50 dark:bg-purple-950/50', bd: 'border-purple-400' },
+                  { label: 'প্রশ্ন', val: toBnDigits(TOTAL_EXERCISES), accent: '#059669', bg: 'bg-emerald-50 dark:bg-emerald-950/50', bd: 'border-emerald-400' },
+                  { label: 'কুইজ', val: toBnDigits(TOTAL_MCQ), accent: '#9333ea', bg: 'bg-purple-50 dark:bg-purple-950/50', bd: 'border-purple-400' },
                   { label: 'সূত্রাবলি', val: toBnDigits(TOTAL_FORMULAS), accent: '#ea580c', bg: 'bg-orange-50 dark:bg-orange-950/50', bd: 'border-orange-400' },
                   { label: 'বাস্তব প্রয়োগ', val: toBnDigits(TOTAL_REAL_LIFE), accent: '#e11d48', bg: 'bg-rose-50 dark:bg-rose-950/50', bd: 'border-rose-400' },
                 ].map((s) => (
-                  <div key={s.label} className={`rounded-2xl border-2 p-4 text-center shadow-sm transition hover:-translate-y-0.5 ${s.bg} ${s.bd}`}>
+                  <div key={s.label} className={`rounded-2xl border-2 px-2 py-3 sm:p-4 text-center shadow-sm transition hover:-translate-y-0.5 ${s.bg} ${s.bd}`}>
                     <div
-                      className="serif-numeral text-3xl font-extrabold leading-none"
+                      className="serif-numeral text-2xl sm:text-3xl font-extrabold leading-none"
                       style={{ color: dark ? '#fde68a' : s.accent }}
                     >
                       {s.val}
                     </div>
-                    <div className="mt-1.5 text-xs font-extrabold text-ink">{s.label}</div>
+                    <div className="mt-1 text-[11px] sm:text-xs font-extrabold text-ink">{s.label}</div>
                   </div>
                 ))}
               </section>
@@ -981,12 +981,12 @@ export function App() {
                   স্লাইডার, ড্র্যাগ, গ্রাফ ও ভিজ্যুয়াল প্রমাণের মাধ্যমে হাতে-কলমে গণিতের প্রতিটি ধারণা অনুভব করো!
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap overflow-x-auto no-scrollbar pb-1 sm:flex-wrap gap-2">
                 {CHAPTERS.map((c) => (
                   <button
                     key={c.id}
                     onClick={() => setActiveLabChapterId(c.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                    className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full sm:rounded-xl px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
                       activeLabChapterId === c.id
                         ? 'text-white shadow-[2px_2px_0px_#141e30]'
                         : 'atelier-card text-ink hover:bg-[var(--paper-subtle)]'
@@ -997,7 +997,7 @@ export function App() {
                   </button>
                 ))}
               </div>
-              <div className="atelier-card rounded-3xl p-6">
+              <div className="atelier-card rounded-2xl sm:rounded-3xl p-4 sm:p-6">
                 <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span
@@ -1282,12 +1282,12 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Thumb-Friendly Bottom App Bar */}
+      {/* Mobile Thumb-Friendly Bottom App Bar — cheerful rounded active pills */}
       <nav
         aria-label="মোবাইল নেভিগেশন"
-        className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md lg:hidden no-print pb-[env(safe-area-inset-bottom)]"
+        className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden no-print pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-5 h-15">
+        <div className="grid grid-cols-5 h-14 px-1">
           {[
             {
               id: 'home',
@@ -1336,7 +1336,13 @@ export function App() {
                     : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                <Icon className={`h-5 w-5 ${item.active ? 'scale-110' : ''} transition-transform`} />
+                <span
+                  className={`flex items-center justify-center rounded-full px-3 py-0.5 transition ${
+                    item.active ? 'bg-teal-100 dark:bg-teal-900/60' : ''
+                  }`}
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                </span>
                 <span>{item.label}</span>
               </button>
             );

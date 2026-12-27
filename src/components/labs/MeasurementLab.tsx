@@ -58,7 +58,7 @@ export const MeasurementLab: React.FC = () => {
   const liters = volumeM3 * 1000;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap gap-2">
         {[
           { id: 'area', label: 'বাগান ও পাড়ের ক্ষেত্রফল ল্যাব' },
@@ -68,10 +68,10 @@ export const MeasurementLab: React.FC = () => {
           <button
             key={t.id}
             onClick={() => setTab(t.id as typeof tab)}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+            className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:px-4 sm:text-sm font-semibold transition cursor-pointer ${
               tab === t.id
                 ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
             }`}
           >
             {t.label}
@@ -80,58 +80,58 @@ export const MeasurementLab: React.FC = () => {
       </div>
 
       {tab === 'area' && (
-        <div className="grid gap-5 lg:grid-cols-2 items-center">
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/60">
+        <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-2 items-center">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-5 dark:border-slate-700 dark:bg-slate-900/60">
             <div>
-              <div className="flex justify-between text-sm font-semibold">
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold">
                 <span>দৈর্ঘ্য</span>
                 <span>{toBnDigits(length)} মিটার</span>
               </div>
-              <input type="range" min={10} max={80} value={length} onChange={(e) => setLength(Number(e.target.value))} className="mt-1 w-full accent-emerald-600" />
+              <input type="range" min={10} max={80} value={length} onChange={(e) => setLength(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-emerald-600" />
             </div>
             <div>
-              <div className="flex justify-between text-sm font-semibold">
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold">
                 <span>প্রস্থ</span>
                 <span>{toBnDigits(width)} মিটার</span>
               </div>
-              <input type="range" min={10} max={60} value={width} onChange={(e) => setWidth(Number(e.target.value))} className="mt-1 w-full accent-teal-600" />
+              <input type="range" min={10} max={60} value={width} onChange={(e) => setWidth(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-teal-600" />
             </div>
             <div>
-              <div className="flex justify-between text-sm font-semibold">
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold">
                 <span>ভেতরে রাস্তার/পাড়ের চওড়া</span>
                 <span>{toBnDigits(pathWidth)} মিটার</span>
               </div>
-              <input type="range" min={0} max={Math.floor(Math.min(length, width) / 4)} value={pathWidth} onChange={(e) => setPathWidth(Number(e.target.value))} className="mt-1 w-full accent-amber-500" />
+              <input type="range" min={0} max={Math.floor(Math.min(length, width) / 4)} value={pathWidth} onChange={(e) => setPathWidth(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-amber-500" />
             </div>
             <div>
-              <div className="flex justify-between text-sm font-semibold">
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold">
                 <span>ঘাস লাগানোর খরচ (প্রতি বর্গমিটার)</span>
                 <span>{toBnDigits(rate)} টাকা</span>
               </div>
-              <input type="range" min={5} max={150} step={5} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="mt-1 w-full accent-indigo-600" />
+              <input type="range" min={5} max={150} step={5} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-indigo-600" />
             </div>
-            <div className="grid grid-cols-2 gap-2 text-xs sm:text-sm pt-2">
-              <div className="rounded-xl bg-white p-3 border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 text-xs sm:text-sm pt-2">
+              <div className="rounded-xl bg-white p-3 sm:p-3.5 border border-slate-200 dark:bg-slate-800 dark:border-slate-700">
                 <span className="text-slate-500 block">মোট ক্ষেত্রফল</span>
-                <strong className="text-base text-slate-900 dark:text-white">{toBnDigits(outerArea)} ব.মি.</strong>
+                <strong className="text-sm sm:text-base text-slate-900 dark:text-white">{toBnDigits(outerArea)} ব.মি.</strong>
               </div>
-              <div className="rounded-xl bg-amber-50 p-3 border border-amber-200 dark:bg-amber-900/20 dark:border-amber-800">
+              <div className="rounded-xl bg-amber-50 p-3 sm:p-3.5 border border-amber-200 dark:bg-amber-900/20 dark:border-amber-800">
                 <span className="text-amber-700 dark:text-amber-300 block">রাস্তার ক্ষেত্রফল</span>
-                <strong className="text-base text-amber-900 dark:text-amber-200">{toBnDigits(pathArea)} ব.মি.</strong>
+                <strong className="text-sm sm:text-base text-amber-900 dark:text-amber-200">{toBnDigits(pathArea)} ব.মি.</strong>
               </div>
-              <div className="rounded-xl bg-emerald-50 p-3 border border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800">
+              <div className="rounded-xl bg-emerald-50 p-3 sm:p-3.5 border border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800">
                 <span className="text-emerald-700 dark:text-emerald-300 block">ভেতরের ক্ষেত্রফল</span>
-                <strong className="text-base text-emerald-900 dark:text-emerald-200">{toBnDigits(innerArea)} ব.মি.</strong>
+                <strong className="text-sm sm:text-base text-emerald-900 dark:text-emerald-200">{toBnDigits(innerArea)} ব.মি.</strong>
               </div>
-              <div className="rounded-xl bg-indigo-50 p-3 border border-indigo-200 dark:bg-indigo-900/20 dark:border-indigo-800">
+              <div className="rounded-xl bg-indigo-50 p-3 sm:p-3.5 border border-indigo-200 dark:bg-indigo-900/20 dark:border-indigo-800">
                 <span className="text-indigo-700 dark:text-indigo-300 block">মোট খরচ</span>
-                <strong className="text-base text-indigo-900 dark:text-indigo-200">{toBnDigits(innerArea * rate)} ৳</strong>
+                <strong className="text-sm sm:text-base text-indigo-900 dark:text-indigo-200">{toBnDigits(innerArea * rate)} ৳</strong>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
-            <svg viewBox="0 0 360 270" className="w-full max-w-sm">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/40 to-white p-3.5 sm:p-5 dark:border-slate-700 dark:from-slate-900 dark:to-slate-900">
+            <svg viewBox="0 0 360 270" className="w-full max-w-full sm:max-w-sm h-auto">
               {(() => {
                 const maxW = 280;
                 const maxH = 190;
@@ -166,7 +166,7 @@ export const MeasurementLab: React.FC = () => {
       )}
 
       {tab === 'convert' && (
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/60">
+        <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-5 dark:border-slate-700 dark:bg-slate-900/60">
           <div className="flex flex-wrap gap-2">
             {[
               { id: 'length', label: 'দৈর্ঘ্য' },
@@ -180,7 +180,7 @@ export const MeasurementLab: React.FC = () => {
                   setFromIdx(0);
                   setToIdx(1);
                 }}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
+                className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer transition ${
                   cat === c.id ? 'bg-slate-900 text-white dark:bg-teal-600' : 'bg-white text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700'
                 }`}
               >
@@ -188,22 +188,22 @@ export const MeasurementLab: React.FC = () => {
               </button>
             ))}
           </div>
-          <div className="grid gap-3 sm:grid-cols-3 items-end">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 items-end">
             <div>
-              <label className="text-xs font-semibold text-slate-500">মান লিখো</label>
+              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">মান লিখো</label>
               <input
                 type="number"
                 value={convVal}
                 onChange={(e) => setConvVal(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold dark:border-slate-600 dark:bg-slate-800"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold dark:border-slate-600 dark:bg-slate-800"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-500">কোন একক থেকে</label>
+              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">কোন একক থেকে</label>
               <select
                 value={fromIdx}
                 onChange={(e) => setFromIdx(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold dark:border-slate-600 dark:bg-slate-800"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold dark:border-slate-600 dark:bg-slate-800"
               >
                 {list.map((u, idx) => (
                   <option key={u.label} value={idx}>{u.label}</option>
@@ -211,11 +211,11 @@ export const MeasurementLab: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-500">কোন এককে</label>
+              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400">কোন এককে</label>
               <select
                 value={toIdx}
                 onChange={(e) => setToIdx(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold dark:border-slate-600 dark:bg-slate-800"
+                className="mt-1 min-h-[42px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-semibold dark:border-slate-600 dark:bg-slate-800"
               >
                 {list.map((u, idx) => (
                   <option key={u.label} value={idx}>{u.label}</option>
@@ -223,9 +223,9 @@ export const MeasurementLab: React.FC = () => {
               </select>
             </div>
           </div>
-          <div className="rounded-xl bg-white p-4 border border-emerald-200 dark:bg-slate-800 dark:border-emerald-800 text-center">
+          <div className="rounded-xl bg-white p-3.5 sm:p-4 border border-emerald-200 dark:bg-slate-800 dark:border-emerald-800 text-center">
             <div className="text-sm text-slate-500">{toBnDigits(convVal)} {list[fromIdx]?.label} =</div>
-            <div className="mt-1 text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">
+            <div className="mt-1 text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-300 break-words">
               {toBnDigits(Number(convertedVal.toFixed(4)))} {list[toIdx]?.label}
             </div>
           </div>
@@ -233,24 +233,24 @@ export const MeasurementLab: React.FC = () => {
       )}
 
       {tab === 'tank' && (
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-700 dark:bg-slate-900/60">
+        <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-2">
+          <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-5 dark:border-slate-700 dark:bg-slate-900/60">
             <div>
-              <div className="flex justify-between text-sm font-semibold"><span>দৈর্ঘ্য</span><span>{toBnDigits(tL)} মিটার</span></div>
-              <input type="range" min={0.5} max={5} step={0.1} value={tL} onChange={(e) => setTL(Number(e.target.value))} className="mt-1 w-full accent-sky-600" />
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold"><span>দৈর্ঘ্য</span><span>{toBnDigits(tL)} মিটার</span></div>
+              <input type="range" min={0.5} max={5} step={0.1} value={tL} onChange={(e) => setTL(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-sky-600" />
             </div>
             <div>
-              <div className="flex justify-between text-sm font-semibold"><span>প্রস্থ</span><span>{toBnDigits(tW)} মিটার</span></div>
-              <input type="range" min={0.5} max={4} step={0.1} value={tW} onChange={(e) => setTW(Number(e.target.value))} className="mt-1 w-full accent-teal-600" />
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold"><span>প্রস্থ</span><span>{toBnDigits(tW)} মিটার</span></div>
+              <input type="range" min={0.5} max={4} step={0.1} value={tW} onChange={(e) => setTW(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-teal-600" />
             </div>
             <div>
-              <div className="flex justify-between text-sm font-semibold"><span>গভীরতা / উচ্চতা</span><span>{toBnDigits(tH)} মিটার</span></div>
-              <input type="range" min={0.5} max={3} step={0.1} value={tH} onChange={(e) => setTH(Number(e.target.value))} className="mt-1 w-full accent-indigo-600" />
+              <div className="flex flex-wrap justify-between gap-1 text-xs sm:text-sm font-semibold"><span>গভীরতা / উচ্চতা</span><span>{toBnDigits(tH)} মিটার</span></div>
+              <input type="range" min={0.5} max={3} step={0.1} value={tH} onChange={(e) => setTH(Number(e.target.value))} className="mt-2 h-2.5 w-full cursor-pointer accent-indigo-600" />
             </div>
           </div>
-          <div className="flex flex-col justify-center rounded-2xl border border-sky-200 bg-sky-50 p-6 dark:border-sky-800 dark:bg-sky-900/20 text-center">
+          <div className="flex flex-col justify-center rounded-2xl border border-sky-200 bg-sky-50 p-4 sm:p-6 dark:border-sky-800 dark:bg-sky-900/20 text-center">
             <div className="text-sm font-semibold text-sky-700 dark:text-sky-300">১ ঘনমিটার = ১,০০০ লিটার পানি</div>
-            <div className="mt-3 text-4xl font-extrabold text-sky-900 dark:text-white">
+            <div className="mt-3 text-3xl sm:text-4xl font-extrabold text-sky-900 dark:text-white">
               {toBnDigits(Math.round(liters))} লিটার
             </div>
             <div className="mt-2 text-sm text-slate-600 dark:text-slate-300">
