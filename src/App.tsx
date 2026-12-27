@@ -166,6 +166,7 @@ export function App() {
       return false;
     }
   });
+  const [mobileChromeHidden, setMobileChromeHidden] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [dark, setDark] = useState(() => {
     try {
@@ -245,6 +246,32 @@ export function App() {
       // ignore
     }
   }, [sidebarHidden]);
+
+  // Auto-hide mobile top/bottom bars while scrolling down for maximum reading space
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (window.innerWidth < 1024) {
+          if (y > 72 && y - lastY > 12) {
+            setMobileChromeHidden(true);
+          } else if (lastY - y > 10 || y <= 40) {
+            setMobileChromeHidden(false);
+          }
+        } else {
+          setMobileChromeHidden(false);
+        }
+        lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Lock background page scroll while mobile/tablet menu drawer is open
   useEffect(() => {
@@ -420,8 +447,12 @@ export function App() {
 
   return (
     <div className="min-h-screen overflow-x-clip atelier-bg text-ink">
-      {/* Top Navbar — permanently fixed, slimmer on mobile for maximum reading space */}
-      <header className="fixed top-0 inset-x-0 z-40 h-14 sm:h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md no-print">
+      {/* Top Navbar — permanently fixed on desktop, auto-hides on mobile scroll-down for pure reading space */}
+      <header
+        className={`fixed top-0 inset-x-0 z-40 h-14 sm:h-16 border-b-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 backdrop-blur-md transition-transform duration-200 no-print lg:translate-y-0 ${
+          mobileChromeHidden && !sidebarOpen ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
         <div className="h-1 w-full rainbow-stripe" aria-hidden="true" />
         <div className="flex h-[calc(3.5rem-4px)] sm:h-[calc(4rem-4px)] items-center justify-between gap-2 sm:gap-2.5 px-3 sm:px-5 lg:px-6">
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
@@ -768,7 +799,13 @@ export function App() {
 
         {/* Main Content */}
         <main className={`flex-1 min-w-0 w-full transition-[padding] duration-200 ${sidebarHidden ? 'lg:pl-0' : 'lg:pl-72'}`}>
-          <div className="p-2.5 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-28 lg:pb-24">
+          <div
+            className={`max-w-6xl mx-auto w-full pb-24 lg:pb-24 ${
+              view.page === 'chapter'
+                ? 'px-0 pt-0 sm:p-6 lg:p-8'
+                : 'p-2.5 sm:p-6 lg:p-8'
+            }`}
+          >
           {/* HOME DASHBOARD */}
           {view.page === 'home' && (
             <div className="space-y-6 sm:space-y-8 pb-10">
@@ -967,6 +1004,7 @@ export function App() {
               onPrevChapter={activeChapter.id > 1 ? () => goChapter(activeChapter.id - 1, 'lessons') : undefined}
               onNextChapter={activeChapter.id < 11 ? () => goChapter(activeChapter.id + 1, 'lessons') : undefined}
               showEnglish={showEnglish}
+              mobileHeaderHidden={mobileChromeHidden && !sidebarOpen}
             />
           )}
 
@@ -1282,10 +1320,12 @@ export function App() {
         </main>
       </div>
 
-      {/* Mobile Thumb-Friendly Bottom App Bar — cheerful rounded active pills */}
+      {/* Mobile Thumb-Friendly Bottom App Bar — auto-hides on scroll-down for full-screen reading */}
       <nav
         aria-label="মোবাইল নেভিগেশন"
-        className="fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden no-print pb-[env(safe-area-inset-bottom)]"
+        className={`fixed bottom-0 inset-x-0 z-30 border-t-2 border-[var(--paper-border)] bg-[var(--paper-surface)]/98 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] backdrop-blur-md transition-transform duration-200 lg:hidden no-print pb-[env(safe-area-inset-bottom)] ${
+          mobileChromeHidden && !sidebarOpen ? 'translate-y-full' : 'translate-y-0'
+        }`}
       >
         <div className="grid grid-cols-5 h-14 px-1">
           {[
@@ -1357,7 +1397,7 @@ export function App() {
         chapters={CHAPTERS}
         onNavigate={goChapter}
       />
-      <FloatingTools />
+      <FloatingTools compactHidden={mobileChromeHidden} />
       {toast && <RewardToast message={toast.message} xp={toast.xp} big={toast.big} />}
     </div>
   );

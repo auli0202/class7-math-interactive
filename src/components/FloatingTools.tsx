@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Calculator, PenTool, X, Trash2, Download, Eraser } from 'lucide-react';
 import { safeEvalMath, toBnDigits } from '../utils/bn';
 
-export const FloatingTools: React.FC = () => {
+export const FloatingTools: React.FC<{ compactHidden?: boolean }> = ({ compactHidden = false }) => {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<'calc' | 'pad'>('calc');
 
@@ -75,7 +75,11 @@ export const FloatingTools: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-[4.25rem] right-3 lg:bottom-5 lg:right-5 z-40 no-print">
+    <div
+      className={`fixed bottom-[4.25rem] right-3 lg:bottom-5 lg:right-5 z-40 transition-all duration-200 no-print lg:opacity-100 lg:pointer-events-auto lg:translate-y-0 ${
+        compactHidden && !open ? 'opacity-0 pointer-events-none translate-y-4' : 'opacity-100 translate-y-0'
+      }`}
+    >
       {open && (
         <div className="mb-3 w-[calc(100vw-2rem)] max-w-[360px] rounded-3xl border-2 border-[var(--ink-primary)] bg-[var(--paper-surface)] shadow-[5px_5px_0px_var(--ink-primary)] overflow-hidden dark:border-teal-400">
           <div className="flex items-center justify-between bg-slate-900 px-4 py-3 text-white dark:bg-teal-700">
@@ -188,12 +192,12 @@ export const FloatingTools: React.FC = () => {
 
       <button
         onClick={() => setOpen((v) => !v)}
-        className="ml-auto flex items-center gap-2 rounded-full border-2 border-[#141e30] bg-[#b83a14] px-3.5 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-extrabold text-white shadow-[3px_3px_0px_#141e30] hover:-translate-y-0.5 transition cursor-pointer dark:border-amber-300 dark:bg-amber-400 dark:text-slate-950 dark:shadow-[3px_3px_0px_#fbbf24]"
+        className="ml-auto flex h-11 w-11 sm:h-auto sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-[#141e30] bg-[#b83a14] p-0 sm:px-5 sm:py-3 text-xs sm:text-sm font-extrabold text-white shadow-[3px_3px_0px_#141e30] hover:-translate-y-0.5 transition cursor-pointer dark:border-amber-300 dark:bg-amber-400 dark:text-slate-950 dark:shadow-[3px_3px_0px_#fbbf24]"
         aria-label="টুলস ও রাফ খাতা"
+        title="টুলস ও রাফ খাতা"
       >
-        <Calculator className="h-4 w-4" />
+        <Calculator className="h-4.5 w-4.5 sm:h-4 sm:w-4" />
         <span className="hidden sm:inline">টুলস ও রাফ খাতা</span>
-        <span className="sm:hidden">টুলস</span>
       </button>
     </div>
   );

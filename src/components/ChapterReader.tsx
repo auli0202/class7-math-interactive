@@ -43,6 +43,7 @@ interface ChapterReaderProps {
   onPrevChapter?: () => void;
   onNextChapter?: () => void;
   showEnglish: boolean;
+  mobileHeaderHidden?: boolean;
 }
 
 /** Maps each chapter's exercise sets to the exact lesson after which they appear in the NCTB PDF textbook. */
@@ -117,7 +118,7 @@ const ExampleCard: React.FC<{
       </div>
 
       {effectiveShown > 0 && (
-        <div className="mt-1.5 pl-4 sm:pl-6 space-y-1 text-[17px] font-medium leading-[1.82] text-ink border-l-2 border-[var(--paper-border)]">
+        <div className="mt-1.5 pl-2.5 sm:pl-6 space-y-1 text-[16px] sm:text-[17px] font-medium leading-[1.84] text-ink border-l-2 border-[var(--paper-border)]">
           <div>
             <span className="font-extrabold text-ink">সমাধান: </span>
           </div>
@@ -146,19 +147,19 @@ const BlockRenderer: React.FC<{ block: ContentBlock; accentColor: string }> = ({
     case 'rule':
       return (
         <div
-          className="my-4 border-[1.5px] border-ink/45 bg-[var(--paper-subtle)]/55 px-4 sm:px-5 py-3.5"
+          className="my-3.5 border-[1.5px] border-ink/40 bg-[var(--paper-subtle)]/55 px-3 sm:px-5 py-2.5 sm:py-3.5"
           style={{ borderLeftWidth: '4px', borderLeftColor: accentColor }}
         >
           {block.titleBn && (
-            <div className="text-[17px] font-extrabold text-ink mb-1.5">
+            <div className="text-[16px] sm:text-[17px] font-extrabold text-ink mb-1">
               <MathText text={block.titleBn} />
             </div>
           )}
-          <div className="text-[17px] font-medium leading-[1.82] text-ink">
+          <div className="text-[16px] sm:text-[17px] font-medium leading-[1.84] text-ink">
             <MathText text={block.bodyBn} block />
           </div>
           {block.items && (
-            <ul className="mt-2 list-disc pl-6 space-y-1 text-[17px] font-medium leading-[1.82] text-ink">
+            <ul className="mt-2 list-disc pl-5 sm:pl-6 space-y-1 text-[16px] sm:text-[17px] font-medium leading-[1.84] text-ink">
               {block.items.map((it, i) => (
                 <li key={i}>
                   <MathText text={it} />
@@ -171,13 +172,13 @@ const BlockRenderer: React.FC<{ block: ContentBlock; accentColor: string }> = ({
       );
     case 'callout':
       return (
-        <div className="my-4 border-[1.5px] border-amber-700/50 bg-amber-50/45 px-4 sm:px-5 py-3 dark:border-amber-500/60 dark:bg-amber-950/25">
+        <div className="my-3.5 border-[1.5px] border-amber-700/50 bg-amber-50/45 px-3 sm:px-5 py-2.5 sm:py-3 dark:border-amber-500/60 dark:bg-amber-950/25">
           {block.titleBn && (
-            <div className="text-[17px] font-extrabold text-ink mb-1">
+            <div className="text-[16px] sm:text-[17px] font-extrabold text-ink mb-1">
               <MathText text={block.titleBn} />
             </div>
           )}
-          <div className="text-[17px] font-medium leading-[1.82] text-ink">
+          <div className="text-[16px] sm:text-[17px] font-medium leading-[1.84] text-ink">
             <MathText text={block.bodyBn} block />
           </div>
         </div>
@@ -295,6 +296,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
   onPrevChapter,
   onNextChapter,
   showEnglish,
+  mobileHeaderHidden = false,
 }) => {
   const [tab, setTab] = useState<'lessons' | 'lab' | 'reallife' | 'exercises' | 'formulas' | 'pdf'>(initialTab);
   const [selectedSet, setSelectedSet] = useState<string>('ALL');
@@ -400,8 +402,13 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
 
   return (
     <div className="space-y-4 pb-24">
-      {/* Pinned Minimal Chapter Navigation Ribbon — sleek 1-line horizontal swipe on mobile */}
-      <div className="sticky top-14 sm:top-16 z-30 -mx-2.5 sm:-mx-6 lg:-mx-8 no-print" ref={tocRef}>
+      {/* Pinned Minimal Chapter Navigation Ribbon — glides to top-0 on mobile scroll-down for pure reading space */}
+      <div
+        className={`sticky z-30 sm:-mx-6 lg:-mx-8 transition-[top] duration-200 no-print lg:top-16 ${
+          mobileHeaderHidden ? 'top-0' : 'top-14 sm:top-16'
+        }`}
+        ref={tocRef}
+      >
         <nav
           aria-label="অধ্যায়ের বিভাগ"
           className="px-3 sm:px-6 lg:px-8 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center gap-2 border-b border-[var(--paper-border)] bg-[var(--paper-canvas)]/96 py-2 backdrop-blur-md"
@@ -611,11 +618,11 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
       {/* ===================================================================== */}
       {tab === 'lessons' && (
         <article
-          className="atelier-card mx-0 sm:mx-auto max-w-[920px] rounded-2xl border-2 border-[var(--paper-border)] px-4 sm:px-10 md:px-12 py-6 sm:py-9 shadow-sm"
-          style={{ borderTopWidth: '5px', borderTopColor: chapter.color }}
+          className="atelier-card mx-0 sm:mx-auto max-w-[920px] rounded-none sm:rounded-2xl border-x-0 sm:border-x-2 border-y border-[var(--paper-border)] px-3.5 sm:px-10 md:px-12 py-4 sm:py-9 shadow-none sm:shadow-sm"
+          style={{ borderTopWidth: '4px', borderTopColor: chapter.color }}
         >
-          {/* Minimal Top Progress Strip — airy 1-row bar on mobile */}
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-6 border-b border-[var(--paper-border)] no-print">
+          {/* Minimal Top Progress Strip — ultra-slim 1-row bar on mobile */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 sm:pb-4 sm:mb-6 border-b border-[var(--paper-border)] no-print">
             <div className="flex items-center gap-2.5 flex-1 min-w-[120px]">
               <div className="h-2.5 flex-1 max-w-[240px] overflow-hidden rounded-full bg-slate-300 dark:bg-slate-700">
                 <div
@@ -694,11 +701,11 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
           )}
 
           {/* Centered NCTB Textbook Chapter Title Block (exact match to printed PDF) */}
-          <header className="text-center mb-6 space-y-1">
-            <div className="text-[17px] font-bold text-ink-2 tracking-wide">
+          <header className="text-center mb-4 sm:mb-6 space-y-0.5 sm:space-y-1">
+            <div className="text-sm sm:text-[17px] font-bold text-ink-2 tracking-wide">
               {chapter.chapterLabelBn}
             </div>
-            <h1 className="text-[28px] sm:text-[34px] font-extrabold text-ink leading-[1.25]">
+            <h1 className="text-[23px] sm:text-[34px] font-extrabold text-ink leading-[1.25]">
               {chapter.titleBn}
             </h1>
             {showEnglish && (
@@ -750,7 +757,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                     {/* Textbook Section Heading */}
                     <div className="flex flex-wrap items-start justify-between gap-2 pb-1.5 mb-2 border-b border-[var(--paper-border)]">
                       <div className="min-w-0 flex-1">
-                        <h2 className="text-[21px] sm:text-[24px] font-extrabold text-ink leading-snug">
+                        <h2 className="text-[19px] sm:text-[24px] font-extrabold text-ink leading-snug">
                           <span className="mr-2" style={{ color: chapter.color }}>
                             {lesson.numberBn}
                           </span>
@@ -1249,7 +1256,7 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
       )}
 
       {/* Prev / Next Chapter Nav */}
-      <div className="mx-auto max-w-[920px] grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-between sm:gap-4 pt-4 no-print">
+      <div className="mx-auto max-w-[920px] px-3 sm:px-0 grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-between sm:gap-4 pt-2 sm:pt-4 no-print">
         {onPrevChapter ? (
           <button
             onClick={onPrevChapter}
