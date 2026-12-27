@@ -410,6 +410,10 @@
           "index": 5
         },
         {
+          "kind": "exercises",
+          "exerciseSet": "অনুশীলনী ৯.১"
+        },
+        {
           "kind": "page",
           "pageBn": "১৩১"
         },
@@ -428,6 +432,10 @@
         {
           "kind": "block",
           "index": 8
+        },
+        {
+          "kind": "exercises",
+          "exerciseSet": "অনুশীলনী ৯.২"
         },
         {
           "kind": "page",

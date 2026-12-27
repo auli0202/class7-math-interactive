@@ -12,6 +12,8 @@ import {
   Sun,
   Menu,
   X,
+  PanelLeftClose,
+  PanelLeftOpen,
   Flame,
   Sparkles,
   Languages,
@@ -156,6 +158,13 @@ const GeometricMandala: React.FC = () => (
 export function App() {
   const [view, setView] = useState<ViewMode>({ page: 'home' });
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarHidden, setSidebarHidden] = useState(() => {
+    try {
+      return localStorage.getItem('gonit7_sidebar_hidden') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [searchOpen, setSearchOpen] = useState(false);
   const [dark, setDark] = useState(() => {
     try {
@@ -227,6 +236,14 @@ export function App() {
   useEffect(() => {
     document.documentElement.style.setProperty('--reader-font-size', `${fontScale}px`);
   }, [fontScale]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('gonit7_sidebar_hidden', sidebarHidden ? '1' : '0');
+    } catch {
+      // ignore
+    }
+  }, [sidebarHidden]);
 
   // Lock background page scroll while mobile/tablet menu drawer is open
   useEffect(() => {
@@ -413,6 +430,14 @@ export function App() {
               aria-label="মেনু"
             >
               {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <button
+              onClick={() => setSidebarHidden((v) => !v)}
+              className="hidden lg:inline-flex items-center justify-center rounded-xl border-[1.5px] border-[var(--paper-border)] bg-[var(--paper-subtle)] p-2 text-ink hover:border-ink cursor-pointer transition"
+              aria-label={sidebarHidden ? 'সাইডবার দেখাও' : 'সাইডবার লুকাও'}
+              title={sidebarHidden ? 'সাইডবার দেখাও' : 'সাইডবার লুকাও'}
+            >
+              {sidebarHidden ? <PanelLeftOpen className="h-5 w-5" /> : <PanelLeftClose className="h-5 w-5" />}
             </button>
             <button onClick={() => goPage('home')} className="flex items-center gap-2.5 text-left cursor-pointer">
               <div
@@ -619,11 +644,11 @@ export function App() {
           />
         )}
 
-        {/* Sidebar — independently scrollable, never scrolls header or underlying page */}
+        {/* Sidebar — independently scrollable & collapsible on all screen sizes */}
         <aside
-          className={`fixed bottom-0 left-0 top-16 z-40 w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 transition-transform duration-200 lg:translate-x-0 no-print ${
+          className={`fixed bottom-0 left-0 top-16 z-40 w-72 shrink-0 overflow-y-auto overscroll-contain border-r-2 border-[var(--paper-border)] bg-[var(--paper-surface)] p-4 transition-transform duration-200 no-print ${
             sidebarOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
-          }`}
+          } ${sidebarHidden ? 'lg:-translate-x-full' : 'lg:translate-x-0'}`}
         >
           <nav className="space-y-1">
             {[
@@ -741,7 +766,7 @@ export function App() {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 min-w-0 lg:pl-72 w-full">
+        <main className={`flex-1 min-w-0 w-full transition-[padding] duration-200 ${sidebarHidden ? 'lg:pl-0' : 'lg:pl-72'}`}>
           <div className="p-3.5 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full pb-24">
           {/* HOME DASHBOARD */}
           {view.page === 'home' && (

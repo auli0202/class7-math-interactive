@@ -39,7 +39,8 @@ export type LessonFlowItem =
   | { kind: 'page'; pageBn: string }
   | { kind: 'block'; index: number }
   | { kind: 'example'; id: string }
-  | { kind: 'kaj'; id: string };
+  | { kind: 'kaj'; id: string }
+  | { kind: 'exercises'; exerciseSet: string };
 
 export interface ContentBlock {
   type: 'paragraph' | 'definition' | 'theorem' | 'rule' | 'callout' | 'list' | 'table' | 'formula';

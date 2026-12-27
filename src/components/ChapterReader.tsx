@@ -310,6 +310,12 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
   const pendingScrollId = useRef<string | null>(null);
 
   const exerciseMap = EXERCISE_AFTER_LESSON[chapter.id] || {};
+  const inlineFlowSets = new Set<string>();
+  chapter.lessons.forEach((l) => {
+    l.flow?.forEach((it) => {
+      if (it.kind === 'exercises') inlineFlowSets.add(it.exerciseSet);
+    });
+  });
   const visibleLessons = showAllLessons
     ? chapter.lessons
     : chapter.lessons.slice(activeLessonIdx, activeLessonIdx + 1);
@@ -837,6 +843,41 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                               </div>
                             );
                           }
+                          if (item.kind === 'exercises') {
+                            const setProblems = chapter.exercises.filter((e) => e.exerciseSet === item.exerciseSet);
+                            if (setProblems.length === 0) return null;
+                            return (
+                              <section
+                                key={`exset-${fIdx}-${item.exerciseSet}`}
+                                id={toSafeId(item.exerciseSet)}
+                                className="scroll-mt-32 my-8 pt-6 border-t-2 border-ink/35"
+                              >
+                                <div className="text-center mb-4">
+                                  <h3
+                                    className="inline-block text-[21px] sm:text-[24px] font-extrabold text-ink border-b-2 pb-0.5"
+                                    style={{ borderColor: chapter.color }}
+                                  >
+                                    {item.exerciseSet}
+                                  </h3>
+                                  <div className="text-xs font-bold text-ink-muted mt-1">
+                                    মোট {toBnDigits(setProblems.length)}টি প্রশ্ন
+                                  </div>
+                                </div>
+                                <div className="divide-y divide-[var(--paper-border)]">
+                                  {setProblems.map((prob) => (
+                                    <ExerciseCard
+                                      key={prob.id}
+                                      problem={prob}
+                                      solved={solvedIds.has(prob.id)}
+                                      bookmarked={bookmarkedIds.has(prob.id)}
+                                      onMarkSolved={onMarkSolved}
+                                      onToggleBookmark={onToggleBookmark}
+                                    />
+                                  ))}
+                                </div>
+                              </section>
+                            );
+                          }
                           return null;
                         })
                       ) : (
@@ -940,7 +981,9 @@ export const ChapterReader: React.FC<ChapterReaderProps> = ({
                   </section>
 
                   {/* Exact Inline Textbook অনুশীলনী Right Where It Appears in the PDF */}
-                  {setsAfter.map((setName) => {
+                  {setsAfter
+                    .filter((setName) => !inlineFlowSets.has(setName))
+                    .map((setName) => {
                     const setProblems = chapter.exercises.filter((e) => e.exerciseSet === setName);
                     if (setProblems.length === 0) return null;
                     return (
